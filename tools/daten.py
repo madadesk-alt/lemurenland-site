@@ -400,3 +400,21 @@ UEBER_CSS = """<style>
 .ue-tel{color:#fff;font-size:22px;font-weight:700;text-decoration:none}
 @media(max-width:900px){.ue-start{grid-template-columns:1fr;gap:32px}.ue-raster{grid-template-columns:repeat(2,minmax(0,1fr))}.ue-karten{grid-template-columns:1fr}.ue-werte{margin:0 -20px 72px;padding:56px 20px}.ue-text p{font-size:18px}}
 </style>"""
+
+
+WARUM_ICONS = {
+    "Seit 2013 auf Madagaskar spezialisiert": ("#F2B661",
+        '<path d="M19 44c1.5-8 1-16-1-24h12c-2 8-2.5 16-1 24z"/><path d="M19 20c-3-3-7-4-10-3M21 20c-1-4-3-8-6-10M24 20V9M27 20c1-4 3-8 6-10M29 20c3-3 7-4 10-3M12 44h24"/>'
+        '<circle cx="8" cy="16" r="3"/><circle cx="14" cy="9" r="3"/><circle cx="24" cy="7" r="3"/><circle cx="34" cy="9" r="3"/><circle cx="40" cy="16" r="3"/>'),
+    "Team in Deutschland und in Madagaskar": ("#6FA3D1",
+        '<circle cx="13" cy="15" r="4.5"/><path d="M5 31c0-6 16-6 16 0"/><circle cx="35" cy="15" r="4.5"/><path d="M27 31c0-6 16-6 16 0"/>'
+        '<path d="M12 38q12 9 24 0" stroke-dasharray="2.5 3"/><path d="M33 35l3 3-4 1"/>'),
+    "Jede Reise individuell geplant": ("#E08A7A",
+        '<rect x="8" y="7" width="22" height="31" rx="2"/><path d="M13 15h12M13 21h12M13 27h7"/>'
+        '<path d="M29 37l11-11 3.5 3.5-11 11-4.5 1z"/><path d="M37.5 28.5l3.5 3.5"/>'),
+    "Begleitung vor Ort": ("#6FB08A",
+        '<path d="M24 43S11 30 11 20a13 13 0 0 1 26 0c0 10-13 23-13 23z"/><circle cx="24" cy="17" r="3.5"/><path d="M18.5 27c0-4 11-4 11 0"/>'),
+    "Fahrer und Lokalguides, die das Land kennen": ("#E47B02",
+        '<path d="M5 31v-7l6-8h20l6 8h6v7h-4M15 31h14M9 31H5"/><path d="M13 24h22M23 16v8"/><path d="M12 12h18"/>'
+        '<circle cx="12" cy="32" r="4"/><circle cx="33" cy="32" r="4"/>'),
+}
