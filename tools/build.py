@@ -314,7 +314,7 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 .intro-blog{color:var(--sl);margin:-8px 0 32px}
 .liste small{display:block;color:var(--mu);font-size:14px;margin-top:12px}
 .liste h2{margin:4px 0 6px}
-.reisen-h2{font-family:'League Gothic',sans-serif;font-weight:400;text-transform:uppercase;font-size:44px;letter-spacing:.02em;margin:56px 0 12px}
+.reisen-h2{font-family:'League Gothic',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,8vw,44px);overflow-wrap:break-word;letter-spacing:.02em;margin:56px 0 12px}
 .reisen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;list-style:none;padding:0;margin:0}
 .reisen-liste .reise-karte{height:100%;background:#F3F4F7}
 .ohne-bild{display:block;aspect-ratio:4/3;background:#E4E7EB;border-radius:4px}
@@ -495,13 +495,13 @@ def bildnachweis(seite_html):
 
 
 def reisen_uebersicht():
-    def karten(slugs):
-        return "".join(f"<li>{reise_karte(s)}</li>" for s in slugs if s in REISE_INFO)
-    return seite("Reisen", '<h1>Unsere Reisen</h1><p class="intro-blog">Jede Reise planen wir mit Ihnen individuell. '
+    def raster(slugs):
+        return f'<div class="reisen-raster">{"".join(bildkarte(x) for x in slugs)}</div>'
+    return seite("Reisen", START_CSS + '<h1>Unsere Reisen</h1><p class="intro-blog">Jede Reise planen wir mit Ihnen individuell. '
                  'Die Programme sind Vorschläge, die wir an Ihre Zeit und Ihre Wünsche anpassen.</p>'
-                 f'<h2 class="reisen-h2">Rundreisen</h2><ul class="reisen-liste">{karten(RUNDREISEN)}</ul>'
+                 f'<h2 class="reisen-h2">Rundreisen</h2>{raster(RUNDREISEN)}'
                  '<h2 class="reisen-h2">Tagesausflüge und Kurzreisen</h2><p class="intro-blog">Ein bis drei Tage, als Ergänzung zu einer Rundreise '
-                 f'oder für einen kurzen Aufenthalt.</p><ul class="reisen-liste">{karten(AUSFLUEGE)}</ul>')
+                 f'oder für einen kurzen Aufenthalt.</p>{raster(AUSFLUEGE)}')
 
 
 # Startseite: Abschnitt "Unsere Reisen" als feste Raster aus 2 x 4 Karten
@@ -517,13 +517,13 @@ START_REISEN = [
 ]
 START_CSS = """<style>
 .reisen-raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.reisen-raster a{position:relative;height:440px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fff;overflow:hidden;border-radius:4px}
+.reisen-raster a{position:relative;height:420px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fff;overflow:hidden;border-radius:4px}
 .reisen-raster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reisen-raster .schleier{position:absolute;inset:0;background:linear-gradient(to top,rgba(31,41,51,.92) 0%,rgba(31,41,51,.5) 45%,rgba(31,41,51,0) 75%)}
 .reisen-raster .txt{position:relative;padding:22px;display:flex;flex-direction:column;gap:8px}
-.reisen-raster .meta{font-size:15px;font-weight:700}
+.reisen-raster .meta{font-size:15px;font-weight:700;color:#fff;margin:0}
 .reisen-raster strong{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;letter-spacing:.02em}
-.reisen-raster .kurz{font-size:16px;line-height:1.45;color:#F3F4F7}
+.reisen-raster .kurz{font-size:16px;line-height:1.45;color:#F3F4F7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .reisen-raster .mehr{margin-top:6px;font-size:15px;font-weight:700;border-bottom:2px solid #E47B02;align-self:flex-start}
 .reisen-alle{display:flex;justify-content:flex-end;margin-top:4px}
 .reisen-alle a{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:#1F2933;text-decoration:none;border-bottom:2px solid #E47B02;padding-bottom:4px}
@@ -535,21 +535,36 @@ START_CSS = """<style>
 </style>"""
 
 
+ALT_REISEN = {
+    "nord-madagaskar": ("Norden", "Tsingy, Smaragdmeer und der Bergwald der Montagne d’Ambre."),
+    "sued-madagaskar": ("Süden", "Hochland, Isalo und die Strände von Ifaty."),
+    "ost-und-sued-madagaskar": ("Osten und Süden", "Regenwald und Lemuren in Andasibe, dann bis ans Meer."),
+    "osten-und-sainte-marie": ("Osten", "Pangalanes-Kanal und die Insel Sainte-Marie."),
+    "west-madagaskar": ("Westen", "Allee der Baobabs, Morondava und die Tsingy."),
+    "nosy-be": ("Nosy Be", "Nosy Komba, Nosy Tanikely und der Wald von Lokobe."),
+    "makay-sued-nach-nord": ("Expedition", "Trekking durch die Canyons des Makay."),
+}
+
+
+def bildkarte(slug, region=None, kurz=None):
+    if slug not in REISE_INFO:
+        return ""
+    titel, dauer, _ = REISE_INFO[slug]
+    if region is None or kurz is None:
+        r = NEUE_REISEN.get(slug)
+        region, kurz = (r["region"], r["lead"]) if r else ALT_REISEN.get(slug, ("", ""))
+    return (f'<a href="/reisen/{slug}/"><img src="{web_bild(REISE_BILD[slug], 640, 880)}" alt="" loading="lazy">'
+            '<span class="schleier" aria-hidden="true"></span><span class="txt">'
+            f'<span class="meta">{dauer} · {html.escape(region)}</span><strong>{html.escape(titel)}</strong>'
+            f'<span class="kurz">{html.escape(kurz)}</span><span class="mehr">Reise ansehen</span></span></a>')
+
+
 def startseite_reisen(s):
     anfang = s.find('<section id="reisen"')
     if anfang < 0:
         return s
     ende = s.find("</section>", anfang) + len("</section>")
-    karten = []
-    for slug, region, kurz in START_REISEN:
-        if slug not in REISE_INFO:
-            continue
-        titel, dauer, _ = REISE_INFO[slug]
-        karten.append(
-            f'<a href="/reisen/{slug}/"><img src="{web_bild(REISE_BILD[slug], 640, 880)}" alt="" loading="lazy">'
-            '<span class="schleier" aria-hidden="true"></span><span class="txt">'
-            f'<span class="meta">{dauer} · {html.escape(region)}</span><strong>{html.escape(titel)}</strong>'
-            f'<span class="kurz">{html.escape(kurz)}</span><span class="mehr">Reise ansehen</span></span></a>')
+    karten = [bildkarte(slug, region, kurz) for slug, region, kurz in START_REISEN]
     neu = (START_CSS + '<section id="reisen" style="background:#F9F9FB">'
            '<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:90px 40px;display:flex;flex-direction:column;gap:32px">'
            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px">'
