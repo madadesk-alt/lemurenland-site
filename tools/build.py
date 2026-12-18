@@ -29,11 +29,11 @@ BILDER = {
     "img/baobab-meer.jpg": "/bilder/imgp2774.jpg",
 }
 
-LOGO = ('<a href="/" aria-label="Lemurenland – Startseite" style="display:inline-flex;align-items:center;line-height:0">'
-        '<img src="/assets/logo-dunkel.png" alt="Lemurenland – Ihre Reise durch Madagaskar" width="232" height="110" '
-        'class="kopf-logo" style="position:static;inset:auto;display:block;height:110px;width:auto;max-width:none;object-fit:contain"></a>')
-# Weißer Kopfbereich für die gestalteten Seiten (Logo in dunklem Braun bleibt lesbar)
-KOPF_CSS = ('<style>@media (max-width:640px){.kopf-logo{height:80px!important}}</style>\n')
+LOGO = ('<a href="/" class="kopf-logo" aria-label="Lemurenland – Startseite" '
+        'style="position:static;font-family:\'League Gothic\',\'Arial Narrow\',sans-serif;font-weight:400;'
+        'font-size:40px;line-height:1;letter-spacing:.03em;text-transform:none;color:#fff;text-decoration:none">Lemurenland</a>')
+
+KOPF_CSS = ('<style>@media (max-width:640px){.kopf-logo{font-size:32px!important}}</style>\n')
 FAVICON = ('<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">\n'
            '<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">\n'
            '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n')
