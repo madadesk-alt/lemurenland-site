@@ -200,6 +200,7 @@ def statische_seite(name):
     if name == "start.html":
         s = startseite_reisen(s)
         s = reisezeit_html(s)
+        s = warum_icons(s)
         s = s.replace('<a href="#anfrage" style="color:#1F2933;background:#E47B02', TELEFON + '<a href="#anfrage" style="color:#1F2933;background:#E47B02', 1)
         s = s.replace('href="#anfrage"', 'href="/angebot-anfragen/"')
     s = re.sub(r'<li><span>Preis</span><b>[^<]*</b></li>', '', s)
@@ -384,6 +385,33 @@ def bildkarte(slug, region=None, kurz=None):
 
 
 TELEFON = '<a class="kopf-tel" href="tel:+49540159554" style="color:#E47B02;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:.02em">+49 5401 59554</a>'
+
+
+WARUM_ICONS = {
+    "Seit 2013 auf Madagaskar spezialisiert": ("#F2B661",
+        '<path d="M19 44c1.5-8 1-16-1-24h12c-2 8-2.5 16-1 24z"/><path d="M19 20c-3-3-7-4-10-3M21 20c-1-4-3-8-6-10M24 20V9M27 20c1-4 3-8 6-10M29 20c3-3 7-4 10-3M12 44h24"/>'
+        '<circle cx="8" cy="16" r="3"/><circle cx="14" cy="9" r="3"/><circle cx="24" cy="7" r="3"/><circle cx="34" cy="9" r="3"/><circle cx="40" cy="16" r="3"/>'),
+    "Team in Deutschland und in Madagaskar": ("#6FA3D1",
+        '<circle cx="13" cy="15" r="4.5"/><path d="M5 31c0-6 16-6 16 0"/><circle cx="35" cy="15" r="4.5"/><path d="M27 31c0-6 16-6 16 0"/>'
+        '<path d="M12 38q12 9 24 0" stroke-dasharray="2.5 3"/><path d="M33 35l3 3-4 1"/>'),
+    "Jede Reise individuell geplant": ("#E08A7A",
+        '<rect x="8" y="7" width="22" height="31" rx="2"/><path d="M13 15h12M13 21h12M13 27h7"/>'
+        '<path d="M29 37l11-11 3.5 3.5-11 11-4.5 1z"/><path d="M37.5 28.5l3.5 3.5"/>'),
+    "Begleitung vor Ort": ("#6FB08A",
+        '<path d="M24 43S11 30 11 20a13 13 0 0 1 26 0c0 10-13 23-13 23z"/><circle cx="24" cy="17" r="3.5"/><path d="M18.5 27c0-4 11-4 11 0"/>'),
+    "Fahrer und Lokalguides, die das Land kennen": ("#E47B02",
+        '<path d="M5 31v-7l6-8h20l6 8h6v7h-4M15 31h14M9 31H5"/><path d="M13 24h22M23 16v8"/><path d="M12 12h18"/>'
+        '<circle cx="12" cy="32" r="4"/><circle cx="33" cy="32" r="4"/>'),
+}
+
+
+def warum_icons(s):
+    for text, (farbe, pfade) in WARUM_ICONS.items():
+        alt = f'<li style="border-top:3px solid #E47B02;padding-top:16px;font-weight:600">{text}</li>'
+        svg = (f'<svg aria-hidden="true" width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="{farbe}" stroke-width="1.6" '
+               f'stroke-linecap="round" stroke-linejoin="round" style="display:block;margin-bottom:14px">{pfade}</svg>')
+        s = s.replace(alt, f'<li style="border-top:3px solid #E47B02;padding-top:20px;font-weight:600">{svg}{text}</li>')
+    return s
 
 
 def reisezeit_html(s):
