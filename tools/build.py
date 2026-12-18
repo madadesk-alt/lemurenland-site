@@ -173,8 +173,34 @@ def schreibe(rel, inhalt):
     ziel.write_text(inhalt, encoding="utf-8")
 
 
+HERO_SLIDES = [
+    ("/bilder/ty-sary-ity-dia-atao-fond-fa-tsy-ilay-baobab-misy-mena-masoandro-io.jpg", "Allee der Baobabs bei Sonnenuntergang"),
+    ("/bilder/01-133.jpg", "Boot auf türkisfarbenem Meer im Norden Madagaskars"),
+]
+HERO_CSS = """<style>
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-slide+.hero-slide{opacity:0;animation:heroWechsel 16s ease-in-out infinite}
+@keyframes heroWechsel{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-slide+.hero-slide{animation:none;opacity:0}}
+</style>
+"""
+
+
+def hero_slider(s):
+    alt = re.search(r'<img src="img/hero-baobabs.jpg" alt="Allee der Baobabs bei Sonnenuntergang"[^>]*>', s)
+    if not alt:
+        return s
+    bilder = "".join(
+        f'<img class="hero-slide" src="{src}" alt="{html.escape(text)}"' + (' fetchpriority="high"' if i == 0 else ' loading="lazy"') + '>'
+        for i, (src, text) in enumerate(HERO_SLIDES))
+    s = s[:alt.start()] + bilder + s[alt.end():]
+    return s.replace("</head>", HERO_CSS + "</head>", 1)
+
+
 def statische_seite(name):
     s = (VORLAGEN / name).read_text(encoding="utf-8")
+    if name == "start.html":
+        s = hero_slider(s)
     for alt, neu in BILDER.items():
         s = s.replace(alt, neu)
     s = s.replace("url(fonts/", "url(/assets/fonts/")
