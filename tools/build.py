@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Baut die Lemurenland-Website aus content/ und site/vorlagen/ nach _site/."""
 import html
+import json
 import re
 import shutil
 import urllib.request
@@ -47,7 +48,7 @@ LINKS = {
     "Über uns": "/uber-uns/", "Mehr über uns": "/uber-uns/", "Blog": "/blog/",
     "Impressum": "/impressum/", "Datenschutz": "/datenschutzerklarung/",
     "Datenschutzerklärung": "/datenschutzerklarung/", "AGB": "/agb/",
-    "Reisen": "/#reisen", "Reisezeit": "/#reisezeit", "Lemurenland": "/",
+    "Reisen": "/#reisen", "Reise anfragen": "/angebot-anfragen/", "Reisezeit": "/#reisezeit", "Lemurenland": "/",
 }
 
 
@@ -211,6 +212,10 @@ def statische_seite(name):
     s = re.sub(r'<div data-picture-slot="contain"[^>]*>Logo</div>', LOGO, s)
     s = re.sub(r'<a class="logo" href="[^"]*">Lemurenland</a>', LOGO, s)
     s = s.replace("</head>", FAVICON + KOPF_CSS + "</head>", 1)
+    if name == "start.html":
+        s = s.replace('href="#anfrage"', 'href="/angebot-anfragen/"')
+    if name.startswith("reise-"):
+        s = reise_formular(s, name[len("reise-"):-len(".html")])
     # Reisekarten auf der Startseite der Reihe nach verlinken
     karten = iter(REISEN_REIHENFOLGE)
     s = re.sub(r'<a href="#" (style="flex:0 0 290px)', lambda m: f'<a href="/reisen/{next(karten, "")}/" {m.group(1)}', s)
@@ -229,7 +234,7 @@ KOPF = """<!DOCTYPE html>
 <body>
 <header class="kopf"><div class="w">
 {logo}
-<nav><a href="/#reisen">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/#anfrage">Reise anfragen</a></nav>
+<nav><a href="/#reisen">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/angebot-anfragen/">Reise anfragen</a></nav>
 </div></header>
 {vor}<main class="w">
 """
@@ -302,6 +307,46 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 .liste small{display:block;color:var(--mu);font-size:14px;margin-top:12px}
 .liste h2{margin:4px 0 6px}
 .ohne-bild{display:block;aspect-ratio:4/3;background:#E4E7EB;border-radius:4px}
+.anf-hero{min-height:44vh}
+.anf-lead{font-size:20px!important;text-transform:none!important;letter-spacing:0!important;max-width:34em;margin:18px 0 0!important;line-height:1.5}
+.anf-raster{margin:56px 0 72px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+.anf-form fieldset{border:0;padding:0;margin:0 0 40px}
+.anf-form legend{font-family:'League Gothic',sans-serif;font-size:40px;text-transform:uppercase;letter-spacing:.02em;padding:0;margin:0 0 20px}
+.feld{display:block;margin:0 0 22px;font-weight:700;font-size:16px}
+.feld .lbl{display:block}
+.hilfe{display:block;font-weight:400;color:var(--mu);font-size:15px;margin:2px 0 0}
+.anf-form input:not([type=checkbox]):not([type=radio]),.anf-form select,.anf-form textarea{display:block;width:100%;margin-top:8px;font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1px solid #CBD2D9;border-radius:3px;background:#fff;color:var(--dk)}
+.anf-form textarea{resize:vertical}
+.anf-form :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.zwei.eng{gap:10px}.zwei.eng select{margin-top:8px}
+.wahl-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
+.wahl,.chip{position:relative;cursor:pointer;font-weight:400}
+.wahl input,.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.wahl span{display:block;height:100%;padding:14px 16px;border:1px solid #CBD2D9;border-radius:3px;background:#fff}
+.wahl b{display:block;font-size:17px}.wahl small{display:block;color:var(--mu);font-size:14px;line-height:1.35;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip span{display:inline-block;padding:9px 16px;border:1px solid #CBD2D9;border-radius:40px;background:#fff;font-size:16px}
+.wahl input:checked+span,.chip input:checked+span{border-color:var(--dk);background:var(--dk);color:#fff}
+.wahl input:checked+span small{color:#CBD2D9}
+.wahl input:focus-visible+span,.chip input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:400;margin:6px 0 0}
+.ck input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--dk)}
+.ck.klein{font-size:15px;margin-top:10px}
+.anf-senden{border:0;font:inherit;font-weight:700;font-size:18px;padding:16px 34px;cursor:pointer}
+.anf-fehler{background:#FDECEA;border-left:4px solid #B3261E;padding:14px 18px;margin:0 0 28px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.anf-seite{position:sticky;top:24px;display:grid;gap:16px}
+.anf-box{background:var(--dk);color:#fff;padding:24px 26px;border-radius:4px}
+.anf-box h2{margin:0 0 10px;font-size:21px}
+.anf-box p{margin:0 0 10px;font-size:16px}
+.anf-kontakt a{display:block;color:#fff;font-weight:700;font-size:19px;text-decoration:none;margin-top:6px}
+.anf-kontakt a:first-child{color:var(--or);font-size:24px}
+.anf-schritte{margin:0;padding-left:20px;font-size:16px}
+.anf-schritte li{margin:0 0 12px;padding-left:4px}
+.anf-hell{background:#F3F4F7;color:var(--dk)}
+@media (max-width:900px){.anf-raster{grid-template-columns:1fr}.anf-seite{position:static}}
+@media (max-width:560px){.zwei{grid-template-columns:1fr}.anf-form legend{font-size:34px}}
 @media (max-width:640px){.w{padding:0 20px}body{font-size:17px}.artikel{font-size:18px}.artikel-hero{min-height:48vh}}
 """
 
@@ -381,6 +426,185 @@ def datum_de(d):
     return f"{d[8:10]}.{d[5:7]}.{d[0:4]}" if len(d) >= 10 else d
 
 
+# ---------- Reiseanfrage ----------
+EMPFAENGER = "info@lemurenland.de"
+REGIONEN = [
+    ("norden", "Norden", "Diego, Ankarana, Montagne d'Ambre"),
+    ("sueden", "Süden & RN7", "Hochland, Ranomafana, Isalo"),
+    ("osten", "Osten & Sainte-Marie", "Regenwald, Indris, Buckelwale"),
+    ("westen", "Westen", "Baobabs, Tsingy, Kirindy"),
+    ("nosy-be", "Nosy Be & Inseln", "Strand, Riffe, Lokobe"),
+    ("makay", "Makay", "Canyons, Trekking, Expedition"),
+    ("offen", "Noch offen", "Beraten Sie mich"),
+]
+REISE_REGION = {"nord-madagaskar": "norden", "sued-madagaskar": "sueden", "ost-und-sued-madagaskar": "sueden",
+                "osten-und-sainte-marie": "osten", "west-madagaskar": "westen", "nosy-be": "nosy-be",
+                "makay-sued-nach-nord": "makay"}
+INTERESSEN = ["Lemuren & Tierwelt", "Wandern & Trekking", "Strand & Baden", "Begegnungen & Kultur", "Fotografie", "Ruhe & Erholung"]
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+HONEYPOT = '<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t" value="">'
+ZEIT_JS = "<script>document.querySelectorAll('input[name=t]').forEach(i=>i.value=Date.now());</script>"
+
+
+def _opt(werte, leer):
+    return f'<option value="">{leer}</option>' + "".join(f"<option>{html.escape(w)}</option>" for w in werte)
+
+
+def reise_formular(s, slug):
+    """Schliesst das kurze Anfrageformular einer Reiseseite an anfrage.php an."""
+    titel, dauer, _ = REISE_INFO.get(slug, (slug, "", []))
+    form = ('<form id="f" method="post" action="/anfrage.php">'
+            f'<input type="hidden" name="reise" value="{html.escape(titel)}, {dauer}">'
+            f'<label>Reise<input value="{html.escape(titel)}, {dauer}" readonly></label>'
+            '<label>Ihr Name<input name="name" autocomplete="name" required></label>'
+            '<label>Ihre E-Mail-Adresse<input name="email" type="email" autocomplete="email" required></label>'
+            '<label>Reisezeitraum und Personenzahl<input name="zeitraum_personen" placeholder="z. B. Juni 2027, 2 Personen"></label>'
+            '<label>Ihre Nachricht<textarea name="nachricht" rows="4"></textarea></label>'
+            '<label class="ck"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die '
+            '<a href="/datenschutzerklarung/" style="color:var(--dk)">Datenschutzerklärung</a> gelesen und bin einverstanden, '
+            'dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden.</span></label>'
+            + HONEYPOT +
+            '<button class="send" type="submit">Anfrage senden</button>'
+            f'<p style="font-size:15px;margin:4px 0 0">Mehr Wünsche? <a href="/angebot-anfragen/?reise={slug}" style="color:var(--dk)">Zum ausführlichen Anfrageformular</a></p>'
+            '</form><style>.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}</style>')
+    s = re.sub(r'<form id="f">.*?</form>', lambda m: form, s, count=1, flags=re.S)
+    s = s.replace("document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});", "")
+    fehler = ("<script>if(/[?&]fehler=/.test(location.search)){var p=document.createElement('p');"
+              "p.textContent='Ihre Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben oder schreiben Sie an " + EMPFAENGER + ".';"
+              "p.style.cssText='background:#FDECEA;border-left:4px solid #B3261E;padding:12px 16px;margin:0';"
+              "document.getElementById('f').prepend(p);}</script>")
+    return s.replace("</body>", ZEIT_JS + fehler + "</body>", 1)
+
+
+def anfrage_seite():
+    reisen = "".join(f'<option data-s="{k}">{html.escape(v[0])} ({v[1]})</option>' for k, v in REISE_INFO.items())
+    regionen = "".join(f'<label class="wahl"><input type="checkbox" name="regionen[]" value="{html.escape(t)}" data-r="{k}">'
+                       f'<span><b>{html.escape(t)}</b><small>{html.escape(u)}</small></span></label>' for k, t, u in REGIONEN)
+    interessen = "".join(f'<label class="chip"><input type="checkbox" name="interessen[]" value="{html.escape(i)}"><span>{html.escape(i)}</span></label>'
+                         for i in INTERESSEN)
+    jahre = ["2027", "2028", "2029"]
+    vor = ('<section class="artikel-hero anf-hero"><img src="' + web_bild("/bilder/01-65.jpg", 1800) + '" alt="Lagune an der Küste von Madagaskar">'
+           '<div class="w"><h1>Ihre Reise anfragen</h1>'
+           '<p class="anf-lead">Erzählen Sie uns, was Sie in Madagaskar erleben möchten. Wir stellen daraus eine Route zusammen, '
+           'die zu Ihnen passt – unverbindlich und kostenlos.</p></div></section>')
+    inhalt = f'''<div class="anf-raster">
+<form class="anf-form" method="post" action="/anfrage.php">
+<p class="anf-fehler" hidden>Ihre Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Name, E-Mail-Adresse und die Einwilligung, oder schreiben Sie uns direkt an <a href="mailto:{EMPFAENGER}">{EMPFAENGER}</a>.</p>
+<fieldset><legend>Ihre Reise</legend>
+<div class="feld"><span class="lbl">Wohin soll es gehen?</span><span class="hilfe">Mehrere Regionen möglich.</span>
+<div class="wahl-raster">{regionen}</div></div>
+<label class="feld">Gibt es schon eine Reise, die Ihnen gefällt?
+<select name="reise" id="reise"><option value="">Nein, ich möchte eine eigene Route</option>{reisen}</select></label>
+<div class="zwei">
+<div class="feld"><span class="lbl">Wann möchten Sie reisen?</span>
+<div class="zwei eng"><select name="monat" aria-label="Monat">{_opt(MONATE, "Monat")}</select><select name="jahr" aria-label="Jahr">{_opt(jahre, "Jahr")}</select></div>
+<label class="ck klein"><input type="checkbox" name="flexibel" value="ja"><span>Ich bin zeitlich flexibel</span></label></div>
+<label class="feld">Wie lange?<select name="dauer">{_opt(["bis 10 Tage", "11 bis 14 Tage", "15 bis 21 Tage", "mehr als 3 Wochen", "weiß ich noch nicht"], "Reisedauer wählen")}</select></label>
+</div>
+<div class="zwei">
+<label class="feld">Erwachsene<input type="number" name="erwachsene" min="1" max="30" value="2" inputmode="numeric"></label>
+<label class="feld">Kinder (unter 12)<input type="number" name="kinder" min="0" max="20" value="0" inputmode="numeric"></label>
+</div>
+<label class="feld">Budget pro Person, ohne internationalen Flug
+<select name="budget">{_opt(["unter 2.000 €", "2.000 bis 3.000 €", "3.000 bis 4.500 €", "über 4.500 €", "weiß ich noch nicht"], "Bitte wählen")}</select></label>
+<div class="feld"><span class="lbl">Was ist Ihnen wichtig?</span><div class="chips">{interessen}</div></div>
+<div class="feld"><span class="lbl">Wie möchten Sie übernachten?</span><div class="chips">
+<label class="chip"><input type="radio" name="unterkunft" value="Einfach und landestypisch"><span>Einfach und landestypisch</span></label>
+<label class="chip"><input type="radio" name="unterkunft" value="Komfortabel"><span>Komfortabel</span></label>
+<label class="chip"><input type="radio" name="unterkunft" value="Besonders schön"><span>Besonders schön</span></label></div></div>
+<label class="feld">Was sollten wir noch wissen?
+<textarea name="nachricht" rows="5" placeholder="z. B. Hochzeitsreise, Sie möchten unbedingt Indris sehen, keine langen Fahrtage, schon einmal in Madagaskar gewesen …"></textarea></label>
+</fieldset>
+<fieldset><legend>Über Sie</legend>
+<div class="zwei">
+<label class="feld">Vorname*<input name="vorname" autocomplete="given-name" required></label>
+<label class="feld">Nachname*<input name="nachname" autocomplete="family-name" required></label>
+</div>
+<div class="zwei">
+<label class="feld">E-Mail-Adresse*<input type="email" name="email" autocomplete="email" required></label>
+<label class="feld">Telefon<input type="tel" name="telefon" autocomplete="tel" placeholder="Für einen Rückruf"></label>
+</div>
+<div class="feld"><span class="lbl">Wie sollen wir uns melden?</span><div class="chips">
+<label class="chip"><input type="radio" name="kontaktweg" value="E-Mail" checked><span>Per E-Mail</span></label>
+<label class="chip"><input type="radio" name="kontaktweg" value="Telefon"><span>Per Telefon</span></label>
+<label class="chip"><input type="radio" name="kontaktweg" value="Videogespräch"><span>Im Videogespräch</span></label></div></div>
+<label class="feld">Wie sind Sie auf uns aufmerksam geworden?
+<select name="quelle">{_opt(["Suchmaschine", "Empfehlung von Freunden", "Unser Blog", "Social Media", "Vortrag oder Messe", "Anders"], "Bitte wählen")}</select></label>
+<label class="ck"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="/datenschutzerklarung/">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verwendet werden.*</span></label>
+{HONEYPOT}
+</fieldset>
+<button class="btn anf-senden" type="submit">Anfrage senden</button>
+<p class="hilfe">* Pflichtfelder. Alles andere hilft uns, Ihnen schneller einen passenden Vorschlag zu machen.</p>
+</form>
+<aside class="anf-seite">
+<div class="anf-box">
+<h2>Lieber persönlich sprechen?</h2>
+<p>Rufen Sie uns an oder schreiben Sie uns.</p>
+<p class="anf-kontakt"><a href="tel:+49540159554">+49 5401 59554</a><a href="mailto:{EMPFAENGER}">{EMPFAENGER}</a></p>
+</div>
+<div class="anf-box">
+<h2>So geht es weiter</h2>
+<ol class="anf-schritte">
+<li><b>Sie schicken uns Ihre Wünsche.</b> Je mehr wir wissen, desto genauer wird der Vorschlag.</li>
+<li><b>Wir melden uns persönlich</b> auf dem Weg, den Sie gewählt haben, und klären offene Fragen.</li>
+<li><b>Sie erhalten Ihren Reisevorschlag</b> mit Route, Unterkünften und Preis. Wir ändern ihn, bis er passt.</li>
+</ol>
+</div>
+<div class="anf-box anf-hell">
+<p><b>Unverbindlich und kostenlos.</b> Eine Anfrage verpflichtet Sie zu nichts.</p>
+<p><b>Mit Team vor Ort.</b> Wir planen mit unseren Partnern in Madagaskar und kennen die Strecken selbst.</p>
+</div>
+</aside>
+</div>
+<script>
+(function(){{
+var q=new URLSearchParams(location.search),r=q.get('reise'),map={json.dumps(REISE_REGION)};
+var o=document.querySelector('#reise [data-s="'+r+'"]');if(o){{o.selected=true;}}if(r&&map[r]){{var c=document.querySelector('[data-r="'+map[r]+'"]');if(c)c.checked=true;}}
+if(q.get('fehler'))document.querySelector('.anf-fehler').hidden=false;
+}})();
+</script>
+{ZEIT_JS}'''
+    return seite("Reise anfragen", inhalt, vor=vor)
+
+
+def danke_seite():
+    return seite("Vielen Dank", '<div class="text"><h1>Vielen Dank!</h1>'
+                 '<p>Ihre Anfrage ist bei uns angekommen. Wir sehen sie uns in Ruhe an und melden uns persönlich bei Ihnen.</p>'
+                 f'<p>Falls Sie in der Zwischenzeit etwas ergänzen möchten, schreiben Sie uns an <a href="mailto:{EMPFAENGER}">{EMPFAENGER}</a>.</p>'
+                 '<p><a href="/blog/">Zum Blog</a> · <a href="/">Zur Startseite</a></p></div>')
+
+
+ANFRAGE_PHP = r"""<?php
+// Reiseanfrage per E-Mail weiterleiten
+date_default_timezone_set('Europe/Berlin');
+$ziel = 'EMPFAENGER';
+function feld($n) { $v = $_POST[$n] ?? ''; if (is_array($v)) $v = implode(', ', $v); return trim(str_replace(["\r", "\0"], '', (string)$v)); }
+function zurueck($url) { header('Location: ' . $url, true, 303); exit; }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') zurueck('/angebot-anfragen/');
+$formular = (strpos($_SERVER['HTTP_REFERER'] ?? '', '/reisen/') !== false) ? ($_SERVER['HTTP_REFERER']) : '/angebot-anfragen/';
+// Spamschutz: verstecktes Feld muss leer sein, Formular nicht schneller als 3 Sekunden ausgefuellt
+if (feld('website') !== '') zurueck('/anfrage-danke/');
+$t = (int)feld('t'); if ($t > 0 && (microtime(true) * 1000 - $t) < 3000) zurueck('/anfrage-danke/');
+$name = feld('name') !== '' ? feld('name') : trim(feld('vorname') . ' ' . feld('nachname'));
+$name = str_replace("\n", ' ', $name);
+$email = str_replace("\n", '', feld('email'));
+if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || feld('datenschutz') !== 'ja' || mb_strlen(feld('nachricht')) > 5000) {
+  zurueck(strtok($formular, '?#') . '?fehler=1#anfrage');
+}
+$felder = ['reise' => 'Reise', 'regionen' => 'Regionen', 'monat' => 'Monat', 'jahr' => 'Jahr', 'flexibel' => 'Zeitlich flexibel',
+  'zeitraum_personen' => 'Zeitraum und Personen', 'dauer' => 'Reisedauer', 'erwachsene' => 'Erwachsene', 'kinder' => 'Kinder',
+  'budget' => 'Budget pro Person', 'interessen' => 'Wichtig', 'unterkunft' => 'Unterkunft', 'nachricht' => 'Nachricht',
+  'telefon' => 'Telefon', 'kontaktweg' => 'Kontakt gewünscht per', 'quelle' => 'Aufmerksam geworden durch'];
+$text = "Neue Reiseanfrage über die Website\n\nName: $name\nE-Mail: $email\n";
+foreach ($felder as $k => $label) { $v = feld($k); if ($v !== '') $text .= "$label: $v\n"; }
+$text .= "\nEinwilligung Datenschutz: ja\nGesendet: " . date('d.m.Y H:i') . "\n";
+$betreff = 'Reiseanfrage von ' . mb_substr($name, 0, 60) . (feld('reise') !== '' ? ' – ' . mb_substr(feld('reise'), 0, 60) : '');
+$kopf = "From: Lemurenland Website <website@lemurenland.de>\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+$ok = mail($ziel, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $text, $kopf);
+zurueck($ok ? '/anfrage-danke/' : strtok($formular, '?#') . '?fehler=1#anfrage');
+""".replace("EMPFAENGER", EMPFAENGER)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -425,6 +649,8 @@ def main():
     # Seiten
     for f in sorted((CONTENT / "seiten").glob("*.md")):
         meta, text = front_matter(f)
+        if meta.get("slug", f.stem) == "angebot-anfragen":
+            continue
         schreibe(f"/{meta.get('slug', f.stem)}/", seite(meta.get("title", f.stem),
                  f'<h1>{html.escape(meta.get("title", ""))}</h1><div class="text">{md(text)}</div>'))
 
@@ -454,6 +680,11 @@ def main():
     schreibe("/blog/", seite("Blog",
              '<h1>Blog</h1><p class="intro-blog">Geschichten, Orte und Wissenswertes rund um Madagaskar.</p>'
              f'<ul class="liste">{"".join(artikel_karte(a) for a in artikel)}</ul>'))
+
+    # Reiseanfrage
+    schreibe("/angebot-anfragen/", anfrage_seite())
+    schreibe("/anfrage-danke/", danke_seite())
+    (OUT / "anfrage.php").write_text(ANFRAGE_PHP, encoding="utf-8")
 
     # 404, robots, Server-Einstellungen
     schreibe("/404.html", seite("Seite nicht gefunden",
