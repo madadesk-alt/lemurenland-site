@@ -315,3 +315,30 @@ RECHT_CSS = """<style>
 .recht a:focus-visible{outline:3px solid #E47B02;outline-offset:2px}
 @media(max-width:900px){.recht.mit-verz{display:block}.recht-verz{position:static;margin-bottom:40px}.recht-kopf .w{padding-top:48px}.recht-text .klausel{padding-left:0}.recht-text .klausel strong{position:static;margin-right:6px}}
 </style>"""
+
+
+REISEART_CSS = """<style>
+.ra-hero{min-height:56vh}
+.ra-hero .ra-zurueck{display:inline-block;color:#fff;text-decoration:none;font-size:15px;border-bottom:2px solid #E47B02;margin-bottom:14px}
+.ra-hero h1{font:400 clamp(48px,9vw,110px)/.9 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;overflow-wrap:anywhere}
+.ra{padding:72px 0 96px}
+.ra-intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start}
+.ra-text p{font-size:21px;line-height:1.6;margin:0 0 20px;color:#1F2933;max-width:34em}
+.ra-box{background:#1F2933;color:#fff;padding:28px;border-radius:3px}
+.ra-box h2{font:400 32px/1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0 0 12px}
+.ra-box p{margin:0 0 18px;font-size:16px;line-height:1.5;color:#D5DAE0}
+.ra-box .btn{display:inline-block;background:#E47B02;color:#1F2933;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px;padding:14px 24px;border-radius:3px;margin-bottom:16px}
+.ra-box .ra-tel{margin:0}.ra-box .ra-tel a{color:#fff}
+.ra-punkte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:72px 0 88px;padding-top:40px;border-top:1px solid #D5DAE0}
+.ra-punkte h3{font-size:19px;margin:0 0 8px;color:#1F2933}
+.ra-punkte h3::before{content:"";display:block;width:32px;height:3px;background:#E47B02;margin-bottom:14px}
+.ra-punkte p{margin:0;font-size:16px;line-height:1.6;color:#3E4C59}
+.ra-h2{font:400 clamp(34px,5vw,48px)/1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 24px;color:#1F2933}
+.ra-hinweis{color:#52606D;margin:16px 0 80px}
+.ra-andere{display:flex;flex-wrap:wrap;gap:10px}
+.ra-andere a{padding:10px 18px;border:1px solid #CBD2D9;border-radius:40px;text-decoration:none;color:#1F2933;font-size:15px}
+.ra-andere a:hover{border-color:#E47B02}
+.ra a:focus-visible,.ra-hero a:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
+.ra-kopf .w{padding-bottom:40px}
+@media(max-width:900px){.ra-intro{grid-template-columns:1fr;gap:32px}.ra-punkte{grid-template-columns:1fr;gap:28px}.ra-text p{font-size:19px}}
+</style>"""
