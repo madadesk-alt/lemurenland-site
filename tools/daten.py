@@ -268,7 +268,7 @@ ARTEN_CSS = """<style>.arten{background:#fff;padding:96px 0 104px}.arten .in{max
 .arten h3{font:700 15px/1.2 'Josefin Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#A85A00;margin:0 0 22px;padding-top:18px;border-top:1px solid #D5DAE0}
 .arten .wer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-bottom:64px}
 .arten .wer a{text-decoration:none;color:#1F2933;display:block}
-.arten .wer .bild{aspect-ratio:4/3;overflow:hidden;border-radius:3px;margin-bottom:16px}
+.arten .wer .bild{aspect-ratio:2/3;overflow:hidden;border-radius:3px;margin-bottom:16px}
 .arten .wer img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.arten .wer a:hover img{transform:scale(1.04)}
 .arten .wer b{font:400 30px/1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em;display:block;margin-bottom:8px}
 .arten .wer p{margin:0;font-size:16px;line-height:1.5;color:#52606D}
@@ -283,7 +283,7 @@ ARTEN_CSS = """<style>.arten{background:#fff;padding:96px 0 104px}.arten .in{max
 .arten a:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.arten .wer img{transition:none}}
 @media(max-width:1000px){.arten .wer,.arten .was{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.arten{padding:64px 0 72px}.arten .in{padding:0 20px}.arten .wer{grid-template-columns:1fr}.arten .was{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.arten .was a{padding:4px}.arten .was b{font-size:17px}}
+@media(max-width:560px){.arten{padding:64px 0 72px}.arten .in{padding:0 20px}.arten .wer{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.arten .wer b{font-size:24px}.arten .wer p{font-size:14px}.arten .was{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.arten .was a{padding:4px}.arten .was b{font-size:17px}}
 </style>"""
 
 
