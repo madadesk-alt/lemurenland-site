@@ -199,6 +199,8 @@ def statische_seite(name):
     s = s.replace("</head>", FAVICON + KOPF_CSS + "</head>", 1)
     if name == "start.html":
         s = startseite_reisen(s)
+        s = reisezeit_html(s)
+        s = s.replace('<a href="#anfrage" style="color:#1F2933;background:#E47B02', TELEFON + '<a href="#anfrage" style="color:#1F2933;background:#E47B02', 1)
         s = s.replace('href="#anfrage"', 'href="/angebot-anfragen/"')
     s = re.sub(r'<li><span>Preis</span><b>[^<]*</b></li>', '', s)
     if name.startswith("reise-"):
@@ -221,7 +223,7 @@ KOPF = """<!DOCTYPE html>
 <body>
 <header class="kopf"><div class="w">
 {logo}
-<nav><a href="/reisen/">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/angebot-anfragen/">Reise anfragen</a></nav>
+<nav><a href="/reisen/">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="kopf-tel" href="tel:+49540159554" style="color:#E47B02;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:.02em">+49 5401 59554</a><a class="btn" href="/angebot-anfragen/">Reise anfragen</a></nav>
 </div></header>
 {vor}<main class="w">
 """
@@ -381,6 +383,42 @@ def bildkarte(slug, region=None, kurz=None):
             f'<span class="kurz">{html.escape(kurz)}</span><span class="mehr">Reise ansehen</span></span></a>')
 
 
+TELEFON = '<a class="kopf-tel" href="tel:+49540159554" style="color:#E47B02;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:.02em">+49 5401 59554</a>'
+
+
+def reisezeit_html(s):
+    """Ersetzt den Abschnitt Reisezeit der Startseite durch 12 ausführliche Monate mit Temperaturen."""
+    pfad = CONTENT / "reisezeit.json"
+    if not pfad.exists():
+        return s
+    d = json.loads(pfad.read_text(encoding="utf-8"))
+    tabs = "".join(f'<button class="mtab{" dry" if m["saison"] == "Trockenzeit" else ""}" role="tab" id="mt{i}" aria-controls="mp{i}" '
+                   f'aria-selected="false" data-i="{i}" type="button">{m["kurz"]}</button>' for i, m in enumerate(d["monate"]))
+    maxregen = max(w[2] for m in d["monate"] for w in m["werte"])
+    panels = []
+    for i, m in enumerate(d["monate"]):
+        zeilen = "".join(
+            f'<li><span class="rz-ort"><b>{html.escape(o)}</b><small>{html.escape(ok)}</small></span>'
+            f'<span class="rz-temp"><b>{t} °C</b><small><span>nachts</span> {n} °C</small></span>'
+            f'<span class="rz-regen"><span class="rz-balken" style="width:{max(3, round(r / maxregen * 100))}%"></span><small>{r} mm <span>Regen</span></small></span></li>'
+            for o, ok, (t, n, r) in zip(d["orte"], d["orte_klein"], m["werte"]))
+        text = "".join(f"<p>{html.escape(t)}</p>" for t in m["text"])
+        panels.append(f'<div class="rz-panel" role="tabpanel" id="mp{i}" aria-labelledby="mt{i}" hidden>'
+                      f'<div class="rz-links"><span class="rz-saison{" rz-nass" if m["saison"] == "Regenzeit" else ""}">{html.escape(m["saison"])}</span>'
+                      f'<h3>{html.escape(m["name"])} in Madagaskar</h3>{text}'
+                      f'<p class="rz-gut"><b>Gut für:</b> {html.escape(m["gut"])}</p>'
+                      f'<a href="/angebot-anfragen/">Route für {html.escape(m["name"])} anfragen</a></div>'
+                      f'<div class="rz-rechts"><span class="rz-titel">Temperaturen tagsüber</span><ul>{zeilen}</ul>'
+                      f'<p class="rz-quelle">{html.escape(d["quelle"])}</p></div></div>')
+    neu = (REISEZEIT_CSS + '<section id="reisezeit" class="rz"><h2 class="disp">Wann möchten Sie reisen?</h2>'
+           f'<div role="tablist" aria-label="Monat wählen" class="rz-tabs">{tabs}</div>{"".join(panels)}</section>')
+    s = re.sub(r'<section id="reisezeit".*?</section>', lambda _: neu, s, count=1, flags=re.S)
+    skript = ("<script>(function(){var t=document.querySelectorAll('.mtab');function sel(i){t.forEach(function(b,k){"
+              "b.setAttribute('aria-selected',k===i?'true':'false');document.getElementById('mp'+k).hidden=k!==i;});}"
+              "t.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.i);});});sel(new Date().getMonth());})();</script>")
+    return re.sub(r'<script>\s*\(function\(\)\{var L=\[.*?</script>', lambda _: skript, s, count=1, flags=re.S)
+
+
 def startseite_reisen(s):
     anfang = s.find('<section id="reisen"')
     if anfang < 0:
@@ -446,7 +484,10 @@ def reiseart_seite(slug):
               f'<a class="btn" href="/angebot-anfragen/?{a["anfrage"]}">Reise anfragen</a>'
               '<p class="ra-tel">Oder rufen Sie uns an: <a href="tel:+49540159554">+49 5401 59554</a></p></aside></div>'
               f'<div class="ra-punkte">{punkte}</div>'
-              f'<h2 class="ra-h2">Reisen, die dazu passen</h2><div class="reisen-raster">{karten}</div>'
+              + (f'<section class="ra-wissen"><h2 class="ra-h2">Gut zu wissen</h2><div class="ra-wissen-raster">'
+                 + "".join(f'<div><h3>{html.escape(t)}</h3><p>{html.escape(x)}</p></div>' for t, x in a.get("wissen", []))
+                 + '</div></section>' if a.get("wissen") else "")
+              + f'<h2 class="ra-h2">Reisen, die dazu passen</h2><div class="reisen-raster">{karten}</div>'
               '<p class="ra-hinweis">Jede Reise passen wir an Ihre Wünsche an.</p>'
               f'<h2 class="ra-h2">Andere Arten zu reisen</h2><nav class="ra-andere">{andere}</nav></div>')
     return seite(a["titel"], inhalt, vor=vor)
@@ -588,7 +629,7 @@ def anfrage_seite():
     mitreisende = "".join(f'<label class="chip"><input type="radio" name="mitreisende" value="{html.escape(t)}" data-m="{k}"><span>{html.escape(t)}</span></label>'
                           for k, t in MITREISENDE)
     jahre = ["2027", "2028", "2029"]
-    vor = ('<section class="artikel-hero anf-hero"><img src="' + web_bild("/bilder/01-65.jpg", 1800) + '" alt="Lagune an der Küste von Madagaskar">'
+    vor = ('<section class="artikel-hero anf-hero"><img src="' + web_bild("/bilder/frei-tsingy-bruecke.jpg", 1800) + '" alt="Hängebrücke über den Tsingy de Bemaraha">'
            '<div class="w"><h1>Ihre Reise anfragen</h1>'
            '<p class="anf-lead">Erzählen Sie uns, was Sie in Madagaskar erleben möchten. Wir stellen daraus eine Route zusammen, '
            'die zu Ihnen passt – unverbindlich und kostenlos.</p></div></section>')
@@ -959,7 +1000,11 @@ def main():
         schreibe("/reisearten/", reisearten_uebersicht())
 
     # Reiseanfrage
-    schreibe("/angebot-anfragen/", anfrage_seite())
+    anf = anfrage_seite()
+    nachweis = bildnachweis(anf)
+    if nachweis:
+        anf = anf.replace("<footer", nachweis + "<footer", 1)
+    schreibe("/angebot-anfragen/", anf)
     schreibe("/anfrage-danke/", danke_seite())
     (OUT / "anfrage.php").write_text(ANFRAGE_PHP, encoding="utf-8")
 

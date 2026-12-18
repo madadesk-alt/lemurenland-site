@@ -63,7 +63,7 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 .reisen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;list-style:none;padding:0;margin:0}
 .reisen-liste .reise-karte{height:100%;background:#F3F4F7}
 .ohne-bild{display:block;aspect-ratio:4/3;background:#E4E7EB;border-radius:4px}
-.anf-hero{min-height:44vh}
+.anf-hero{min-height:56vh}.anf-hero img{object-position:center 42%}
 .anf-lead{font-size:20px!important;text-transform:none!important;letter-spacing:0!important;max-width:34em;margin:18px 0 0!important;line-height:1.5}
 .anf-raster{margin:56px 0 72px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
 .anf-form fieldset{border:0;padding:0;margin:0 0 40px}
@@ -175,6 +175,7 @@ zurueck($ok ? $danke : strtok($formular, '?#') . '?fehler=1#anfrage');
 
 
 FREIE_BILDER = {
+    "frei-tsingy-bruecke.jpg": ("Tsingy de Behamara, Madagascar (26031551476).jpg", "krishna naudin", "CC BY-SA 2.0"),
     "frei-ambohimanga.jpg": ("Ambohimanga 14.jpg", "Olivier Lejade", "CC BY-SA 2.0"),
     "frei-ampefy-see.jpg": ("Le Lac d' Ampefy, Madagascar.jpg", "Dalbergiaada", "CC BY 4.0"),
     "frei-lily-wasserfall.jpg": ("Chute de la Lili.jpg", "dada bob", "CC BY 2.0"),
@@ -333,6 +334,7 @@ REISEART_CSS = """<style>
 .ra-punkte h3{font-size:19px;margin:0 0 8px;color:#1F2933}
 .ra-punkte h3::before{content:"";display:block;width:32px;height:3px;background:#E47B02;margin-bottom:14px}
 .ra-punkte p{margin:0;font-size:16px;line-height:1.6;color:#3E4C59}
+.ra-wissen{margin:0 0 88px}.ra-wissen-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}.ra-wissen h3{font-size:19px;margin:0 0 8px;color:#1F2933}.ra-wissen p{margin:0;font-size:17px;line-height:1.65;color:#3E4C59;max-width:36em}
 .ra-h2{font:400 clamp(34px,5vw,48px)/1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 24px;color:#1F2933}
 .ra-hinweis{color:#52606D;margin:16px 0 80px}
 .ra-andere{display:flex;flex-wrap:wrap;gap:10px}
@@ -340,5 +342,30 @@ REISEART_CSS = """<style>
 .ra-andere a:hover{border-color:#E47B02}
 .ra a:focus-visible,.ra-hero a:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
 .ra-kopf .w{padding-bottom:40px}
-@media(max-width:900px){.ra-intro{grid-template-columns:1fr;gap:32px}.ra-punkte{grid-template-columns:1fr;gap:28px}.ra-text p{font-size:19px}}
+@media(max-width:900px){.ra-wissen-raster{grid-template-columns:1fr;gap:24px}.ra-intro{grid-template-columns:1fr;gap:32px}.ra-punkte{grid-template-columns:1fr;gap:28px}.ra-text p{font-size:19px}}
+</style>"""
+
+
+REISEZEIT_CSS = """<style>
+.rz{max-width:1280px;margin:0 auto;box-sizing:border-box;padding:100px 40px;display:flex;flex-direction:column;gap:28px}
+.rz h2{margin:0;font-weight:700;font-size:52px;line-height:1.05}
+.rz-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.rz-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;border-top:1px solid #D5DAE0;padding-top:36px}
+.rz-panel[hidden]{display:none}
+.rz-saison{display:inline-block;font-size:14px;font-weight:700;padding:4px 10px;border-radius:3px;background:#FDEBD3;color:#A85A00;margin-bottom:12px}
+.rz-saison.rz-nass{background:#E1ECF5;color:#2E5E86}
+.rz-links h3{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;font-size:40px;line-height:1;text-transform:uppercase;letter-spacing:.02em;margin:0 0 16px}
+.rz-links p{margin:0 0 14px;color:#3E4C59;font-size:18px;line-height:1.6;max-width:36em}
+.rz-links .rz-gut{color:#1F2933}
+.rz-links a{font-weight:700;color:#A85A00}
+.rz-titel{display:block;font-weight:700;font-size:15px;color:#52606D;margin-bottom:10px}
+.rz-rechts ul{list-style:none;margin:0;padding:0}
+.rz-rechts li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.2fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #E4E7EB}
+.rz-rechts small{display:block;font-size:13px;color:#52606D}
+.rz-ort b{font-size:17px}
+.rz-temp b{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;font-size:38px;line-height:1;color:#E47B02}
+.rz-regen{display:flex;flex-direction:column;gap:6px}
+.rz-balken{display:block;height:8px;border-radius:4px;background:#5B8DB8}
+.rz-quelle{font-size:13px;color:#7B8794;margin:12px 0 0}
+@media(max-width:900px){.rz{padding:64px 20px}.rz h2{font-size:40px}.rz-panel{grid-template-columns:1fr;gap:28px}.rz-rechts li{grid-template-columns:minmax(0,1fr) auto;}.rz-regen{grid-column:1 / -1}}
 </style>"""
