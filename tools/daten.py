@@ -76,11 +76,11 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 .anf-form :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .zwei.eng{gap:10px}.zwei.eng select{margin-top:8px}
-.wahl-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
+.wahl-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
 .wahl,.chip{position:relative;cursor:pointer;font-weight:400}
 .wahl input,.chip input{position:absolute;opacity:0;width:1px;height:1px}
-.wahl span{display:block;height:100%;padding:14px 16px;border:1px solid #CBD2D9;border-radius:3px;background:#fff}
-.wahl b{display:block;font-size:17px}.wahl small{display:block;color:var(--mu);font-size:14px;line-height:1.35;margin-top:2px}
+.wahl span{display:block;height:100%;padding:9px 12px;border:1px solid #CBD2D9;border-radius:3px;background:#fff}
+.wahl b{display:block;font-size:15px;line-height:1.25}.wahl small{display:block;color:var(--mu);font-size:12.5px;line-height:1.3;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .chip span{display:inline-block;padding:9px 16px;border:1px solid #CBD2D9;border-radius:40px;background:#fff;font-size:16px}
 .wahl input:checked+span,.chip input:checked+span{border-color:var(--dk);background:var(--dk);color:#fff}
