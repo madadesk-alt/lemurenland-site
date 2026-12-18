@@ -82,7 +82,6 @@ GALERIEN = {
         ("nosy-be-andilana-1.jpg", "Der Strand von Andilana auf Nosy Be."),
         ("01-101.jpg", "Im Urwald von Lokobe, dem letzten Primärwald von Nosy Be."),
         ("01-29.jpg", "Blick aus dem Hotelgarten auf das Meer."),
-        ("slider2-3.jpg", "Nosy Be, die Parfüminsel."),
     ],
     "makay-sued-nach-nord": ["9-scaled.jpg", "23-scaled.jpg", "12-scaled.jpg", "17a-scaled.jpg", "25-scaled.jpg",
                              "29-scaled.jpg", "54-scaled.jpg", "60-scaled.jpg", "21-scaled-e1706202672868.jpg", "3-scaled.jpg"],
