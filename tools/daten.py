@@ -369,3 +369,34 @@ REISEZEIT_CSS = """<style>
 .rz-quelle{font-size:13px;color:#7B8794;margin:12px 0 0}
 @media(max-width:900px){.rz{padding:64px 20px}.rz h2{font-size:40px}.rz-panel{grid-template-columns:1fr;gap:28px}.rz-rechts li{grid-template-columns:minmax(0,1fr) auto;}.rz-regen{grid-column:1 / -1}}
 </style>"""
+
+
+UEBER_CSS = """<style>
+.ue-hero{min-height:64vh}
+.ue{padding:80px 0 40px}
+.ue h2{font:400 clamp(36px,5vw,52px)/1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 24px;color:#1F2933}
+.ue-start{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center;margin-bottom:96px}
+.ue-lova{margin:0}.ue-lova img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:3px;display:block}
+.ue-lova figcaption,.ue-raster figcaption{font-size:14px;color:#52606D;margin-top:10px}
+.ue-text p{font-size:20px;line-height:1.65;color:#1F2933;margin:0 0 18px;max-width:34em}
+.ue-fotos{margin-bottom:96px}
+.ue-raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ue-raster figure{margin:0}.ue-raster img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;display:block}
+.ue-werte{background:#F9F9FB;margin:0 -40px 96px;padding:72px 40px}
+.ue-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.ue-karten div{background:#fff;border:1px solid #E4E7EB;border-radius:3px;padding:32px}
+.ue-wort{display:block;font:400 34px/1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#E47B02;margin-bottom:12px}
+.ue-karten p{margin:0;font-size:17px;line-height:1.6;color:#3E4C59}
+.ue-schritte{margin-bottom:56px}
+.ue-schritte ol{margin:0;padding-left:24px;max-width:44em}.ue-schritte li{font-size:18px;line-height:1.6;margin-bottom:14px;color:#3E4C59}.ue-schritte b{color:#1F2933}
+.ue-cta{position:relative;min-height:420px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.ue-cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ue-cta::after{content:"";position:absolute;inset:0;background:rgba(31,41,51,.62)}
+.ue-cta .w{position:relative;z-index:1;width:100%}
+.ue-cta h2{font:400 clamp(40px,6vw,72px)/.95 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;margin:0 0 10px}
+.ue-cta p{font-size:19px;margin:0 0 24px}
+.ue-cta-knopf{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.ue-cta .btn{background:#E47B02;color:#1F2933;padding:16px 28px;border-radius:3px;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.ue-tel{color:#fff;font-size:22px;font-weight:700;text-decoration:none}
+@media(max-width:900px){.ue-start{grid-template-columns:1fr;gap:32px}.ue-raster{grid-template-columns:repeat(2,minmax(0,1fr))}.ue-karten{grid-template-columns:1fr}.ue-werte{margin:0 -20px 72px;padding:56px 20px}.ue-text p{font-size:18px}}
+</style>"""
