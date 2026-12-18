@@ -114,11 +114,11 @@ def galerie_html(slug, medien):
         if not (ziel / f"{stamm}-gross.jpg").exists():
             im = ImageOps.exif_transpose(Image.open(quelle)).convert("RGB")
             gross = im.copy(); gross.thumbnail((1600, 1600)); gross.save(ziel / f"{stamm}-gross.jpg", quality=82, optimize=True, progressive=True)
-            klein = ImageOps.fit(im, (600, 450)); klein.save(ziel / f"{stamm}-klein.jpg", quality=78, optimize=True, progressive=True)
+            klein = ImageOps.fit(im, (800, 600)); klein.save(ziel / f"{stamm}-klein.jpg", quality=78, optimize=True, progressive=True)
         text = html.escape((eigener_text or medien.get(name) or "").strip())
         kacheln.append(
             f'<figure><button type="button" data-gross="/galerie/{stamm}-gross.jpg" data-text="{text}">'
-            f'<img src="/galerie/{stamm}-klein.jpg" alt="{text}" loading="lazy" width="600" height="450"></button>'
+            f'<img src="/galerie/{stamm}-klein.jpg" alt="{text}" loading="lazy" width="800" height="600"></button>'
             + (f"<figcaption>{text}</figcaption>" if text else "") + "</figure>")
     if not kacheln:
         return ""
@@ -130,21 +130,27 @@ def galerie_html(slug, medien):
 
 
 GALERIE_CSS = """<style>
-.galerie{padding:72px 0;background:#F9F9FB}
-.galerie h2{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:48px;letter-spacing:.02em;margin:0 0 28px;color:#1F2933}
-.galerie-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-.galerie figure{margin:0}
-.galerie figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:4px;overflow:hidden}
-.galerie figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
-.galerie figure button:hover img{transform:scale(1.03)}
+.galerie{padding:80px 0 96px;background:#F1ECE4;overflow:hidden}
+.galerie h2{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:48px;letter-spacing:.02em;margin:0 0 36px;color:#1F2933}
+.galerie-raster{display:flex;flex-wrap:wrap;justify-content:center;padding:10px 0}
+.galerie figure{--r:-3deg;--y:0px;position:relative;z-index:1;width:330px;margin:14px -10px;background:#fff;padding:12px 12px 18px;min-height:0;box-shadow:0 8px 20px rgba(31,41,51,.18),0 1px 3px rgba(31,41,51,.12);transform:translateY(var(--y)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.galerie figure:nth-child(6n+2){--r:4deg;--y:14px}
+.galerie figure:nth-child(6n+3){--r:-1.5deg;--y:-8px}
+.galerie figure:nth-child(6n+4){--r:5deg;--y:10px}
+.galerie figure:nth-child(6n+5){--r:-5deg;--y:-4px}
+.galerie figure:nth-child(6n+6){--r:2deg;--y:16px}
+.galerie figure:hover,.galerie figure:focus-within{z-index:10;transform:translateY(-6px) rotate(0deg) scale(1.1);box-shadow:0 18px 40px rgba(31,41,51,.28)}
+.galerie figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.galerie figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .galerie figure button:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
-.galerie figcaption{font-size:14px;line-height:1.45;color:#3E4C59;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.galerie figcaption{font-size:15px;line-height:1.4;color:#3E4C59;margin-top:10px;min-height:2.8em;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .galerie-gross{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
 .galerie-gross::backdrop{background:rgba(17,24,31,.88)}
 .galerie-gross img{display:block;max-width:100%;max-height:80vh;margin:0 auto;border-radius:4px}
 .galerie-gross p{color:#F3F4F7;font-size:16px;line-height:1.5;margin:12px 0 0;max-width:60em}
 .galerie-gross .zu{position:absolute;top:6px;right:10px;font-size:34px;line-height:1;color:#fff;background:rgba(0,0,0,.35);border:0;border-radius:50%;width:44px;height:44px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.galerie figure img{transition:none}}
+@media (max-width:640px){.galerie figure{width:84vw;margin:12px auto}.galerie figure:nth-child(odd){--r:-2.5deg}.galerie figure:nth-child(even){--r:2.5deg}.galerie figure:hover,.galerie figure:focus-within{transform:rotate(0deg) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.galerie figure{transition:none}}
 </style>
 """
 
