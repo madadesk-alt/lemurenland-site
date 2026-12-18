@@ -219,6 +219,7 @@ def statische_seite(name):
     s = re.sub(r'<a class="logo" href="[^"]*">Lemurenland</a>', LOGO, s)
     s = s.replace("</head>", FAVICON + KOPF_CSS + "</head>", 1)
     if name == "start.html":
+        s = startseite_reisen(s)
         s = s.replace('href="#anfrage"', 'href="/angebot-anfragen/"')
     s = re.sub(r'<li><span>Preis</span><b>[^<]*</b></li>', '', s)
     if name.startswith("reise-"):
@@ -501,6 +502,63 @@ def reisen_uebersicht():
                  f'<h2 class="reisen-h2">Rundreisen</h2><ul class="reisen-liste">{karten(RUNDREISEN)}</ul>'
                  '<h2 class="reisen-h2">Tagesausflüge und Kurzreisen</h2><p class="intro-blog">Ein bis drei Tage, als Ergänzung zu einer Rundreise '
                  f'oder für einen kurzen Aufenthalt.</p><ul class="reisen-liste">{karten(AUSFLUEGE)}</ul>')
+
+
+# Startseite: Abschnitt "Unsere Reisen" als feste Raster aus 2 x 4 Karten
+START_REISEN = [
+    ("grosse-rundreise", "Ganz Madagaskar", "Regenwald, Hochland, Süden, Norden und Strand in drei Wochen."),
+    ("sued-madagaskar", "Süden", "Hochland, Isalo und die Strände von Ifaty."),
+    ("nord-madagaskar", "Norden", "Tsingy, Smaragdmeer und der Bergwald der Montagne d’Ambre."),
+    ("west-madagaskar", "Westen", "Allee der Baobabs, Morondava und die Tsingy."),
+    ("ost-und-sued-madagaskar", "Osten und Süden", "Regenwald und Lemuren in Andasibe, dann bis ans Meer."),
+    ("lemuren-naturreise", "Naturreise", "Eine Reise, die sich nach den Lemuren richtet."),
+    ("osten-und-sainte-marie", "Osten", "Pangalanes-Kanal und die Insel Sainte-Marie."),
+    ("makay-sued-nach-nord", "Expedition", "Trekking durch die Canyons des Makay."),
+]
+START_CSS = """<style>
+.reisen-raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.reisen-raster a{position:relative;height:440px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fff;overflow:hidden;border-radius:4px}
+.reisen-raster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reisen-raster .schleier{position:absolute;inset:0;background:linear-gradient(to top,rgba(31,41,51,.92) 0%,rgba(31,41,51,.5) 45%,rgba(31,41,51,0) 75%)}
+.reisen-raster .txt{position:relative;padding:22px;display:flex;flex-direction:column;gap:8px}
+.reisen-raster .meta{font-size:15px;font-weight:700}
+.reisen-raster strong{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;letter-spacing:.02em}
+.reisen-raster .kurz{font-size:16px;line-height:1.45;color:#F3F4F7}
+.reisen-raster .mehr{margin-top:6px;font-size:15px;font-weight:700;border-bottom:2px solid #E47B02;align-self:flex-start}
+.reisen-alle{display:flex;justify-content:flex-end;margin-top:4px}
+.reisen-alle a{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:#1F2933;text-decoration:none;border-bottom:2px solid #E47B02;padding-bottom:4px}
+.reisen-alle a span{font-size:24px;line-height:1;transition:transform .25s}
+.reisen-alle a:hover span{transform:translateX(6px)}
+@media (max-width:1000px){.reisen-raster{grid-template-columns:repeat(2,minmax(0,1fr))}.reisen-raster a{height:380px}}
+@media (max-width:520px){.reisen-raster{grid-template-columns:1fr}.reisen-raster a{height:340px}.reisen-alle{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.reisen-alle a span{transition:none}}
+</style>"""
+
+
+def startseite_reisen(s):
+    anfang = s.find('<section id="reisen"')
+    if anfang < 0:
+        return s
+    ende = s.find("</section>", anfang) + len("</section>")
+    karten = []
+    for slug, region, kurz in START_REISEN:
+        if slug not in REISE_INFO:
+            continue
+        titel, dauer, _ = REISE_INFO[slug]
+        karten.append(
+            f'<a href="/reisen/{slug}/"><img src="{web_bild(REISE_BILD[slug], 640, 880)}" alt="" loading="lazy">'
+            '<span class="schleier" aria-hidden="true"></span><span class="txt">'
+            f'<span class="meta">{dauer} · {html.escape(region)}</span><strong>{html.escape(titel)}</strong>'
+            f'<span class="kurz">{html.escape(kurz)}</span><span class="mehr">Reise ansehen</span></span></a>')
+    neu = (START_CSS + '<section id="reisen" style="background:#F9F9FB">'
+           '<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:90px 40px;display:flex;flex-direction:column;gap:32px">'
+           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px">'
+           '<h2 class="disp" style="margin:0;font-weight:700;font-size:52px;line-height:1.05">Unsere Reisen</h2>'
+           '<span style="color:#52606D">Jede Route lässt sich an Ihre Wünsche anpassen.</span></div>'
+           f'<div class="reisen-raster">{"".join(karten)}</div>'
+           f'<div class="reisen-alle"><a href="/reisen/">Weitere Reisen ansehen <span aria-hidden="true">→</span></a></div>'
+           '</div></section>')
+    return s[:anfang] + neu + s[ende:]
 
 
 def passende_reisen(text, anzahl=2):
