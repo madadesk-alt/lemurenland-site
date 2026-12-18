@@ -62,6 +62,28 @@ GALERIEN = {
     "ost-und-sued-madagaskar": ["18-ost-u-st-marie-2.jpg", "14-ost-u-st-marie-2.jpg"]
         + _serie("-ost-und-sued-1.jpg", [3, 6, 11, 4, 5, 9, 7, 13, 15, 16, 17, 14]),
     "sued-madagaskar": _serie("-ost-und-sued-1.jpg", [11, 3, 6, 5, 4, 9, 7, 13, 15, 16, 8, 14]),
+    "nord-madagaskar": [
+        ("01-15.jpg", "Die Tsingy Rouges: rote Erosionsnadeln bei Antsiranana."),
+        ("01-96.jpg", "Tsingy Rouges im Nachmittagslicht."),
+        ("01-100.jpg", "Türkisfarbenes Wasser am Smaragdmeer."),
+        ("01-133.jpg", "Mit dem Boot unterwegs auf dem Smaragdmeer."),
+        ("01-89.jpg", "Eine Piroge im flachen Wasser der Lagune."),
+        ("01-138.jpg", "Weißer Sandstrand im Norden der Insel."),
+        ("01-109.jpg", "Die grauen Kalksteinnadeln der Tsingy von Ankarana."),
+        ("01-68-1.jpg", "Hängebrücke über den Tsingy."),
+        ("01-141.jpg", "Wegweiser zum heiligen Wasserfall im Nationalpark Montagne d'Ambre."),
+        ("01-47.jpg", "Ein Lemur im Wald des Nordens."),
+        ("01-63.jpg", "Braunmaki im Trockenwald."),
+        ("01-60.jpg", "Ein winziges Blattchamäleon (Brookesia)."),
+        ("01-14.jpg", "Felsformationen an der Küste im Abendlicht."),
+        ("01-84.jpg", "Blick über die Küste im Norden."),
+    ],
+    "nosy-be": [
+        ("nosy-be-andilana-1.jpg", "Der Strand von Andilana auf Nosy Be."),
+        ("01-101.jpg", "Im Urwald von Lokobe, dem letzten Primärwald von Nosy Be."),
+        ("01-29.jpg", "Blick aus dem Hotelgarten auf das Meer."),
+        ("slider2-3.jpg", "Nosy Be, die Parfüminsel."),
+    ],
     "makay-sued-nach-nord": ["9-scaled.jpg", "23-scaled.jpg", "12-scaled.jpg", "17a-scaled.jpg", "25-scaled.jpg",
                              "29-scaled.jpg", "54-scaled.jpg", "60-scaled.jpg", "21-scaled-e1706202672868.jpg", "3-scaled.jpg"],
 }
@@ -83,7 +105,8 @@ def galerie_html(slug, medien):
     ziel = OUT / "galerie"
     ziel.mkdir(exist_ok=True)
     kacheln = []
-    for name in namen:
+    for eintrag in namen:
+        name, eigener_text = (eintrag if isinstance(eintrag, tuple) else (eintrag, None))
         quelle = CONTENT / "bilder" / name
         if not quelle.exists():
             continue
@@ -92,7 +115,7 @@ def galerie_html(slug, medien):
             im = ImageOps.exif_transpose(Image.open(quelle)).convert("RGB")
             gross = im.copy(); gross.thumbnail((1600, 1600)); gross.save(ziel / f"{stamm}-gross.jpg", quality=82, optimize=True, progressive=True)
             klein = ImageOps.fit(im, (600, 450)); klein.save(ziel / f"{stamm}-klein.jpg", quality=78, optimize=True, progressive=True)
-        text = html.escape((medien.get(name) or "").strip())
+        text = html.escape((eigener_text or medien.get(name) or "").strip())
         kacheln.append(
             f'<figure><button type="button" data-gross="/galerie/{stamm}-gross.jpg" data-text="{text}">'
             f'<img src="/galerie/{stamm}-klein.jpg" alt="{text}" loading="lazy" width="600" height="450"></button>'
@@ -304,19 +327,6 @@ def main():
         + f'<h2>{html.escape(a["title"])}</h2><p>{datum_de(a.get("date"))}</p></a></li>'
         for a in artikel)
     schreibe("/blog/", seite("Blog", f'<h1>Blog</h1><ul class="liste">{karten}</ul>'))
-
-    # Vorübergehend: Kontaktbogen der Fotoserie 01- zum Sortieren
-    from PIL import Image, ImageOps
-    kb = OUT / "intern-kontaktbogen"
-    kb.mkdir(exist_ok=True)
-    zellen = []
-    for f in sorted((CONTENT / "bilder").glob("01-*")):
-        if f.suffix.lower() not in (".jpg", ".jpeg", ".png"):
-            continue
-        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB"); im.thumbnail((260, 260))
-        im.save(kb / (f.stem + ".jpg"), quality=70)
-        zellen.append(f'<figure style="margin:0;width:260px"><img src="{f.stem}.jpg" style="width:260px;height:195px;object-fit:cover"><figcaption style="font:12px sans-serif">{f.name}</figcaption></figure>')
-    (kb / "index.html").write_text('<!DOCTYPE html><meta name="robots" content="noindex"><body style="margin:8px;display:flex;flex-wrap:wrap;gap:6px">' + "".join(zellen), encoding="utf-8")
 
     # 404, robots, Server-Einstellungen
     schreibe("/404.html", seite("Seite nicht gefunden",
