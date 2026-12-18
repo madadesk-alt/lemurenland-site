@@ -426,11 +426,42 @@ def rechts_seite(meta, text):
     return seite(meta.get("title", slug), f'<div class="recht{" mit-verz" if verz else ""}">{verz}<div class="recht-text">{inhalt}</div></div>', vor=vor)
 
 
+REISEARTEN = json.loads((CONTENT / "reisearten.json").read_text(encoding="utf-8")) if (CONTENT / "reisearten.json").exists() else {}
+
+
+def reiseart_seite(slug):
+    a = REISEARTEN[slug]
+    bildreise = {k: r for k, _, _, r in REISEARTEN_WER + REISEARTEN_WAS}[slug]
+    bild = web_bild(REISE_BILD.get(bildreise), 1800)
+    vor = (ARTEN_CSS + REISEART_CSS + f'<section class="artikel-hero ra-hero"><img src="{bild}" alt="">'
+           '<div class="w"><a class="ra-zurueck" href="/reisearten/">Wie möchten Sie reisen?</a>'
+           f'<h1>{html.escape(a["titel"])}</h1><p class="anf-lead">{html.escape(a["unter"])}</p></div></section>')
+    intro = "".join(f"<p>{html.escape(t)}</p>" for t in a["intro"])
+    punkte = "".join(f'<div><h3>{html.escape(t)}</h3><p>{html.escape(x)}</p></div>' for t, x in a["punkte"])
+    karten = "".join(bildkarte(r) for r in a["reisen"])
+    andere = "".join(f'<a href="/reisearten/{k}/">{html.escape(v["titel"])}</a>' for k, v in REISEARTEN.items() if k != slug)
+    inhalt = (START_CSS + '<div class="ra">'
+              f'<div class="ra-intro"><div class="ra-text">{intro}</div>'
+              '<aside class="ra-box"><h2>Ihre Reise planen</h2><p>Erzählen Sie uns, was Sie sich vorstellen. Wir melden uns persönlich mit einem Vorschlag.</p>'
+              f'<a class="btn" href="/angebot-anfragen/?{a["anfrage"]}">Reise anfragen</a>'
+              '<p class="ra-tel">Oder rufen Sie uns an: <a href="tel:+49540159554">+49 5401 59554</a></p></aside></div>'
+              f'<div class="ra-punkte">{punkte}</div>'
+              f'<h2 class="ra-h2">Reisen, die dazu passen</h2><div class="reisen-raster">{karten}</div>'
+              '<p class="ra-hinweis">Jede Reise passen wir an Ihre Wünsche an.</p>'
+              f'<h2 class="ra-h2">Andere Arten zu reisen</h2><nav class="ra-andere">{andere}</nav></div>')
+    return seite(a["titel"], inhalt, vor=vor)
+
+
+def reisearten_uebersicht():
+    vor = ('<section class="recht-kopf ra-kopf"><div class="w"><h1>Wie möchten Sie reisen?</h1></div></section>' + RECHT_CSS)
+    return seite("Wie möchten Sie reisen?", reisearten(), vor=vor)
+
+
 def reisearten():
     bild = lambda slug, b, h: web_bild(REISE_BILD.get(slug), b, h) or ""
-    wer = "".join(f'<a href="/angebot-anfragen/?mit={k}"><div class="bild"><img src="{bild(slug, 640, 480)}" alt="" loading="lazy"></div>'
+    wer = "".join(f'<a href="/reisearten/{k}/"><div class="bild"><img src="{bild(slug, 640, 480)}" alt="" loading="lazy"></div>'
                   f'<b>{html.escape(t)}</b><p>{html.escape(x)}</p></a>' for k, t, x, slug in REISEARTEN_WER)
-    was = "".join(f'<a href="/angebot-anfragen/?interesse={k}"><img src="{bild(slug, 160, 160)}" alt="" loading="lazy">'
+    was = "".join(f'<a href="/reisearten/{k}/"><img src="{bild(slug, 160, 160)}" alt="" loading="lazy">'
                   f'<span><b>{html.escape(t)}</b><span>{html.escape(x)}</span></span></a>' for k, t, x, slug in REISEARTEN_WAS)
     return (ARTEN_CSS + '<section class="arten" id="reisearten"><div class="in"><h2>Wie möchten Sie reisen?</h2>'
             '<p class="lead">Sagen Sie uns, mit wem Sie unterwegs sind und was Sie erleben möchten. Die Route stellen wir dann für Sie zusammen.</p>'
@@ -705,7 +736,7 @@ for _tsv in sorted((CONTENT / "en").glob("uebersetzungen*.tsv")):
             _de, _en = _zeile.split("\t", 1)
             UEBERSETZUNG[_de.strip()] = _en.strip()
 FEHLT = set()
-EN_PFADE = [("/reisen/", "/en/tours/"), ("/blog/", "/en/blog/"), ("/angebot-anfragen/", "/en/enquiry/"),
+EN_PFADE = [("/reisearten/", "/en/ways-to-travel/"), ("/reisen/", "/en/tours/"), ("/blog/", "/en/blog/"), ("/angebot-anfragen/", "/en/enquiry/"),
             ("/uber-uns/", "/en/about/"), ("/anfrage-danke/", "/en/thank-you/")]
 JS_EN = [
     ('["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]',
@@ -922,6 +953,10 @@ def main():
         schreibe(rel, inhalt)
 
     schreibe("/reisen/", reisen_uebersicht())
+    for slug in REISEARTEN:
+        schreibe(f"/reisearten/{slug}/", reiseart_seite(slug))
+    if REISEARTEN:
+        schreibe("/reisearten/", reisearten_uebersicht())
 
     # Reiseanfrage
     schreibe("/angebot-anfragen/", anfrage_seite())
