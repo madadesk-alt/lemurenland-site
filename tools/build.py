@@ -293,7 +293,10 @@ if _neu.exists():
         REISE_INFO[_slug] = (_r["titel"], _r["dauer"], _r["woerter"])
         REISE_BILD[_slug] = _r["bild"]
         GALERIEN[_slug] = [(g[0], g[1]) if g[1] else g[0] for g in _r["galerie"]]
-REGION_WAHL = {"Norden": "norden", "Nosy Be": "nosy-be", "Osten": "osten", "Westen": "westen", "Westküste": "westen", "Süden": "sueden"}
+REGION_WAHL = {"Norden": "norden", "Nosy Be": "nosy-be", "Osten": "osten", "Westen": "westen", "Westküste": "westen", "Süden": "sueden",
+               "Hochland": "hochland", "Nordwesten": "nordwesten", "Nordosten": "masoala", "Südosten": "tiefer-sueden",
+               "Hochland und Süden": "sueden", "Hochland und Südosten": "hochland"}
+REGION_EINZELN = {"ifaty-riff": "suedwesten", "rn7-und-anakao": "suedwesten", "tiefer-sueden": "tiefer-sueden"}
 RUNDREISEN = ["nord-madagaskar", "sued-madagaskar", "ost-und-sued-madagaskar", "osten-und-sainte-marie", "west-madagaskar",
               "nosy-be", "makay-sued-nach-nord"] + [k for k, r in NEUE_REISEN.items() if r["art"] == "rund"]
 AUSFLUEGE = [k for k, r in NEUE_REISEN.items() if r["art"] != "rund"]
@@ -440,10 +443,15 @@ def datum_de(d):
 EMPFAENGER = "info@lemurenland.de"
 REGIONEN = [
     ("norden", "Norden", "Diego, Ankarana, Montagne d'Ambre"),
-    ("sueden", "Süden & RN7", "Hochland, Ranomafana, Isalo"),
-    ("osten", "Osten & Sainte-Marie", "Regenwald, Indris, Buckelwale"),
-    ("westen", "Westen", "Baobabs, Tsingy, Kirindy"),
     ("nosy-be", "Nosy Be & Inseln", "Strand, Riffe, Lokobe"),
+    ("nordwesten", "Nordwesten", "Mahajanga, Ankarafantsika"),
+    ("masoala", "Masoala", "Regenwald am Meer, Nosy Mangabe"),
+    ("osten", "Osten & Sainte-Marie", "Andasibe, Indris, Buckelwale"),
+    ("hochland", "Hochland & Antananarivo", "Antsirabe, Ambohimanga, Itasy"),
+    ("sueden", "Süden & RN7", "Ranomafana, Andringitra, Isalo"),
+    ("suedwesten", "Südwestküste", "Ifaty, Anakao, Tuléar"),
+    ("tiefer-sueden", "Tiefer Süden & Fort Dauphin", "Berenty, Dornenwald, Kap Sainte-Marie"),
+    ("westen", "Westen", "Baobabs, Tsingy, Kirindy"),
     ("makay", "Makay", "Canyons, Trekking, Expedition"),
     ("offen", "Noch offen", "Beraten Sie mich"),
 ]
@@ -513,6 +521,7 @@ def anfrage_seite():
               f'<optgroup label="Tagesausflüge und Kurzreisen">{_opts(AUSFLUEGE)}</optgroup>')
     region = dict(REISE_REGION)
     region.update({k: REGION_WAHL[r["region"]] for k, r in NEUE_REISEN.items() if r["region"] in REGION_WAHL})
+    region.update(REGION_EINZELN)
     regionen = "".join(f'<label class="wahl"><input type="checkbox" name="regionen[]" value="{html.escape(t)}" data-r="{k}">'
                        f'<span><b>{html.escape(t)}</b><small>{html.escape(u)}</small></span></label>' for k, t, u in REGIONEN)
     interessen = "".join(f'<label class="chip"><input type="checkbox" name="interessen[]" value="{html.escape(i)}" data-i="{k}"><span>{html.escape(i)}</span></label>'
