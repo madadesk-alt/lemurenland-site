@@ -231,7 +231,7 @@ KOPF = """<!DOCTYPE html>
 {logo}
 <nav><a href="/#reisen">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/#anfrage">Reise anfragen</a></nav>
 </div></header>
-<main class="w">
+{vor}<main class="w">
 """
 
 FUSS = """</main>
@@ -269,19 +269,107 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 .liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px;padding:0;list-style:none}
 .liste a{text-decoration:none;color:var(--dk);display:block}
 .liste img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#E4E7EB}
-.liste h2{font-size:22px;margin:14px 0 6px}
+.liste h2{font-size:22px}
 .liste p{margin:0;color:var(--sl);font-size:16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin-top:40px}
 .tags li{background:#F3F4F7;padding:4px 10px;border-radius:3px;font-size:14px;color:var(--sl)}
 .fuss{border-top:1px solid #E4E7EB;color:var(--sl);font-size:15px}
 .fuss .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
 .fuss nav{display:flex;gap:22px}.fuss a{color:var(--sl)}
-@media (max-width:640px){.w{padding:0 20px}body{font-size:17px}}
+.artikel-hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:var(--dk);overflow:hidden}
+.artikel-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.artikel-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(31,41,51,.15) 30%,rgba(31,41,51,.85))}
+.artikel-hero .w{position:relative;z-index:1;width:100%;padding-bottom:48px}
+.artikel-hero.ohne{min-height:0;padding-top:64px}
+.artikel-hero p{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.artikel-hero p a{color:#fff}
+.artikel-hero h1{margin:0;max-width:16em;color:#fff}
+.artikel{max-width:42em;font-size:19px;line-height:1.75;margin-top:48px}
+.artikel p{margin:0 0 1.1em}
+.artikel h2,.artikel h3,.artikel h4,.artikel h5,.artikel h6{font-size:24px}
+.artikel strong{font-weight:700}
+.passend{max-width:42em;margin:48px 0 0;padding:28px;background:#F3F4F7;border-radius:4px}
+.passend h2{margin:0 0 16px;font-size:22px}
+.passend>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.reise-karte{display:block;text-decoration:none;color:var(--dk);background:#fff;border-radius:4px;overflow:hidden}
+.reise-karte img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.reise-karte span{display:block;padding:12px 14px;color:#A85A00;font-weight:700;font-size:15px}
+.reise-karte small{display:block;color:var(--mu);font-weight:400}
+.reise-karte b{display:block;color:var(--dk);font-size:19px;margin:2px 0 6px}
+.weitere{margin-top:72px}
+.weitere>h2{font-size:30px;margin:0 0 20px}
+.intro-blog{color:var(--sl);margin:-8px 0 32px}
+.liste small{display:block;color:var(--mu);font-size:14px;margin-top:12px}
+.liste h2{margin:4px 0 6px}
+.ohne-bild{display:block;aspect-ratio:4/3;background:#E4E7EB;border-radius:4px}
+@media (max-width:640px){.w{padding:0 20px}body{font-size:17px}.artikel{font-size:18px}.artikel-hero{min-height:48vh}}
 """
 
 
-def seite(titel, inhalt):
-    return KOPF.format(titel=html.escape(titel), logo=LOGO, favicon=FAVICON) + inhalt + FUSS
+def seite(titel, inhalt, vor=""):
+    return KOPF.format(titel=html.escape(titel), logo=LOGO, favicon=FAVICON, vor=vor) + inhalt + FUSS
+
+
+def web_bild(url, breite, hoehe=None):
+    """Verkleinerte Webfassung eines Bildes aus content/bilder (bei hoehe: zugeschnitten)."""
+    if not url or not url.startswith("/bilder/"):
+        return url
+    quelle = CONTENT / "bilder" / url[len("/bilder/"):]
+    if quelle.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp") or not quelle.exists():
+        return url
+    from PIL import Image, ImageOps
+    name = f"{quelle.stem}-{breite}{'x' + str(hoehe) if hoehe else ''}.jpg"
+    ziel = OUT / "bilder-web" / name
+    if not ziel.exists():
+        ziel.parent.mkdir(exist_ok=True)
+        try:
+            im = ImageOps.exif_transpose(Image.open(quelle)).convert("RGB")
+        except Exception:
+            return url
+        im = ImageOps.fit(im, (breite, hoehe)) if hoehe else im
+        if not hoehe:
+            im.thumbnail((breite, breite * 2))
+        im.save(ziel, quality=80, optimize=True, progressive=True)
+    return f"/bilder-web/{name}"
+
+
+REISE_INFO = {
+    "nord-madagaskar": ("Nord-Madagaskar", "12 Tage", ["diego", "antsiranana", "norden madagaskar", "montagne d'ambre", "ankarana", "tsingy rouge", "joffreville", "nördlich"]),
+    "nosy-be": ("Nosy Be", "5 Tage", ["nosy be", "lokobe", "nosy komba", "tanikely", "iranja", "parfüminsel"]),
+    "osten-und-sainte-marie": ("Osten und Sainte-Marie", "11 Tage", ["sainte marie", "sainte-marie", "andasibe", "pangalanes", "nattes", "buckelwal", "walbeobachtung", "indri"]),
+    "west-madagaskar": ("West-Madagaskar", "11 Tage", ["morondava", "kirindy", "belo sur mer", "bemaraha", "bekopaka", "allee der baobabs", "allée des baobabs", "tsingy de"]),
+    "sued-madagaskar": ("Süd-Madagaskar", "13 Tage", ["isalo", "anja", "ambalavao", "ranomafana", "fianarantsoa", "antsirabe", "rn7", "tuléar", "ifaty", "onilahy", "mazana", "karenjy"]),
+    "ost-und-sued-madagaskar": ("Ost- und Süd-Madagaskar", "15 Tage", ["andasibe", "isalo", "ranomafana", "ifaty"]),
+    "makay-sued-nach-nord": ("Makay: Süd nach Nord", "16 Tage", ["makay"]),
+}
+REISE_BILD = {
+    "nord-madagaskar": "/bilder/01-15.jpg", "nosy-be": "/bilder/01-65.jpg", "osten-und-sainte-marie": "/bilder/ost-u-st-marie.jpg",
+    "west-madagaskar": "/bilder/imgp2260.jpg", "sued-madagaskar": "/bilder/imgp3695.jpg",
+    "ost-und-sued-madagaskar": "/bilder/imgp1972.jpg", "makay-sued-nach-nord": "/bilder/9-scaled.jpg",
+}
+
+
+def passende_reisen(text, anzahl=2):
+    t = text.lower()
+    wertung = []
+    for slug, (_, _, woerter) in REISE_INFO.items():
+        n = sum(t.count(w) for w in woerter)
+        if n:
+            wertung.append((n, slug))
+    return [s for _, s in sorted(wertung, reverse=True)[:anzahl]]
+
+
+def reise_karte(slug):
+    titel, dauer, _ = REISE_INFO[slug]
+    return (f'<a class="reise-karte" href="/reisen/{slug}/"><img src="{web_bild(REISE_BILD[slug], 600, 400)}" alt="" loading="lazy">'
+            f'<span><small>{dauer}</small><b>{html.escape(titel)}</b>Reise ansehen</span></a>')
+
+
+def artikel_karte(a):
+    bild = web_bild(a.get("image"), 600, 450) if a.get("image") else ""
+    auszug = html.escape((a.get("excerpt") or "")[:150].rsplit(" ", 1)[0] + "…") if a.get("excerpt") else ""
+    return (f'<li><a href="/blog/{a["slug"]}/">' + (f'<img src="{bild}" alt="" loading="lazy">' if bild else '<span class="ohne-bild"></span>')
+            + f'<small>{datum_de(a.get("date"))}</small><h2>{html.escape(a["title"])}</h2><p>{auszug}</p></a></li>')
 
 
 def datum_de(d):
@@ -340,18 +428,28 @@ def main():
     artikel = []
     for f in sorted((CONTENT / "blog").glob("*.md"), reverse=True):
         meta, text = front_matter(f)
+        meta["_text"] = text
         artikel.append(meta)
-        bild = f'<img class="titelbild" src="{meta["image"]}" alt="{html.escape(meta.get("image_alt") or "")}">' if meta.get("image") else ""
+    for i, meta in enumerate(artikel):
+        text = meta["_text"]
+        titel = html.escape(meta["title"])
+        if meta.get("image"):
+            vor = (f'<section class="artikel-hero"><img src="{web_bild(meta["image"], 1800)}" alt="{html.escape(meta.get("image_alt") or "")}">'
+                   f'<div class="w"><p><a href="/blog/">Blog</a> · {datum_de(meta.get("date"))}</p><h1>{titel}</h1></div></section>')
+        else:
+            vor = (f'<section class="artikel-hero ohne"><div class="w"><p><a href="/blog/">Blog</a> · {datum_de(meta.get("date"))}</p>'
+                   f'<h1>{titel}</h1></div></section>')
         tags = "".join(f"<li>{html.escape(t)}</li>" for t in meta.get("tags") or [])
+        reisen = passende_reisen(meta["title"] + " " + " ".join(meta.get("tags") or []) + " " + text)
+        reisen_html = (f'<aside class="passend"><h2>Passende Reise</h2><div>{"".join(reise_karte(r) for r in reisen)}</div></aside>' if reisen else "")
+        weitere = [x for x in artikel if x is not meta][:3] if i == 0 else (artikel[max(0, i - 1):i] + artikel[i + 1:i + 3])[:3]
+        weitere_html = f'<section class="weitere"><h2>Weitere Artikel</h2><ul class="liste">{"".join(artikel_karte(x) for x in weitere)}</ul></section>'
         schreibe(f"/blog/{meta['slug']}/", seite(meta["title"],
-                 f'<h1>{html.escape(meta["title"])}</h1><p class="meta">{datum_de(meta.get("date"))}</p>{bild}'
-                 f'<div class="text">{md(text)}</div>' + (f'<ul class="tags">{tags}</ul>' if tags else "")))
-    karten = "".join(
-        f'<li><a href="/blog/{a["slug"]}/">'
-        + (f'<img src="{a["image"]}" alt="" loading="lazy">' if a.get("image") else '<img alt="">')
-        + f'<h2>{html.escape(a["title"])}</h2><p>{datum_de(a.get("date"))}</p></a></li>'
-        for a in artikel)
-    schreibe("/blog/", seite("Blog", f'<h1>Blog</h1><ul class="liste">{karten}</ul>'))
+                 f'<article class="artikel text">{md(text)}' + (f'<ul class="tags">{tags}</ul>' if tags else "") + '</article>'
+                 + reisen_html + weitere_html, vor=vor))
+    schreibe("/blog/", seite("Blog",
+             '<h1>Blog</h1><p class="intro-blog">Geschichten, Orte und Wissenswertes rund um Madagaskar.</p>'
+             f'<ul class="liste">{"".join(artikel_karte(a) for a in artikel)}</ul>'))
 
     # 404, robots, Server-Einstellungen
     schreibe("/404.html", seite("Seite nicht gefunden",
