@@ -305,6 +305,19 @@ def main():
         for a in artikel)
     schreibe("/blog/", seite("Blog", f'<h1>Blog</h1><ul class="liste">{karten}</ul>'))
 
+    # Vorübergehend: Kontaktbogen der Fotoserie 01- zum Sortieren
+    from PIL import Image, ImageOps
+    kb = OUT / "intern-kontaktbogen"
+    kb.mkdir(exist_ok=True)
+    zellen = []
+    for f in sorted((CONTENT / "bilder").glob("01-*")):
+        if f.suffix.lower() not in (".jpg", ".jpeg", ".png"):
+            continue
+        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB"); im.thumbnail((260, 260))
+        im.save(kb / (f.stem + ".jpg"), quality=70)
+        zellen.append(f'<figure style="margin:0;width:260px"><img src="{f.stem}.jpg" style="width:260px;height:195px;object-fit:cover"><figcaption style="font:12px sans-serif">{f.name}</figcaption></figure>')
+    (kb / "index.html").write_text('<!DOCTYPE html><meta name="robots" content="noindex"><body style="margin:8px;display:flex;flex-wrap:wrap;gap:6px">' + "".join(zellen), encoding="utf-8")
+
     # 404, robots, Server-Einstellungen
     schreibe("/404.html", seite("Seite nicht gefunden",
              '<h1>Seite nicht gefunden</h1><p>Diese Seite gibt es nicht. <a href="/">Zur Startseite</a></p>'))
