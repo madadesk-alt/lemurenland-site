@@ -459,7 +459,7 @@ def reisearten_uebersicht():
 
 def reisearten():
     bild = lambda slug, b, h: web_bild(REISE_BILD.get(slug), b, h) or ""
-    wer = "".join(f'<a href="/reisearten/{k}/"><div class="bild"><img src="{bild(slug, 640, 480)}" alt="" loading="lazy"></div>'
+    wer = "".join(f'<a href="/reisearten/{k}/"><div class="bild"><img src="{bild(slug, 640, 960)}" alt="" loading="lazy"></div>'
                   f'<b>{html.escape(t)}</b><p>{html.escape(x)}</p></a>' for k, t, x, slug in REISEARTEN_WER)
     was = "".join(f'<a href="/reisearten/{k}/"><img src="{bild(slug, 400, 400)}" alt="" loading="lazy">'
                   f'<span><b>{html.escape(t)}</b><span>{html.escape(x)}</span></span></a>' for k, t, x, slug in REISEARTEN_WAS)
