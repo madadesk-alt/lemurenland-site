@@ -161,7 +161,7 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || feld('datensch
   zurueck(strtok($formular, '?#') . '?fehler=1#anfrage');
 }
 $felder = ['reise' => 'Reise', 'regionen' => 'Regionen', 'monat' => 'Monat', 'jahr' => 'Jahr', 'flexibel' => 'Zeitlich flexibel',
-  'zeitraum_personen' => 'Zeitraum und Personen', 'dauer' => 'Reisedauer', 'erwachsene' => 'Erwachsene', 'kinder' => 'Kinder',
+  'zeitraum_personen' => 'Zeitraum und Personen', 'dauer' => 'Reisedauer', 'erwachsene' => 'Erwachsene', 'kinder' => 'Kinder', 'mitreisende' => 'Wer reist mit',
   'budget' => 'Budget pro Person', 'interessen' => 'Wichtig', 'unterkunft' => 'Unterkunft', 'nachricht' => 'Nachricht',
   'telefon' => 'Telefon', 'kontaktweg' => 'Kontakt gewünscht per', 'quelle' => 'Aufmerksam geworden durch', 'sprache' => 'Sprache der Website'];
 $text = "Neue Reiseanfrage über die Website\n\nName: $name\nE-Mail: $email\n";
@@ -259,4 +259,29 @@ START_CSS = """<style>
 @media (max-width:1000px){.reisen-raster{grid-template-columns:repeat(2,minmax(0,1fr))}.reisen-raster a{height:380px}}
 @media (max-width:520px){.reisen-raster{grid-template-columns:1fr}.reisen-raster a{height:340px}.reisen-alle{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){.reisen-alle a span{transition:none}}
+</style>"""
+
+
+ARTEN_CSS = """<style>.arten{background:#fff;padding:96px 0 104px}.arten .in{max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.arten h2{font:400 clamp(40px,6vw,64px)/.95 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 14px;color:#1F2933}
+.arten .lead{max-width:34em;font-size:19px;color:#3E4C59;margin:0 0 56px}
+.arten h3{font:700 15px/1.2 'Josefin Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#A85A00;margin:0 0 22px;padding-top:18px;border-top:1px solid #D5DAE0}
+.arten .wer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-bottom:64px}
+.arten .wer a{text-decoration:none;color:#1F2933;display:block}
+.arten .wer .bild{aspect-ratio:4/3;overflow:hidden;border-radius:3px;margin-bottom:16px}
+.arten .wer img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.arten .wer a:hover img{transform:scale(1.04)}
+.arten .wer b{font:400 30px/1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em;display:block;margin-bottom:8px}
+.arten .wer p{margin:0;font-size:16px;line-height:1.5;color:#52606D}
+.arten .was{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;margin-bottom:56px}
+.arten .was a{display:flex;gap:16px;align-items:center;text-decoration:none;color:#1F2933;padding:10px;border-radius:44px 8px 8px 44px;transition:background .2s}
+.arten .was a:hover{background:#F3F4F7}
+.arten .was img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4px #E47B02}
+.arten .was b{display:block;font-size:17px;line-height:1.2}.arten .was span span{font-size:14px;color:#52606D}
+.arten .fuss{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.arten .fuss .btn{background:#E47B02;border:0;color:#1F2933;padding:16px 28px;border-radius:3px;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px}
+.arten .fuss span{color:#3E4C59}
+.arten a:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.arten .wer img{transition:none}}
+@media(max-width:1000px){.arten .wer,.arten .was{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.arten{padding:64px 0 72px}.arten .in{padding:0 20px}.arten .wer{grid-template-columns:1fr}.arten .was{grid-template-columns:1fr}}
 </style>"""
