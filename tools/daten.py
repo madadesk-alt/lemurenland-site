@@ -285,3 +285,33 @@ ARTEN_CSS = """<style>.arten{background:#fff;padding:96px 0 104px}.arten .in{max
 @media(max-width:1000px){.arten .wer,.arten .was{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.arten{padding:64px 0 72px}.arten .in{padding:0 20px}.arten .wer{grid-template-columns:1fr}.arten .was{grid-template-columns:1fr}}
 </style>"""
+
+
+RECHT_CSS = """<style>
+.recht-kopf{background:#F3F4F7;border-bottom:1px solid #D5DAE0}
+.recht-kopf .w{padding-top:72px;padding-bottom:0}
+.recht-kopf .ueber{display:block;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A85A00;margin-bottom:10px}
+.recht-kopf h1{hyphens:auto;overflow-wrap:anywhere;font:400 clamp(34px,8.5vw,76px)/.95 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 36px;color:#1F2933}
+.recht-reiter{display:flex;gap:6px;flex-wrap:wrap}
+.recht-reiter a{padding:12px 18px 14px;text-decoration:none;color:#3E4C59;font-weight:600;border-bottom:3px solid transparent}
+.recht-reiter a:hover{color:#1F2933;border-bottom-color:#D5DAE0}
+.recht-reiter a[aria-current]{color:#1F2933;border-bottom-color:#E47B02;background:#fff}
+.recht{padding:64px 0 96px}
+.recht.mit-verz{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;align-items:start}
+.recht-verz{position:sticky;top:24px;font-size:15px}
+.recht-verz span{display:block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#52606D;margin-bottom:10px}
+.recht-verz ol{list-style:none;margin:0;padding:0;border-left:2px solid #D5DAE0}
+.recht-verz a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:#3E4C59;text-decoration:none;line-height:1.35}
+.recht-verz a:hover{color:#1F2933;border-left-color:#E47B02}
+.recht-text{max-width:44em;font-size:17px;line-height:1.65;color:#1F2933}
+.recht-text h2{display:flex;overflow-wrap:anywhere;hyphens:auto;gap:14px;align-items:baseline;font:400 30px/1.1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:48px 0 14px;scroll-margin-top:24px}
+.recht-text h2:first-child{margin-top:0}
+.recht-text h2 .nr{color:#E47B02;min-width:1.1em}
+.recht-text p{margin:0 0 14px}
+.recht-text .klausel{padding-left:52px;position:relative}
+.recht-text .klausel strong{position:absolute;left:0;color:#A85A00;font-weight:700}
+.recht-text ul{margin:0 0 14px;padding-left:22px}.recht-text li{margin-bottom:4px}
+.recht-text a{color:#A85A00}
+.recht a:focus-visible{outline:3px solid #E47B02;outline-offset:2px}
+@media(max-width:900px){.recht.mit-verz{display:block}.recht-verz{position:static;margin-bottom:40px}.recht-kopf .w{padding-top:48px}.recht-text .klausel{padding-left:0}.recht-text .klausel strong{position:static;margin-right:6px}}
+</style>"""

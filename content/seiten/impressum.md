@@ -1,17 +1,25 @@
 ---
 title: Impressum
 slug: impressum
-image: ''
 ---
 
-###### Lova Sandkämper
+## Angaben gemäß § 5 DDG
 
-###### Im Siek 4
+Lova Sandkämper  
+Reisevermittlung Lemurenland  
+Im Siek 4  
+49170 Hagen a. T. W.  
+Deutschland
 
-###### 49170 Hagen a.T.W
+## Kontakt
 
-###### Tel: 0540159554
+Telefon: [+49 5401 59554](tel:+49540159554)  
+E-Mail: [info@lemurenland.de](mailto:info@lemurenland.de)
 
-###### E-Mail: info@lemurenland.de
+## Steuernummer
 
-###### StNr: 65/138/11787
+65/138/11787
+
+## Fotos
+
+Die meisten Fotos stammen von Lemurenland. Einige Fotos auf den Reiseseiten stammen von Wikimedia Commons; Urheber und Lizenz stehen jeweils unten auf der betreffenden Seite.
