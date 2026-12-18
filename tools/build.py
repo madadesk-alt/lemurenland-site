@@ -224,7 +224,7 @@ KOPF = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{titel} – Lemurenland</title>
-<link rel="stylesheet" href="/assets/seite.css">
+<link rel="stylesheet" href="/assets/seite.css?v={cssv}">
 {favicon}</head>
 <body>
 <header class="kopf"><div class="w">
@@ -306,8 +306,12 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 """
 
 
+import hashlib
+CSS_VERSION = hashlib.md5(CSS.encode("utf-8")).hexdigest()[:8]
+
+
 def seite(titel, inhalt, vor=""):
-    return KOPF.format(titel=html.escape(titel), logo=LOGO, favicon=FAVICON, vor=vor) + inhalt + FUSS
+    return KOPF.format(titel=html.escape(titel), logo=LOGO, favicon=FAVICON, vor=vor, cssv=CSS_VERSION) + inhalt + FUSS
 
 
 def web_bild(url, breite, hoehe=None):
