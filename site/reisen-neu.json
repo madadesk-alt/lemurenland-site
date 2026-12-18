@@ -621,5 +621,413 @@
   ],
   "lead": "Eine Woche auf Sandpisten entlang der Küste, durch Fischerdörfer der Vezo, Mangroven und Baobabwälder.",
   "region": "Westküste"
+ },
+ "grosse-rundreise": {
+  "titel": "Große Rundreise",
+  "dauer": "21 Tage",
+  "art": "rund",
+  "bild": "/bilder/15-ost-und-sued-1.jpg",
+  "galerie": [
+   [
+    "15-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "18-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "11-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "13-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "1-sued-2.jpg",
+    ""
+   ],
+   [
+    "01-15.jpg",
+    "Die Tsingy Rouges."
+   ],
+   [
+    "01-109.jpg",
+    "Die Tsingy von Ankarana."
+   ],
+   [
+    "01-133.jpg",
+    ""
+   ],
+   [
+    "slider2-3.jpg",
+    "Strand auf Nosy Be."
+   ]
+  ],
+  "woerter": [
+   "rundreise",
+   "große reise",
+   "erste reise"
+  ],
+  "lead": "Drei Wochen vom Regenwald über das Hochland bis an den Kanal von Mosambik, dann in den Norden und zum Schluss an den Strand.",
+  "region": "Ganz Madagaskar"
+ },
+ "masoala": {
+  "titel": "Masoala und Nosy Mangabe",
+  "dauer": "7 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-masoala-strand.jpg",
+  "galerie": [
+   [
+    "frei-masoala-strand.jpg",
+    "Abend am Strand von Masoala."
+   ],
+   [
+    "frei-mausmaki-mangabe.jpg",
+    "Mausmaki auf Nosy Mangabe."
+   ],
+   [
+    "frei-chamaeleon-mangabe.jpg",
+    "Blattchamäleon auf Nosy Mangabe."
+   ]
+  ],
+  "woerter": [
+   "masoala",
+   "maroantsetra",
+   "mangabe",
+   "antongil",
+   "vari"
+  ],
+  "lead": "Wo der Regenwald bis an den Strand reicht: rote Varis, Blattschwanzgeckos und Korallen vor der Lodge.",
+  "region": "Nordosten"
+ },
+ "tsingy-und-fluss": {
+  "titel": "Tsingy über den Fluss",
+  "dauer": "11 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-bemaraha.jpg",
+  "galerie": [
+   [
+    "frei-bemaraha.jpg",
+    "Tsingy de Bemaraha."
+   ],
+   [
+    "frei-bemaraha-nadeln.jpg",
+    "Die scharfen Kalknadeln aus der Nähe."
+   ],
+   [
+    "18-west-1.jpeg",
+    ""
+   ],
+   [
+    "6-west-1.jpg",
+    ""
+   ],
+   [
+    "5-west-1.jpg",
+    ""
+   ],
+   [
+    "frei-tsiribihina.jpg",
+    "Pirogen auf dem Tsiribihina."
+   ],
+   [
+    "2-west-1.jpeg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "bemaraha",
+   "tsingy de",
+   "bekopaka",
+   "tsiribihina"
+  ],
+  "lead": "Drei Tage auf dem Tsiribihina, dann zu Fuß durch die Steinnadeln der Tsingy und zum Schluss Baobabs bei Sonnenuntergang.",
+  "region": "Westen"
+ },
+ "rn7-und-anakao": {
+  "titel": "RN7 bis Anakao",
+  "dauer": "12 Tage",
+  "art": "rund",
+  "bild": "/bilder/6-sued-2.jpg",
+  "galerie": [
+   [
+    "6-sued-2.jpg",
+    ""
+   ],
+   [
+    "2-ost-und-sued-2.jpg",
+    ""
+   ],
+   [
+    "21-sued-2.jpg",
+    ""
+   ],
+   [
+    "20-sued-2.jpg",
+    ""
+   ],
+   [
+    "13-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "frei-anakao-dorf.jpg",
+    "Der Strand von Anakao."
+   ],
+   [
+    "frei-anakao.jpg",
+    "Küste bei Anakao."
+   ]
+  ],
+  "woerter": [
+   "rn7",
+   "anakao",
+   "nosy ve",
+   "nationalstraße 7"
+  ],
+  "lead": "Die klassische Straße nach Süden, mit Zeit für das Hochland, und am Ende ein Fischerdorf, das nur mit dem Boot erreichbar ist.",
+  "region": "Hochland und Süden"
+ },
+ "zug-nach-manakara": {
+  "titel": "Zug nach Manakara",
+  "dauer": "11 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-manakara-fluss.jpg",
+  "galerie": [
+   [
+    "frei-manakara-fluss.jpg",
+    "Der Fluss bei Manakara."
+   ],
+   [
+    "frei-manakara-bahnhof.jpg",
+    "Der Bahnhof von Manakara."
+   ],
+   [
+    "frei-manakara-be.jpg",
+    "Manakara Be, das alte Viertel am Meer."
+   ],
+   [
+    "2-ost-und-sued-2.jpg",
+    ""
+   ],
+   [
+    "19-sued-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "manakara",
+   "zug",
+   "fce",
+   "pangalanes",
+   "bahn"
+  ],
+  "lead": "Einen Tag lang mit der Bahn vom Hochland hinunter zum Indischen Ozean, durch Tunnel, über Viadukte und vorbei an 17 Bahnhöfen.",
+  "region": "Hochland und Südosten"
+ },
+ "wandern-im-hochland": {
+  "titel": "Wandern im Hochland",
+  "dauer": "13 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-tsaranoro.jpg",
+  "galerie": [
+   [
+    "frei-tsaranoro.jpg",
+    "Das Tsaranoro-Tal."
+   ],
+   [
+    "frei-tsaranoro-2.jpg",
+    "Granitwände über dem Tal."
+   ],
+   [
+    "frei-tsaranoro-3.jpg",
+    "Unterwegs bei Tsaranoro."
+   ],
+   [
+    "frei-andringitra.jpg",
+    "Im Andringitra-Massiv."
+   ],
+   [
+    "15-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "13-ost-und-sued-1.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "wandern",
+   "trekking",
+   "tsaranoro",
+   "pic boby",
+   "isalo"
+  ],
+  "lead": "Jeden Tag einige Stunden zu Fuß: Regenwald, Granitwände, der Pic Boby und die Schluchten von Isalo.",
+  "region": "Hochland und Süden"
+ },
+ "zafimaniry": {
+  "titel": "Zafimaniry-Dörfer",
+  "dauer": "8 Tage",
+  "art": "rund",
+  "bild": "/bilder/2-ost-und-sued-2.jpg",
+  "galerie": [
+   [
+    "2-ost-und-sued-2.jpg",
+    ""
+   ],
+   [
+    "frei-zafimaniry-reis.jpg",
+    "Reisanbau im Land der Zafimaniry."
+   ],
+   [
+    "frei-ambositra.jpg",
+    "Ambositra."
+   ],
+   [
+    "3-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "4-ost-und-sued-1.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "zafimaniry",
+   "antoetra",
+   "ambositra",
+   "holzschnitz"
+  ],
+  "lead": "Drei Tage auf Pfaden durch die Berge zu Dörfern, in denen jedes Haus, jedes Fenster und jede Tür aus geschnitztem Holz ist.",
+  "region": "Hochland"
+ },
+ "tiefer-sueden": {
+  "titel": "Tiefer Süden",
+  "dauer": "9 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-anakao.jpg",
+  "galerie": [
+   [
+    "frei-anakao.jpg",
+    "Küste bei Anakao."
+   ],
+   [
+    "frei-anakao-dorf.jpg",
+    "Strand von Anakao."
+   ],
+   [
+    "frei-cap-sainte-marie.jpg",
+    "Wanderfalke über den Klippen am Cap Sainte-Marie."
+   ],
+   [
+    "20-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "1-sued-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "cap sainte-marie",
+   "lavanono",
+   "itampolo",
+   "faux cap",
+   "tiefer süden"
+  ],
+  "lead": "Sandpisten an der Küste entlang bis zum südlichsten Punkt der Insel, wo Strahlenschildkröten zwischen Dornbüschen leben.",
+  "region": "Süden"
+ },
+ "lemuren-naturreise": {
+  "titel": "Naturreise Lemuren",
+  "dauer": "14 Tage",
+  "art": "rund",
+  "bild": "/bilder/16-ost-u-st-marie-2.jpg",
+  "galerie": [
+   [
+    "16-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "18-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "10-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "11-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "frei-mantadia.jpg",
+    "Regenwald in Mantadia."
+   ],
+   [
+    "frei-ranomafana-gecko.jpg",
+    "Blattschwanzgecko in Ranomafana."
+   ],
+   [
+    "2.jpg",
+    "Katta im Anja-Reservat."
+   ],
+   [
+    "5-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "6-madaschleife-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "lemur",
+   "naturreise",
+   "tierwelt",
+   "fossa",
+   "sifaka"
+  ],
+  "lead": "Indris, Bambuslemuren, Kattas, Sifakas und die Fossa: eine Reise, die sich nach den Tieren richtet.",
+  "region": "Osten, Süden und Westen"
+ },
+ "hochzeitsreise": {
+  "titel": "Hochzeitsreise",
+  "dauer": "12 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-tsarabanjina.jpg",
+  "galerie": [
+   [
+    "frei-tsarabanjina.jpg",
+    "Tsarabanjina im Mitsio-Archipel."
+   ],
+   [
+    "frei-tsarabanjina-felsen.jpg",
+    "Zwei der Vier Brüder."
+   ],
+   [
+    "18-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "slider2-3.jpg",
+    "Strand auf Nosy Be."
+   ],
+   [
+    "01-29-1.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "hochzeitsreise",
+   "flitterwochen",
+   "tsarabanjina",
+   "mitsio"
+  ],
+  "lead": "Ein paar Tage Regenwald mit dem Gesang der Indris, dann Zeit für zwei auf einer kleinen Insel im Mitsio-Archipel.",
+  "region": "Osten und Nosy Be"
  }
 }
