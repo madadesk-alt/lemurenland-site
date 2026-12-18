@@ -392,7 +392,20 @@ def startseite_reisen(s):
            f'<div class="reisen-raster">{"".join(karten)}</div>'
            f'<div class="reisen-alle"><a href="/reisen/">Weitere Reisen ansehen <span aria-hidden="true">→</span></a></div>'
            '</div></section>')
-    return s[:anfang] + neu + s[ende:]
+    return s[:anfang] + neu + reisearten() + s[ende:]
+
+
+def reisearten():
+    bild = lambda slug, b, h: web_bild(REISE_BILD.get(slug), b, h) or ""
+    wer = "".join(f'<a href="/angebot-anfragen/?mit={k}"><div class="bild"><img src="{bild(slug, 640, 480)}" alt="" loading="lazy"></div>'
+                  f'<b>{html.escape(t)}</b><p>{html.escape(x)}</p></a>' for k, t, x, slug in REISEARTEN_WER)
+    was = "".join(f'<a href="/angebot-anfragen/?interesse={k}"><img src="{bild(slug, 160, 160)}" alt="" loading="lazy">'
+                  f'<span><b>{html.escape(t)}</b><span>{html.escape(x)}</span></span></a>' for k, t, x, slug in REISEARTEN_WAS)
+    return (ARTEN_CSS + '<section class="arten" id="reisearten"><div class="in"><h2>Wie möchten Sie reisen?</h2>'
+            '<p class="lead">Sagen Sie uns, mit wem Sie unterwegs sind und was Sie erleben möchten. Die Route stellen wir dann für Sie zusammen.</p>'
+            f'<h3>Wer reist mit?</h3><div class="wer">{wer}</div>'
+            f'<h3>Was möchten Sie erleben?</h3><div class="was">{was}</div>'
+            '<div class="fuss"><a class="btn" href="/angebot-anfragen/">Reise anfragen</a><span>Unverbindlich und kostenlos</span></div></div></section>')
 
 
 def passende_reisen(text, anzahl=2):
@@ -437,7 +450,27 @@ REGIONEN = [
 REISE_REGION = {"nord-madagaskar": "norden", "sued-madagaskar": "sueden", "ost-und-sued-madagaskar": "sueden",
                 "osten-und-sainte-marie": "osten", "west-madagaskar": "westen", "nosy-be": "nosy-be",
                 "makay-sued-nach-nord": "makay"}
-INTERESSEN = ["Lemuren & Tierwelt", "Wandern & Trekking", "Strand & Baden", "Begegnungen & Kultur", "Fotografie", "Ruhe & Erholung"]
+INTERESSEN = [("lemuren", "Lemuren & Tierwelt"), ("wandern", "Wandern & Trekking"), ("strand", "Strand & Baden"),
+              ("wale", "Wale beobachten"), ("fluss", "Fluss & Piste"), ("tsingy", "Tsingy & Felsen"),
+              ("kultur", "Begegnungen & Kultur"), ("zug", "Zugfahrt"), ("foto", "Fotografie"), ("ruhe", "Ruhe & Erholung")]
+MITREISENDE = [("zu-zweit", "Zu zweit"), ("kinder", "Mit Kindern"), ("freunde", "Mit Freunden"), ("allein", "Allein")]
+# Startseite: Reisearten (Wer / Was) unter den Reisen
+REISEARTEN_WER = [
+    ("zu-zweit", "Zu zweit", "Hochzeitsreise, Jubiläum oder einfach Zeit füreinander: ruhige Lodges, Inseln und Abende an den Baobabs.", "hochzeitsreise"),
+    ("kinder", "Mit Kindern", "Kurze Fahrstrecken, Lemuren aus nächster Nähe und genug Zeit am Strand.", "fort-dauphin-berenty"),
+    ("freunde", "Mit Freunden", "Eigener Fahrer und Guide für Ihre Gruppe, Termin und Tempo bestimmen Sie.", "west-madagaskar"),
+    ("allein", "Allein unterwegs", "Von unserem Team vor Ort begleitet, mit Fahrer und Guide auf der ganzen Strecke.", "andringitra-trekking"),
+]
+REISEARTEN_WAS = [
+    ("lemuren", "Lemuren und Regenwald", "Indris, Kattas und Chamäleons", "lemuren-naturreise"),
+    ("wandern", "Wandern", "Andringitra, Isalo, Hochland", "wandern-im-hochland"),
+    ("strand", "Strände und Inseln", "Nosy Be, Iranja, Sainte-Marie", "nosy-iranja"),
+    ("wale", "Wale beobachten", "Juli bis September", "sainte-marie-wale"),
+    ("fluss", "Fluss und Piste", "Tsiribihina, Makay, der Westen", "tsiribihina"),
+    ("tsingy", "Tsingy und Felsen", "Bemaraha, Ankarana, rote Tsingy", "tsingy-und-fluss"),
+    ("kultur", "Dörfer und Handwerk", "Zafimaniry, Ambalavao, Märkte", "anja-ambalavao"),
+    ("zug", "Mit dem Zug", "Von Fianarantsoa nach Manakara", "zug-nach-manakara"),
+]
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 HONEYPOT = '<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t" value="">'
 ZEIT_JS = "<script>document.querySelectorAll('input[name=t]').forEach(i=>i.value=Date.now());</script>"
@@ -482,8 +515,10 @@ def anfrage_seite():
     region.update({k: REGION_WAHL[r["region"]] for k, r in NEUE_REISEN.items() if r["region"] in REGION_WAHL})
     regionen = "".join(f'<label class="wahl"><input type="checkbox" name="regionen[]" value="{html.escape(t)}" data-r="{k}">'
                        f'<span><b>{html.escape(t)}</b><small>{html.escape(u)}</small></span></label>' for k, t, u in REGIONEN)
-    interessen = "".join(f'<label class="chip"><input type="checkbox" name="interessen[]" value="{html.escape(i)}"><span>{html.escape(i)}</span></label>'
-                         for i in INTERESSEN)
+    interessen = "".join(f'<label class="chip"><input type="checkbox" name="interessen[]" value="{html.escape(i)}" data-i="{k}"><span>{html.escape(i)}</span></label>'
+                         for k, i in INTERESSEN)
+    mitreisende = "".join(f'<label class="chip"><input type="radio" name="mitreisende" value="{html.escape(t)}" data-m="{k}"><span>{html.escape(t)}</span></label>'
+                          for k, t in MITREISENDE)
     jahre = ["2027", "2028", "2029"]
     vor = ('<section class="artikel-hero anf-hero"><img src="' + web_bild("/bilder/01-65.jpg", 1800) + '" alt="Lagune an der Küste von Madagaskar">'
            '<div class="w"><h1>Ihre Reise anfragen</h1>'
@@ -503,6 +538,7 @@ def anfrage_seite():
 <label class="ck klein"><input type="checkbox" name="flexibel" value="ja"><span>Ich bin zeitlich flexibel</span></label></div>
 <label class="feld">Wie lange?<select name="dauer">{_opt(["bis 10 Tage", "11 bis 14 Tage", "15 bis 21 Tage", "mehr als 3 Wochen", "weiß ich noch nicht"], "Reisedauer wählen")}</select></label>
 </div>
+<div class="feld"><span class="lbl">Wer reist mit?</span><div class="chips">{mitreisende}</div></div>
 <div class="zwei">
 <label class="feld">Erwachsene<input type="number" name="erwachsene" min="1" max="30" value="2" inputmode="numeric"></label>
 <label class="feld">Kinder (unter 12)<input type="number" name="kinder" min="0" max="20" value="0" inputmode="numeric"></label>
@@ -560,6 +596,8 @@ def anfrage_seite():
 (function(){{
 var q=new URLSearchParams(location.search),r=q.get('reise'),map={json.dumps(region)};
 var o=document.querySelector('#reise [data-s="'+r+'"]');if(o){{o.selected=true;}}if(r&&map[r]){{var c=document.querySelector('[data-r="'+map[r]+'"]');if(c)c.checked=true;}}
+(q.get('interesse')||'').split(',').forEach(function(k){{var i=document.querySelector('[data-i="'+k+'"]');if(i)i.checked=true;}});
+var m=document.querySelector('[data-m="'+q.get('mit')+'"]');if(m)m.checked=true;
 if(q.get('fehler'))document.querySelector('.anf-fehler').hidden=false;
 }})();
 </script>
