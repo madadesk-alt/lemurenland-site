@@ -51,6 +51,88 @@ LINKS = {
 }
 
 
+# Bildergalerien der Reisen (Dateien aus content/bilder, Bildunterschrift aus medien.json)
+def _serie(endung, nummern):
+    return [f"{n}{endung}" for n in nummern]
+
+GALERIEN = {
+    "osten-und-sainte-marie": _serie("-ost-u-st-marie-2.jpg", [8, 18, 10, 11, 14, 12, 9, 15, 16, 1, 19, 20, 21, 2]),
+    "west-madagaskar": ["2-west-1.jpeg", "9-west-1.jpg", "18-west-1.jpeg", "6-west-1.jpg", "5-west-1.jpg", "4-west-1.jpg",
+                        "8west-1.jpg", "7-west-1.jpg", "17-west-1.jpeg", "1-west-1.jpg", "11-west-1.jpg", "3-west-1.jpg"],
+    "ost-und-sued-madagaskar": ["18-ost-u-st-marie-2.jpg", "14-ost-u-st-marie-2.jpg"]
+        + _serie("-ost-und-sued-1.jpg", [3, 6, 11, 4, 5, 9, 7, 13, 15, 16, 17, 14]),
+    "sued-madagaskar": _serie("-ost-und-sued-1.jpg", [11, 3, 6, 5, 4, 9, 7, 13, 15, 16, 8, 14]),
+    "makay-sued-nach-nord": ["9-scaled.jpg", "23-scaled.jpg", "12-scaled.jpg", "17a-scaled.jpg", "25-scaled.jpg",
+                             "29-scaled.jpg", "54-scaled.jpg", "60-scaled.jpg", "21-scaled-e1706202672868.jpg", "3-scaled.jpg"],
+}
+
+
+def bilder_vorbereiten():
+    try:
+        from PIL import Image  # noqa
+    except ImportError:
+        import subprocess, sys
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow"], check=True)
+
+
+def galerie_html(slug, medien):
+    namen = GALERIEN.get(slug)
+    if not namen:
+        return ""
+    from PIL import Image, ImageOps
+    ziel = OUT / "galerie"
+    ziel.mkdir(exist_ok=True)
+    kacheln = []
+    for name in namen:
+        quelle = CONTENT / "bilder" / name
+        if not quelle.exists():
+            continue
+        stamm = Path(name).stem
+        if not (ziel / f"{stamm}-gross.jpg").exists():
+            im = ImageOps.exif_transpose(Image.open(quelle)).convert("RGB")
+            gross = im.copy(); gross.thumbnail((1600, 1600)); gross.save(ziel / f"{stamm}-gross.jpg", quality=82, optimize=True, progressive=True)
+            klein = ImageOps.fit(im, (600, 450)); klein.save(ziel / f"{stamm}-klein.jpg", quality=78, optimize=True, progressive=True)
+        text = html.escape((medien.get(name) or "").strip())
+        kacheln.append(
+            f'<figure><button type="button" data-gross="/galerie/{stamm}-gross.jpg" data-text="{text}">'
+            f'<img src="/galerie/{stamm}-klein.jpg" alt="{text}" loading="lazy" width="600" height="450"></button>'
+            + (f"<figcaption>{text}</figcaption>" if text else "") + "</figure>")
+    if not kacheln:
+        return ""
+    return GALERIE_CSS + (
+        '<section class="galerie"><div class="w"><h2>Eindrücke von unterwegs</h2>'
+        f'<div class="galerie-raster">{"".join(kacheln)}</div></div>'
+        '<dialog class="galerie-gross"><button type="button" class="zu" aria-label="Schließen">×</button>'
+        '<img alt=""><p></p></dialog></section>') + GALERIE_JS
+
+
+GALERIE_CSS = """<style>
+.galerie{padding:72px 0;background:#F9F9FB}
+.galerie h2{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:48px;letter-spacing:.02em;margin:0 0 28px;color:#1F2933}
+.galerie-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.galerie figure{margin:0}
+.galerie figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:4px;overflow:hidden}
+.galerie figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.galerie figure button:hover img{transform:scale(1.03)}
+.galerie figure button:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
+.galerie figcaption{font-size:14px;line-height:1.45;color:#3E4C59;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.galerie-gross{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
+.galerie-gross::backdrop{background:rgba(17,24,31,.88)}
+.galerie-gross img{display:block;max-width:100%;max-height:80vh;margin:0 auto;border-radius:4px}
+.galerie-gross p{color:#F3F4F7;font-size:16px;line-height:1.5;margin:12px 0 0;max-width:60em}
+.galerie-gross .zu{position:absolute;top:6px;right:10px;font-size:34px;line-height:1;color:#fff;background:rgba(0,0,0,.35);border:0;border-radius:50%;width:44px;height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.galerie figure img{transition:none}}
+</style>
+"""
+
+GALERIE_JS = """<script>
+(function(){var d=document.querySelector('.galerie-gross');if(!d||!d.showModal)return;var i=d.querySelector('img'),p=d.querySelector('p');
+document.querySelectorAll('.galerie figure button').forEach(function(b){b.addEventListener('click',function(){i.src=b.dataset.gross;i.alt=b.dataset.text||'';p.textContent=b.dataset.text||'';d.showModal();});});
+d.querySelector('.zu').addEventListener('click',function(){d.close();});d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
+</script>
+"""
+
+
 def front_matter(path):
     text = path.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
@@ -178,8 +260,18 @@ def main():
 
     # Gestaltete Seiten
     schreibe("/", statische_seite("start.html"))
+    bilder_vorbereiten()
+    medien = {}
+    if (CONTENT / "medien.json").exists():
+        import json
+        medien = {m["datei"].split("/")[-1]: m.get("alt", "") for m in json.loads((CONTENT / "medien.json").read_text(encoding="utf-8"))}
     for v in sorted(VORLAGEN.glob("reise-*.html")):
-        schreibe(f"/reisen/{v.stem[len('reise-'):]}/", statische_seite(v.name))
+        slug = v.stem[len('reise-'):]
+        seite_html = statische_seite(v.name)
+        gal = galerie_html(slug, medien)
+        if gal:
+            seite_html = seite_html.replace('<section class="inc">', gal + '<section class="inc">', 1)
+        schreibe(f"/reisen/{slug}/", seite_html)
 
     # Übrige Reisen (noch ohne eigenes Design)
     for f in sorted((CONTENT / "reisen").glob("*.md")):
