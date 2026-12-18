@@ -48,7 +48,7 @@ LINKS = {
     "Über uns": "/uber-uns/", "Mehr über uns": "/uber-uns/", "Blog": "/blog/",
     "Impressum": "/impressum/", "Datenschutz": "/datenschutzerklarung/",
     "Datenschutzerklärung": "/datenschutzerklarung/", "AGB": "/agb/",
-    "Reisen": "/#reisen", "Reise anfragen": "/angebot-anfragen/", "Reisezeit": "/#reisezeit", "Lemurenland": "/",
+    "Reisen": "/reisen/", "Reise anfragen": "/angebot-anfragen/", "Reisezeit": "/#reisezeit", "Lemurenland": "/",
 }
 
 
@@ -214,6 +214,7 @@ def statische_seite(name):
     s = s.replace("</head>", FAVICON + KOPF_CSS + "</head>", 1)
     if name == "start.html":
         s = s.replace('href="#anfrage"', 'href="/angebot-anfragen/"')
+    s = re.sub(r'<li><span>Preis</span><b>[^<]*</b></li>', '', s)
     if name.startswith("reise-"):
         s = reise_formular(s, name[len("reise-"):-len(".html")])
     # Reisekarten auf der Startseite der Reihe nach verlinken
@@ -234,7 +235,7 @@ KOPF = """<!DOCTYPE html>
 <body>
 <header class="kopf"><div class="w">
 {logo}
-<nav><a href="/#reisen">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/angebot-anfragen/">Reise anfragen</a></nav>
+<nav><a href="/reisen/">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/angebot-anfragen/">Reise anfragen</a></nav>
 </div></header>
 {vor}<main class="w">
 """
@@ -306,6 +307,9 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 .intro-blog{color:var(--sl);margin:-8px 0 32px}
 .liste small{display:block;color:var(--mu);font-size:14px;margin-top:12px}
 .liste h2{margin:4px 0 6px}
+.reisen-h2{font-family:'League Gothic',sans-serif;font-weight:400;text-transform:uppercase;font-size:44px;letter-spacing:.02em;margin:56px 0 12px}
+.reisen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.reisen-liste .reise-karte{height:100%;background:#F3F4F7}
 .ohne-bild{display:block;aspect-ratio:4/3;background:#E4E7EB;border-radius:4px}
 .anf-hero{min-height:44vh}
 .anf-lead{font-size:20px!important;text-transform:none!important;letter-spacing:0!important;max-width:34em;margin:18px 0 0!important;line-height:1.5}
@@ -398,6 +402,81 @@ REISE_BILD = {
 }
 
 
+# Weitere Reisen und Ausflüge (aus site/reisen-neu.json)
+NEUE_REISEN = {}
+_neu = ROOT / "site" / "reisen-neu.json"
+if _neu.exists():
+    NEUE_REISEN = json.loads(_neu.read_text(encoding="utf-8"))
+    for _slug, _r in NEUE_REISEN.items():
+        REISE_INFO[_slug] = (_r["titel"], _r["dauer"], _r["woerter"])
+        REISE_BILD[_slug] = _r["bild"]
+        GALERIEN[_slug] = [(g[0], g[1]) if g[1] else g[0] for g in _r["galerie"]]
+REGION_WAHL = {"Norden": "norden", "Nosy Be": "nosy-be", "Osten": "osten", "Westen": "westen", "Westküste": "westen", "Süden": "sueden"}
+RUNDREISEN = ["nord-madagaskar", "sued-madagaskar", "ost-und-sued-madagaskar", "osten-und-sainte-marie", "west-madagaskar",
+              "nosy-be", "makay-sued-nach-nord"] + [k for k, r in NEUE_REISEN.items() if r["art"] == "rund"]
+AUSFLUEGE = [k for k, r in NEUE_REISEN.items() if r["art"] != "rund"]
+
+# Freie Fotos von Wikimedia Commons: Datei -> (Titel auf Commons, Urheber, Lizenz)
+FREIE_BILDER = {
+    "frei-ambohimanga.jpg": ("Ambohimanga 14.jpg", "Olivier Lejade", "CC BY-SA 2.0"),
+    "frei-ampefy-see.jpg": ("Le Lac d' Ampefy, Madagascar.jpg", "Dalbergiaada", "CC BY 4.0"),
+    "frei-lily-wasserfall.jpg": ("Chute de la Lili.jpg", "dada bob", "CC BY 2.0"),
+    "frei-berenty-kattas.jpg": ("Ringtailed Lemurs in Berenty.jpg", "David Dennis", "CC BY-SA 2.0"),
+    "frei-berenty-sifaka.jpg": ("Verreaux's sifaka - Berenty Reserve 2012-09-27.jpg", "Swingmatism", "CC BY-SA 4.0"),
+    "frei-ankarafantsika.jpg": ("Lake Ravelobe, Ankarafantsika National Park, Madagascar (4466571985).jpg", "Frank Vassen", "CC BY 2.0"),
+    "frei-cirque-rouge.jpg": ("Le fabuleux Cirque Rouge de Mahajanga.jpg", "Koloina2006", "CC0"),
+    "frei-mahajanga.jpg": ("Mahajanga Corniche.jpg", "Da flow", "CC BY-SA 3.0"),
+    "frei-ankarokaroka.jpg": ("Canyon d'ankarokaroka.jpg", "Papango401", "CC BY-SA 4.0"),
+    "frei-tsiribihina.jpg": ("Tsiribihina River.jpg", "Bernard Gagnon", "CC BY-SA 3.0"),
+    "frei-belo-sur-mer.jpg": ("Pêche Belo sur mer, Madagascar.jpg", "Cactus0625", "CC BY-SA 4.0"),
+    "frei-nosy-iranja.jpg": ("Nosy Iranja, Madagascar, 2025-09-17, DD 12.jpg", "Diego Delso", "CC BY-SA 4.0"),
+    "frei-nosy-iranja-strand.jpg": ("Nosy Iranja, Madagascar, 2025-09-17, DD 18.jpg", "Diego Delso", "CC BY-SA 4.0"),
+    "frei-dornenwald-ifaty.jpg": ("Spiny forest 1, Ifaty, Madagascar.jpg", "MeegsC", "CC BY-SA 3.0"),
+    "frei-andringitra.jpg": ("Andringitra, Madagascar by Effervescing Elephant-11.jpg", "Chris (Effervescing Elephant)", "CC BY-SA 2.0"),
+    "frei-andringitra-plateau.jpg": ("Andringitra, Madagascar by Effervescing Elephant-05.jpg", "Chris (Effervescing Elephant)", "CC BY-SA 2.0"),
+    "frei-montagne-d-ambre.jpg": ("Waterfall Montagne d Ambre MS5563.jpg", "Marco Schmidt", "CC BY-SA 3.0"),
+}
+
+
+def freie_bilder_laden():
+    import urllib.parse
+    for datei, (titel, _, _) in FREIE_BILDER.items():
+        ziel = CONTENT / "bilder" / datei
+        if ziel.exists():
+            continue
+        url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(titel.replace(" ", "_")) + "?width=1600"
+        anfrage = urllib.request.Request(url, headers={"User-Agent": "LemurenlandWebsiteBuild/1.0 (info@lemurenland.de)"})
+        try:
+            ziel.write_bytes(urllib.request.urlopen(anfrage, timeout=60).read())
+        except Exception as fehler:
+            print("Bild nicht geladen:", datei, fehler)
+
+
+def bildnachweis(seite_html):
+    namen = sorted(set(m + ".jpg" for m in re.findall(r"(frei-[a-z0-9-]+?)(?:-gross|-klein|-\d+(?:x\d+)?)?\.jpg", seite_html)))
+    if not namen:
+        return ""
+    import urllib.parse
+    teile = []
+    for n in namen:
+        if n in FREIE_BILDER:
+            titel, autor, lizenz = FREIE_BILDER[n]
+            link = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(titel.replace(" ", "_"))
+            teile.append(f'<a href="{link}" rel="noopener">{html.escape(autor)}</a> ({lizenz})')
+    return ('<p style="max-width:1120px;margin:0 auto;padding:18px 32px;font-size:13px;color:#52606D">Fotos: '
+            + ", ".join(teile) + ", über Wikimedia Commons.</p>")
+
+
+def reisen_uebersicht():
+    def karten(slugs):
+        return "".join(f"<li>{reise_karte(s)}</li>" for s in slugs if s in REISE_INFO)
+    return seite("Reisen", '<h1>Unsere Reisen</h1><p class="intro-blog">Jede Reise planen wir mit Ihnen individuell. '
+                 'Die Programme sind Vorschläge, die wir an Ihre Zeit und Ihre Wünsche anpassen.</p>'
+                 f'<h2 class="reisen-h2">Rundreisen</h2><ul class="reisen-liste">{karten(RUNDREISEN)}</ul>'
+                 '<h2 class="reisen-h2">Tagesausflüge und Kurzreisen</h2><p class="intro-blog">Ein bis drei Tage, als Ergänzung zu einer Rundreise '
+                 f'oder für einen kurzen Aufenthalt.</p><ul class="reisen-liste">{karten(AUSFLUEGE)}</ul>')
+
+
 def passende_reisen(text, anzahl=2):
     t = text.lower()
     wertung = []
@@ -477,7 +556,12 @@ def reise_formular(s, slug):
 
 
 def anfrage_seite():
-    reisen = "".join(f'<option data-s="{k}">{html.escape(v[0])} ({v[1]})</option>' for k, v in REISE_INFO.items())
+    def _opts(slugs):
+        return "".join(f'<option data-s="{k}">{html.escape(REISE_INFO[k][0])} ({REISE_INFO[k][1]})</option>' for k in slugs if k in REISE_INFO)
+    reisen = (f'<optgroup label="Rundreisen">{_opts(RUNDREISEN)}</optgroup>'
+              f'<optgroup label="Tagesausflüge und Kurzreisen">{_opts(AUSFLUEGE)}</optgroup>')
+    region = dict(REISE_REGION)
+    region.update({k: REGION_WAHL[r["region"]] for k, r in NEUE_REISEN.items() if r["region"] in REGION_WAHL})
     regionen = "".join(f'<label class="wahl"><input type="checkbox" name="regionen[]" value="{html.escape(t)}" data-r="{k}">'
                        f'<span><b>{html.escape(t)}</b><small>{html.escape(u)}</small></span></label>' for k, t, u in REGIONEN)
     interessen = "".join(f'<label class="chip"><input type="checkbox" name="interessen[]" value="{html.escape(i)}"><span>{html.escape(i)}</span></label>'
@@ -505,8 +589,6 @@ def anfrage_seite():
 <label class="feld">Erwachsene<input type="number" name="erwachsene" min="1" max="30" value="2" inputmode="numeric"></label>
 <label class="feld">Kinder (unter 12)<input type="number" name="kinder" min="0" max="20" value="0" inputmode="numeric"></label>
 </div>
-<label class="feld">Budget pro Person, ohne internationalen Flug
-<select name="budget">{_opt(["unter 2.000 €", "2.000 bis 3.000 €", "3.000 bis 4.500 €", "über 4.500 €", "weiß ich noch nicht"], "Bitte wählen")}</select></label>
 <div class="feld"><span class="lbl">Was ist Ihnen wichtig?</span><div class="chips">{interessen}</div></div>
 <div class="feld"><span class="lbl">Wie möchten Sie übernachten?</span><div class="chips">
 <label class="chip"><input type="radio" name="unterkunft" value="Einfach und landestypisch"><span>Einfach und landestypisch</span></label>
@@ -547,7 +629,7 @@ def anfrage_seite():
 <ol class="anf-schritte">
 <li><b>Sie schicken uns Ihre Wünsche.</b> Je mehr wir wissen, desto genauer wird der Vorschlag.</li>
 <li><b>Wir melden uns persönlich</b> auf dem Weg, den Sie gewählt haben, und klären offene Fragen.</li>
-<li><b>Sie erhalten Ihren Reisevorschlag</b> mit Route, Unterkünften und Preis. Wir ändern ihn, bis er passt.</li>
+<li><b>Sie erhalten Ihren Reisevorschlag</b> mit Route und Unterkünften. Wir ändern ihn, bis er passt.</li>
 </ol>
 </div>
 <div class="anf-box anf-hell">
@@ -558,7 +640,7 @@ def anfrage_seite():
 </div>
 <script>
 (function(){{
-var q=new URLSearchParams(location.search),r=q.get('reise'),map={json.dumps(REISE_REGION)};
+var q=new URLSearchParams(location.search),r=q.get('reise'),map={json.dumps(region)};
 var o=document.querySelector('#reise [data-s="'+r+'"]');if(o){{o.selected=true;}}if(r&&map[r]){{var c=document.querySelector('[data-r="'+map[r]+'"]');if(c)c.checked=true;}}
 if(q.get('fehler'))document.querySelector('.anf-fehler').hidden=false;
 }})();
@@ -617,6 +699,7 @@ def main():
         url = f"https://cdn.jsdelivr.net/npm/@fontsource/{paket}/files/{datei}"
         (fonts / datei).write_bytes(urllib.request.urlopen(url, timeout=60).read())
     (OUT / "assets" / "seite.css").write_text(CSS, encoding="utf-8")
+    freie_bilder_laden()
     shutil.copytree(CONTENT / "bilder", OUT / "bilder")
     statisch = ROOT / "site" / "static"
     if statisch.exists():
@@ -635,6 +718,9 @@ def main():
         gal = galerie_html(slug, medien)
         if gal:
             seite_html = seite_html.replace('<section class="inc">', gal + '<section class="inc">', 1)
+        nachweis = bildnachweis(seite_html)
+        if nachweis:
+            seite_html = seite_html.replace("<footer", nachweis + "<footer", 1)
         schreibe(f"/reisen/{slug}/", seite_html)
 
     # Übrige Reisen (noch ohne eigenes Design)
@@ -680,6 +766,8 @@ def main():
     schreibe("/blog/", seite("Blog",
              '<h1>Blog</h1><p class="intro-blog">Geschichten, Orte und Wissenswertes rund um Madagaskar.</p>'
              f'<ul class="liste">{"".join(artikel_karte(a) for a in artikel)}</ul>'))
+
+    schreibe("/reisen/", reisen_uebersicht())
 
     # Reiseanfrage
     schreibe("/angebot-anfragen/", anfrage_seite())

@@ -1,0 +1,625 @@
+{
+ "antananarivo-stadttag": {
+  "titel": "Antananarivo an einem Tag",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/12-west-1.jpg",
+  "galerie": [
+   [
+    "12-west-1.jpg",
+    "Blick über Antananarivo."
+   ],
+   [
+    "12-madaschleife-2.jpg",
+    "Die Hügel der Hauptstadt."
+   ],
+   [
+    "2-ost-u-st-marie-2.jpg",
+    "Eine Kirche in Antananarivo."
+   ]
+  ],
+  "woerter": [
+   "antananarivo",
+   "tana",
+   "hauptstadt",
+   "analakely",
+   "rova"
+  ],
+  "lead": "Königspalast, Treppengassen und Märkte: die Hauptstadt auf 1.300 Metern, zu Fuß und mit dem Wagen.",
+  "region": "Hochland"
+ },
+ "ambohimanga": {
+  "titel": "Königshügel Ambohimanga",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/frei-ambohimanga.jpg",
+  "galerie": [
+   [
+    "frei-ambohimanga.jpg",
+    "Steintor am Königshügel."
+   ]
+  ],
+  "woerter": [
+   "ambohimanga",
+   "merina",
+   "königshügel"
+  ],
+  "lead": "Der heilige Hügel der Merina-Könige, UNESCO-Welterbe, nur eine Stunde nördlich der Hauptstadt.",
+  "region": "Hochland"
+ },
+ "ampefy-itasy": {
+  "titel": "Ampefy und der Itasy-See",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/frei-ampefy-see.jpg",
+  "galerie": [
+   [
+    "frei-ampefy-see.jpg",
+    "Der Itasy-See bei Ampefy."
+   ],
+   [
+    "frei-lily-wasserfall.jpg",
+    "Der Lily-Wasserfall."
+   ]
+  ],
+  "woerter": [
+   "ampefy",
+   "itasy",
+   "geysir",
+   "analavory"
+  ],
+  "lead": "Vulkanlandschaft westlich der Hauptstadt: kalte Geysire, ein Wasserfall und Mittagessen am See.",
+  "region": "Hochland"
+ },
+ "andasibe-kurzreise": {
+  "titel": "Andasibe in zwei Tagen",
+  "dauer": "2 Tage",
+  "art": "kurz",
+  "bild": "/bilder/18-ost-u-st-marie-2.jpg",
+  "galerie": [
+   [
+    "18-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "14-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "11-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "12-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "8-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "13-ost-u-st-marie-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "andasibe",
+   "indri",
+   "analamazaotra",
+   "marozevo"
+  ],
+  "lead": "Der Ruf der Indris am Morgen, Chamäleons bei Nacht: der Regenwald, der der Hauptstadt am nächsten liegt.",
+  "region": "Osten"
+ },
+ "antsirabe-tritriva": {
+  "titel": "Antsirabe und Tritriva-See",
+  "dauer": "2 Tage",
+  "art": "kurz",
+  "bild": "/bilder/11-ost-und-sued-1.jpg",
+  "galerie": [
+   [
+    "11-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "6-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "4-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "5-ost-und-sued-1.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "antsirabe",
+   "tritriva",
+   "ambatolampy",
+   "pousse"
+  ],
+  "lead": "Rikschas, Handwerk und ein smaragdgrüner Kratersee im kühlen Hochland.",
+  "region": "Hochland"
+ },
+ "allee-der-baobabs": {
+  "titel": "Allee der Baobabs",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/2-west-1.jpeg",
+  "galerie": [
+   [
+    "2-west-1.jpeg",
+    ""
+   ],
+   [
+    "9-west-1.jpg",
+    ""
+   ],
+   [
+    "15-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "1-madaschleife-1.jpg",
+    ""
+   ],
+   [
+    "2-madaschleife-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "allee der baobabs",
+   "allée des baobabs",
+   "morondava",
+   "baobab"
+  ],
+  "lead": "Die berühmtesten Bäume Madagaskars, die verschlungenen Baobabs der Liebe und ein Abend, an dem der Himmel glüht.",
+  "region": "Westen"
+ },
+ "kirindy": {
+  "titel": "Kirindy-Wald",
+  "dauer": "2 Tage",
+  "art": "kurz",
+  "bild": "/bilder/5-madaschleife-2.jpg",
+  "galerie": [
+   [
+    "5-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "6-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "7-west-1.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "kirindy",
+   "fossa",
+   "mausmaki"
+  ],
+  "lead": "Sifakas, Mausmakis und mit etwas Glück die Fossa: eine Nacht mitten im Trockenwald.",
+  "region": "Westen"
+ },
+ "tsiribihina": {
+  "titel": "Flussfahrt Tsiribihina",
+  "dauer": "3 Tage",
+  "art": "kurz",
+  "bild": "/bilder/frei-tsiribihina.jpg",
+  "galerie": [
+   [
+    "frei-tsiribihina.jpg",
+    "Pirogen auf dem Tsiribihina."
+   ],
+   [
+    "4-west-1.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "tsiribihina",
+   "miandrivazo",
+   "flussfahrt"
+  ],
+  "lead": "Drei Tage langsam flussabwärts: Schluchten, Sandbänke, ein Wasserfall zum Baden und Nächte unter freiem Himmel.",
+  "region": "Westen"
+ },
+ "nosy-komba-tanikely": {
+  "titel": "Nosy Komba und Tanikely",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/slider2-3.jpg",
+  "galerie": [
+   [
+    "slider2-3.jpg",
+    "Strand auf Nosy Be."
+   ],
+   [
+    "01-47.jpg",
+    ""
+   ],
+   [
+    "01-29-1.jpg",
+    "Blick auf die Inseln vor Nosy Be."
+   ]
+  ],
+  "woerter": [
+   "nosy komba",
+   "tanikely",
+   "mohrenmaki"
+  ],
+  "lead": "Mohrenmakis im Dorf, Stickereien am Strand und Schnorcheln mit Schildkröten.",
+  "region": "Nosy Be"
+ },
+ "nosy-iranja": {
+  "titel": "Nosy Iranja",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/frei-nosy-iranja.jpg",
+  "galerie": [
+   [
+    "frei-nosy-iranja.jpg",
+    "Die Sandbank von Nosy Iranja."
+   ],
+   [
+    "frei-nosy-iranja-strand.jpg",
+    "Strand auf Nosy Iranja."
+   ]
+  ],
+  "woerter": [
+   "iranja",
+   "schildkröte",
+   "sandbank"
+  ],
+  "lead": "Zwei Inseln, verbunden durch eine weiße Sandbank, die bei Ebbe aus dem Meer auftaucht.",
+  "region": "Nosy Be"
+ },
+ "tsingy-rouges": {
+  "titel": "Tsingy Rouges",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/01-15.jpg",
+  "galerie": [
+   [
+    "01-15.jpg",
+    "Die Tsingy Rouges."
+   ],
+   [
+    "01-96.jpg",
+    "Tsingy Rouges im Nachmittagslicht."
+   ]
+  ],
+  "woerter": [
+   "tsingy rouge",
+   "diego",
+   "antsiranana"
+  ],
+  "lead": "Rote Nadeln aus Sandstein und Laterit, geformt von Regen und Wind, südlich von Diego Suarez.",
+  "region": "Norden"
+ },
+ "smaragdmeer": {
+  "titel": "Smaragdmeer",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/01-133.jpg",
+  "galerie": [
+   [
+    "01-133.jpg",
+    ""
+   ],
+   [
+    "01-100.jpg",
+    "Türkisfarbenes Wasser am Smaragdmeer."
+   ],
+   [
+    "01-89.jpg",
+    "Eine Piroge in der Lagune."
+   ],
+   [
+    "01-138.jpg",
+    "Weißer Sandstrand im Norden."
+   ]
+  ],
+  "woerter": [
+   "smaragdmeer",
+   "ramena",
+   "mer d'émeraude"
+  ],
+  "lead": "Eine Lagune in allen Grüntönen, weiße Inseln und ein Mittagessen am Strand.",
+  "region": "Norden"
+ },
+ "montagne-d-ambre": {
+  "titel": "Montagne d’Ambre",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/frei-montagne-d-ambre.jpg",
+  "galerie": [
+   [
+    "frei-montagne-d-ambre.jpg",
+    "Wasserfall im Nationalpark."
+   ],
+   [
+    "01-141.jpg",
+    ""
+   ],
+   [
+    "01-60.jpg",
+    ""
+   ],
+   [
+    "01-47.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "montagne d'ambre",
+   "joffreville",
+   "brookesia"
+  ],
+  "lead": "Kühler Bergwald über der heißen Küste: Wasserfälle, Kronenmakis und das winzigste Chamäleon der Welt.",
+  "region": "Norden"
+ },
+ "anja-ambalavao": {
+  "titel": "Anja und Ambalavao",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/2.jpg",
+  "galerie": [
+   [
+    "2.jpg",
+    "Katta im Anja-Reservat."
+   ],
+   [
+    "20-sued-2.jpg",
+    ""
+   ],
+   [
+    "19-sued-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "anja",
+   "katta",
+   "ambalavao",
+   "zebumarkt"
+  ],
+  "lead": "Das Gemeindereservat der Kattas und, am Mittwoch, der größte Zebumarkt des Landes.",
+  "region": "Süden"
+ },
+ "isalo-kurzreise": {
+  "titel": "Isalo in zwei Tagen",
+  "dauer": "2 Tage",
+  "art": "kurz",
+  "bild": "/bilder/15-ost-und-sued-1.jpg",
+  "galerie": [
+   [
+    "15-ost-und-sued-1.jpg",
+    ""
+   ],
+   [
+    "13-ost-und-sued-1.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "isalo",
+   "ranohira",
+   "piscine"
+  ],
+  "lead": "Sandsteinmassiv, Palmenschluchten und ein Bad im Naturbecken mitten in der Savanne.",
+  "region": "Süden"
+ },
+ "ifaty-riff": {
+  "titel": "Ifaty: Riff und Dornenwald",
+  "dauer": "1 Tag",
+  "art": "tag",
+  "bild": "/bilder/1-sued-2.jpg",
+  "galerie": [
+   [
+    "1-sued-2.jpg",
+    ""
+   ],
+   [
+    "2-sued-2.jpg",
+    ""
+   ],
+   [
+    "frei-dornenwald-ifaty.jpg",
+    "Dornenwald bei Ifaty."
+   ],
+   [
+    "20-madaschleife-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "ifaty",
+   "vezo",
+   "reniala",
+   "mangily"
+  ],
+  "lead": "Mit der Auslegerpiroge zum Riff, Mittagessen im Fischerdorf und am Nachmittag zu den Flaschenbaobabs.",
+  "region": "Süden"
+ },
+ "sainte-marie-wale": {
+  "titel": "Buckelwale vor Sainte-Marie",
+  "dauer": "2 Tage",
+  "art": "kurz",
+  "bild": "/bilder/7.jpg",
+  "galerie": [
+   [
+    "7.jpg",
+    "Palmenstrand auf Sainte-Marie."
+   ],
+   [
+    "9.jpg",
+    ""
+   ],
+   [
+    "21-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "20-ost-u-st-marie-2.jpg",
+    ""
+   ],
+   [
+    "19-ost-u-st-marie-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "sainte-marie",
+   "sainte marie",
+   "buckelwal",
+   "wale",
+   "nattes"
+  ],
+  "lead": "Von Juli bis September ziehen Buckelwale in den Kanal vor der Insel, um ihre Jungen zur Welt zu bringen.",
+  "region": "Osten"
+ },
+ "andringitra-trekking": {
+  "titel": "Trekking Andringitra",
+  "dauer": "5 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-andringitra.jpg",
+  "galerie": [
+   [
+    "frei-andringitra.jpg",
+    "Im Andringitra-Massiv."
+   ],
+   [
+    "frei-andringitra-plateau.jpg",
+    "Die Granitfelsen des Plateaus."
+   ],
+   [
+    "19-sued-2.jpg",
+    ""
+   ]
+  ],
+  "woerter": [
+   "andringitra",
+   "pic boby",
+   "tsaranoro",
+   "trekking"
+  ],
+  "lead": "Über das Granitplateau auf den zweithöchsten Gipfel Madagaskars, zum Sonnenaufgang auf 2.658 Metern.",
+  "region": "Süden"
+ },
+ "fort-dauphin-berenty": {
+  "titel": "Fort Dauphin und Berenty",
+  "dauer": "4 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-berenty-kattas.jpg",
+  "galerie": [
+   [
+    "frei-berenty-kattas.jpg",
+    "Kattas in Berenty."
+   ],
+   [
+    "frei-berenty-sifaka.jpg",
+    "Verreaux-Sifaka im Dornenwald."
+   ]
+  ],
+  "woerter": [
+   "fort dauphin",
+   "taolagnaro",
+   "berenty",
+   "sifaka",
+   "antandroy"
+  ],
+  "lead": "Tanzende Sifakas im Galeriewald, Dornenwald im Sisalland und Buchten zwischen Bergen und Meer.",
+  "region": "Südosten"
+ },
+ "mahajanga-ankarafantsika": {
+  "titel": "Mahajanga und Ankarafantsika",
+  "dauer": "4 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-cirque-rouge.jpg",
+  "galerie": [
+   [
+    "frei-cirque-rouge.jpg",
+    "Der Cirque Rouge."
+   ],
+   [
+    "frei-mahajanga.jpg",
+    "Die Strandpromenade von Mahajanga."
+   ],
+   [
+    "frei-ankarafantsika.jpg",
+    "Hängebrücke im Nationalpark Ankarafantsika."
+   ],
+   [
+    "frei-ankarokaroka.jpg",
+    "Der Canyon Ankarokaroka."
+   ]
+  ],
+  "woerter": [
+   "mahajanga",
+   "majunga",
+   "ankarafantsika",
+   "cirque rouge"
+  ],
+  "lead": "Die Hafenstadt am Kanal von Mosambik, der rote Cirque und ein Trockenwald voller Sifakas und Vögel.",
+  "region": "Nordwesten"
+ },
+ "madaschleife": {
+  "titel": "Madaschleife Morondava – Ifaty",
+  "dauer": "7 Tage",
+  "art": "rund",
+  "bild": "/bilder/13-madaschleife-2.jpg",
+  "galerie": [
+   [
+    "13-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "14-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "10-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "18-madaschleife-1.jpg",
+    ""
+   ],
+   [
+    "19-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "20-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "16-madaschleife-2.jpg",
+    ""
+   ],
+   [
+    "madagaskar-reise-belo-sur-mer-foutsy-tsoutsie-botry-boots-festival-botry-soa-fahitse.jpg",
+    "Bootsbau in Belo sur Mer."
+   ],
+   [
+    "frei-belo-sur-mer.jpg",
+    "Fischer in Belo sur Mer."
+   ]
+  ],
+  "woerter": [
+   "belo sur mer",
+   "morombe",
+   "andavadoaka",
+   "madaschleife",
+   "manja"
+  ],
+  "lead": "Eine Woche auf Sandpisten entlang der Küste, durch Fischerdörfer der Vezo, Mangroven und Baobabwälder.",
+  "region": "Westküste"
+ }
+}
