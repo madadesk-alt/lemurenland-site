@@ -30,15 +30,10 @@ BILDER = {
 }
 
 LOGO = ('<a href="/" aria-label="Lemurenland – Startseite" style="display:inline-flex;align-items:center;line-height:0">'
-        '<img src="/assets/logo-dunkel.png" alt="Lemurenland – Ihre Reise durch Madagaskar" width="190" height="90" '
-        'class="kopf-logo" style="position:static;inset:auto;display:block;height:90px;width:auto;max-width:none;object-fit:contain"></a>')
+        '<img src="/assets/logo-dunkel.png" alt="Lemurenland – Ihre Reise durch Madagaskar" width="232" height="110" '
+        'class="kopf-logo" style="position:static;inset:auto;display:block;height:110px;width:auto;max-width:none;object-fit:contain"></a>')
 # Weißer Kopfbereich für die gestalteten Seiten (Logo in dunklem Braun bleibt lesbar)
-KOPF_CSS = ('<style>'
-    '.kopf-weiss{background:#FFFFFF;box-shadow:0 0 0 100vmax #FFFFFF;clip-path:inset(0 -100vmax);'
-    'padding-top:14px!important;padding-bottom:14px!important}'
-    '.kopf-weiss nav a:not([href="/#anfrage"]):not([href="#anfrage"]){color:#2A1812!important}'
-    '@media (max-width:640px){.kopf-logo{height:64px!important}}'
-    '</style>\n')
+KOPF_CSS = ('<style>@media (max-width:640px){.kopf-logo{height:80px!important}}</style>\n')
 FAVICON = ('<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">\n'
            '<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">\n'
            '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n')
@@ -86,8 +81,6 @@ def statische_seite(name):
     s = re.sub(r'<div data-picture-slot="contain"[^>]*>Logo</div>', LOGO, s)
     s = re.sub(r'<a class="logo" href="[^"]*">Lemurenland</a>', LOGO, s)
     s = s.replace("</head>", FAVICON + KOPF_CSS + "</head>", 1)
-    s = s.replace('<header style="position:relative;max-width:1280px', '<header class="kopf-weiss" style="position:relative;max-width:1280px', 1)
-    s = s.replace('<div class="w top">', '<div class="w top kopf-weiss">', 1)
     # Reisekarten auf der Startseite der Reihe nach verlinken
     karten = iter(REISEN_REIHENFOLGE)
     s = re.sub(r'<a href="#" (style="flex:0 0 290px)', lambda m: f'<a href="/reisen/{next(karten, "")}/" {m.group(1)}', s)
@@ -129,11 +122,11 @@ CSS = """@font-face{font-family:'Josefin Sans';font-weight:400;font-display:swap
 body{margin:0;font:18px/1.65 'Josefin Sans',system-ui,sans-serif;color:var(--dk);background:#fff}
 .w{max-width:1120px;margin:0 auto;padding:0 32px}
 a{color:#A85A00}
-.kopf{background:#fff;color:var(--dk);border-bottom:1px solid #E4E7EB}
-.kopf .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.kopf{background:var(--dk);color:#fff}
+.kopf .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
 .logo{font-family:'League Gothic',sans-serif;font-size:34px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none}
 .kopf nav{display:flex;flex-wrap:wrap;gap:26px;align-items:center;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
-.kopf nav a{color:#2A1812;text-decoration:none}
+.kopf nav a{color:#fff;text-decoration:none}
 .btn{background:var(--or);color:var(--dk)!important;padding:11px 20px;border-radius:3px;font-weight:700}
 main{padding-top:56px;padding-bottom:80px}
 h1{font-family:'League Gothic',sans-serif;font-weight:400;font-size:clamp(48px,7vw,84px);line-height:.95;text-transform:uppercase;letter-spacing:.02em;margin:0 0 24px}
