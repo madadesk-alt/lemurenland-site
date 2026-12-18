@@ -229,7 +229,7 @@ DE_KORREKTUR = {
 }
 
 
-SPRACH_CSS = """<style>
+SPRACH_CSS = """<style>.sozial:hover,.sozial:focus-visible{color:#E47B02!important}
 .sprachen{display:inline-flex;gap:10px;align-items:center;margin-left:4px}
 .flagge{position:relative;display:block;width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;
 box-shadow:0 3px 6px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s}
