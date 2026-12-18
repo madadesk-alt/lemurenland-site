@@ -1,0 +1,262 @@
+"""Feste Texte, Styles und Daten für build.py."""
+EMPFAENGER = "info@lemurenland.de"
+
+CSS = """@font-face{font-family:'Josefin Sans';font-weight:400;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:600;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:700;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'League Gothic';font-weight:400;font-display:swap;src:url(/assets/fonts/league-gothic-latin-400-normal.woff2) format('woff2')}
+:root{--or:#E47B02;--dk:#1F2933;--sl:#3E4C59;--mu:#52606D;--bg:#F9F9FB}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 'Josefin Sans',system-ui,sans-serif;color:var(--dk);background:#fff}
+.w{max-width:1120px;margin:0 auto;padding:0 32px}
+a{color:#A85A00}
+.kopf{background:var(--dk);color:#fff}
+.kopf .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.logo{font-family:'League Gothic',sans-serif;font-size:34px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none}
+.kopf nav{display:flex;flex-wrap:wrap;gap:26px;align-items:center;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.kopf nav a{color:#fff;text-decoration:none}
+.btn{background:var(--or);color:var(--dk)!important;padding:11px 20px;border-radius:3px;font-weight:700}
+main{padding-top:56px;padding-bottom:80px}
+h1{font-family:'League Gothic',sans-serif;font-weight:400;font-size:clamp(48px,7vw,84px);line-height:.95;text-transform:uppercase;letter-spacing:.02em;margin:0 0 24px}
+h2,h3,h4,h5,h6{font-weight:700;line-height:1.25;margin:1.6em 0 .5em}
+h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
+.text{max-width:46em}
+.text img{max-width:100%;height:auto;border-radius:4px;margin:12px 0}
+.meta{color:var(--mu);font-size:15px;margin:0 0 28px}
+.titelbild{width:100%;max-height:520px;object-fit:cover;border-radius:4px;margin:0 0 36px}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px;padding:0;list-style:none}
+.liste a{text-decoration:none;color:var(--dk);display:block}
+.liste img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#E4E7EB}
+.liste h2{font-size:22px}
+.liste p{margin:0;color:var(--sl);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin-top:40px}
+.tags li{background:#F3F4F7;padding:4px 10px;border-radius:3px;font-size:14px;color:var(--sl)}
+.fuss{border-top:1px solid #E4E7EB;color:var(--sl);font-size:15px}
+.fuss .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+.fuss nav{display:flex;gap:22px}.fuss a{color:var(--sl)}
+.artikel-hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:var(--dk);overflow:hidden}
+.artikel-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.artikel-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(31,41,51,.15) 30%,rgba(31,41,51,.85))}
+.artikel-hero .w{position:relative;z-index:1;width:100%;padding-bottom:48px}
+.artikel-hero.ohne{min-height:0;padding-top:64px}
+.artikel-hero p{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.artikel-hero p a{color:#fff}
+.artikel-hero h1{margin:0;max-width:16em;color:#fff}
+.artikel{max-width:42em;font-size:19px;line-height:1.75;margin-top:48px}
+.artikel p{margin:0 0 1.1em}
+.artikel h2,.artikel h3,.artikel h4,.artikel h5,.artikel h6{font-size:24px}
+.artikel strong{font-weight:700}
+.passend{max-width:42em;margin:48px 0 0;padding:28px;background:#F3F4F7;border-radius:4px}
+.passend h2{margin:0 0 16px;font-size:22px}
+.passend>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.reise-karte{display:block;text-decoration:none;color:var(--dk);background:#fff;border-radius:4px;overflow:hidden}
+.reise-karte img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.reise-karte span{display:block;padding:12px 14px;color:#A85A00;font-weight:700;font-size:15px}
+.reise-karte small{display:block;color:var(--mu);font-weight:400}
+.reise-karte b{display:block;color:var(--dk);font-size:19px;margin:2px 0 6px}
+.weitere{margin-top:72px}
+.weitere>h2{font-size:30px;margin:0 0 20px}
+.intro-blog{color:var(--sl);margin:-8px 0 32px}
+.liste small{display:block;color:var(--mu);font-size:14px;margin-top:12px}
+.liste h2{margin:4px 0 6px}
+.reisen-h2{font-family:'League Gothic',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,8vw,44px);overflow-wrap:break-word;letter-spacing:.02em;margin:56px 0 12px}
+.reisen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.reisen-liste .reise-karte{height:100%;background:#F3F4F7}
+.ohne-bild{display:block;aspect-ratio:4/3;background:#E4E7EB;border-radius:4px}
+.anf-hero{min-height:44vh}
+.anf-lead{font-size:20px!important;text-transform:none!important;letter-spacing:0!important;max-width:34em;margin:18px 0 0!important;line-height:1.5}
+.anf-raster{margin:56px 0 72px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+.anf-form fieldset{border:0;padding:0;margin:0 0 40px}
+.anf-form legend{font-family:'League Gothic',sans-serif;font-size:40px;text-transform:uppercase;letter-spacing:.02em;padding:0;margin:0 0 20px}
+.feld{display:block;margin:0 0 22px;font-weight:700;font-size:16px}
+.feld .lbl{display:block}
+.hilfe{display:block;font-weight:400;color:var(--mu);font-size:15px;margin:2px 0 0}
+.anf-form input:not([type=checkbox]):not([type=radio]),.anf-form select,.anf-form textarea{display:block;width:100%;margin-top:8px;font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1px solid #CBD2D9;border-radius:3px;background:#fff;color:var(--dk)}
+.anf-form textarea{resize:vertical}
+.anf-form :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.zwei.eng{gap:10px}.zwei.eng select{margin-top:8px}
+.wahl-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
+.wahl,.chip{position:relative;cursor:pointer;font-weight:400}
+.wahl input,.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.wahl span{display:block;height:100%;padding:14px 16px;border:1px solid #CBD2D9;border-radius:3px;background:#fff}
+.wahl b{display:block;font-size:17px}.wahl small{display:block;color:var(--mu);font-size:14px;line-height:1.35;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip span{display:inline-block;padding:9px 16px;border:1px solid #CBD2D9;border-radius:40px;background:#fff;font-size:16px}
+.wahl input:checked+span,.chip input:checked+span{border-color:var(--dk);background:var(--dk);color:#fff}
+.wahl input:checked+span small{color:#CBD2D9}
+.wahl input:focus-visible+span,.chip input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:400;margin:6px 0 0}
+.ck input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--dk)}
+.ck.klein{font-size:15px;margin-top:10px}
+.anf-senden{border:0;font:inherit;font-weight:700;font-size:18px;padding:16px 34px;cursor:pointer}
+.anf-fehler{background:#FDECEA;border-left:4px solid #B3261E;padding:14px 18px;margin:0 0 28px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.anf-seite{position:sticky;top:24px;display:grid;gap:16px}
+.anf-box{background:var(--dk);color:#fff;padding:24px 26px;border-radius:4px}
+.anf-box h2{margin:0 0 10px;font-size:21px}
+.anf-box p{margin:0 0 10px;font-size:16px}
+.anf-kontakt a{display:block;color:#fff;font-weight:700;font-size:19px;text-decoration:none;margin-top:6px}
+.anf-kontakt a:first-child{color:var(--or);font-size:24px}
+.anf-schritte{margin:0;padding-left:20px;font-size:16px}
+.anf-schritte li{margin:0 0 12px;padding-left:4px}
+.anf-hell{background:#F3F4F7;color:var(--dk)}
+@media (max-width:900px){.anf-raster{grid-template-columns:1fr}.anf-seite{position:static}}
+@media (max-width:560px){.zwei{grid-template-columns:1fr}.anf-form legend{font-size:34px}}
+@media (max-width:640px){.w{padding:0 20px}body{font-size:17px}.artikel{font-size:18px}.artikel-hero{min-height:48vh}}
+"""
+
+
+GALERIE_CSS = """<style>
+.galerie{padding:80px 0 96px;background:#F1ECE4;overflow:hidden}
+.galerie h2{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:48px;letter-spacing:.02em;margin:0 0 36px;color:#1F2933}
+.galerie-raster{display:flex;flex-wrap:wrap;justify-content:center;padding:10px 0}
+.galerie figure{--r:-3deg;--y:0px;position:relative;z-index:1;width:330px;margin:14px -10px;background:#fff;padding:12px 12px 18px;min-height:0;box-shadow:0 8px 20px rgba(31,41,51,.18),0 1px 3px rgba(31,41,51,.12);transform:translateY(var(--y)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.galerie figure:nth-child(6n+2){--r:4deg;--y:14px}
+.galerie figure:nth-child(6n+3){--r:-1.5deg;--y:-8px}
+.galerie figure:nth-child(6n+4){--r:5deg;--y:10px}
+.galerie figure:nth-child(6n+5){--r:-5deg;--y:-4px}
+.galerie figure:nth-child(6n+6){--r:2deg;--y:16px}
+.galerie figure:hover,.galerie figure:focus-within{z-index:10;transform:translateY(-6px) rotate(0deg) scale(1.1);box-shadow:0 18px 40px rgba(31,41,51,.28)}
+.galerie figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.galerie figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.galerie figure button:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
+.galerie figcaption{font-size:15px;line-height:1.4;color:#3E4C59;margin-top:10px;min-height:2.8em;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.galerie-gross{border:0;padding:0;background:transparent;max-width:min(1100px,94vw)}
+.galerie-gross::backdrop{background:rgba(17,24,31,.88)}
+.galerie-gross img{display:block;max-width:100%;max-height:80vh;margin:0 auto;border-radius:4px}
+.galerie-gross p{color:#F3F4F7;font-size:16px;line-height:1.5;margin:12px 0 0;max-width:60em}
+.galerie-gross .zu{position:absolute;top:6px;right:10px;font-size:34px;line-height:1;color:#fff;background:rgba(0,0,0,.35);border:0;border-radius:50%;width:44px;height:44px;cursor:pointer}
+@media (max-width:640px){.galerie figure{width:84vw;margin:12px auto}.galerie figure:nth-child(odd){--r:-2.5deg}.galerie figure:nth-child(even){--r:2.5deg}.galerie figure:hover,.galerie figure:focus-within{transform:rotate(0deg) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.galerie figure{transition:none}}
+</style>
+"""
+
+
+GALERIE_JS = """<script>
+(function(){var d=document.querySelector('.galerie-gross');if(!d||!d.showModal)return;var i=d.querySelector('img'),p=d.querySelector('p');
+document.querySelectorAll('.galerie figure button').forEach(function(b){b.addEventListener('click',function(){i.src=b.dataset.gross;i.alt=b.dataset.text||'';p.textContent=b.dataset.text||'';d.showModal();});});
+d.querySelector('.zu').addEventListener('click',function(){d.close();});d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
+</script>
+"""
+
+
+ANFRAGE_PHP = r"""<?php
+// Reiseanfrage per E-Mail weiterleiten
+date_default_timezone_set('Europe/Berlin');
+$ziel = 'EMPFAENGER';
+function feld($n) { $v = $_POST[$n] ?? ''; if (is_array($v)) $v = implode(', ', $v); return trim(str_replace(["\r", "\0"], '', (string)$v)); }
+function zurueck($url) { header('Location: ' . $url, true, 303); exit; }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') zurueck('/angebot-anfragen/');
+$ref = $_SERVER['HTTP_REFERER'] ?? '';
+$formular = (strpos($ref, '/reisen/') !== false || strpos($ref, '/en/tours/') !== false) ? $ref : (feld('sprache') === 'en' ? '/en/enquiry/' : '/angebot-anfragen/');
+// Spamschutz: verstecktes Feld muss leer sein, Formular nicht schneller als 3 Sekunden ausgefuellt
+$danke = feld('sprache') === 'en' ? '/en/thank-you/' : '/anfrage-danke/';
+if (feld('website') !== '') zurueck($danke);
+$t = (int)feld('t'); if ($t > 0 && (microtime(true) * 1000 - $t) < 3000) zurueck($danke);
+$name = feld('name') !== '' ? feld('name') : trim(feld('vorname') . ' ' . feld('nachname'));
+$name = str_replace("\n", ' ', $name);
+$email = str_replace("\n", '', feld('email'));
+if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || feld('datenschutz') !== 'ja' || mb_strlen(feld('nachricht')) > 5000) {
+  zurueck(strtok($formular, '?#') . '?fehler=1#anfrage');
+}
+$felder = ['reise' => 'Reise', 'regionen' => 'Regionen', 'monat' => 'Monat', 'jahr' => 'Jahr', 'flexibel' => 'Zeitlich flexibel',
+  'zeitraum_personen' => 'Zeitraum und Personen', 'dauer' => 'Reisedauer', 'erwachsene' => 'Erwachsene', 'kinder' => 'Kinder',
+  'budget' => 'Budget pro Person', 'interessen' => 'Wichtig', 'unterkunft' => 'Unterkunft', 'nachricht' => 'Nachricht',
+  'telefon' => 'Telefon', 'kontaktweg' => 'Kontakt gewünscht per', 'quelle' => 'Aufmerksam geworden durch', 'sprache' => 'Sprache der Website'];
+$text = "Neue Reiseanfrage über die Website\n\nName: $name\nE-Mail: $email\n";
+foreach ($felder as $k => $label) { $v = feld($k); if ($v !== '') $text .= "$label: $v\n"; }
+$text .= "\nEinwilligung Datenschutz: ja\nGesendet: " . date('d.m.Y H:i') . "\n";
+$betreff = 'Reiseanfrage von ' . mb_substr($name, 0, 60) . (feld('reise') !== '' ? ' – ' . mb_substr(feld('reise'), 0, 60) : '');
+$kopf = "From: Lemurenland Website <website@lemurenland.de>\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+$ok = mail($ziel, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $text, $kopf);
+zurueck($ok ? $danke : strtok($formular, '?#') . '?fehler=1#anfrage');
+""".replace("EMPFAENGER", EMPFAENGER)
+
+
+FREIE_BILDER = {
+    "frei-ambohimanga.jpg": ("Ambohimanga 14.jpg", "Olivier Lejade", "CC BY-SA 2.0"),
+    "frei-ampefy-see.jpg": ("Le Lac d' Ampefy, Madagascar.jpg", "Dalbergiaada", "CC BY 4.0"),
+    "frei-lily-wasserfall.jpg": ("Chute de la Lili.jpg", "dada bob", "CC BY 2.0"),
+    "frei-berenty-kattas.jpg": ("Ringtailed Lemurs in Berenty.jpg", "David Dennis", "CC BY-SA 2.0"),
+    "frei-berenty-sifaka.jpg": ("Verreaux's sifaka - Berenty Reserve 2012-09-27.jpg", "Swingmatism", "CC BY-SA 4.0"),
+    "frei-ankarafantsika.jpg": ("Lake Ravelobe, Ankarafantsika National Park, Madagascar (4466571985).jpg", "Frank Vassen", "CC BY 2.0"),
+    "frei-cirque-rouge.jpg": ("Le fabuleux Cirque Rouge de Mahajanga.jpg", "Koloina2006", "CC0"),
+    "frei-mahajanga.jpg": ("Mahajanga Corniche.jpg", "Da flow", "CC BY-SA 3.0"),
+    "frei-ankarokaroka.jpg": ("Canyon d'ankarokaroka.jpg", "Papango401", "CC BY-SA 4.0"),
+    "frei-tsiribihina.jpg": ("Tsiribihina River.jpg", "Bernard Gagnon", "CC BY-SA 3.0"),
+    "frei-belo-sur-mer.jpg": ("Pêche Belo sur mer, Madagascar.jpg", "Cactus0625", "CC BY-SA 4.0"),
+    "frei-nosy-iranja.jpg": ("Nosy Iranja, Madagascar, 2025-09-17, DD 12.jpg", "Diego Delso", "CC BY-SA 4.0"),
+    "frei-nosy-iranja-strand.jpg": ("Nosy Iranja, Madagascar, 2025-09-17, DD 18.jpg", "Diego Delso", "CC BY-SA 4.0"),
+    "frei-dornenwald-ifaty.jpg": ("Spiny forest 1, Ifaty, Madagascar.jpg", "MeegsC", "CC BY-SA 3.0"),
+    "frei-andringitra.jpg": ("Andringitra, Madagascar by Effervescing Elephant-11.jpg", "Chris (Effervescing Elephant)", "CC BY-SA 2.0"),
+    "frei-andringitra-plateau.jpg": ("Andringitra, Madagascar by Effervescing Elephant-05.jpg", "Chris (Effervescing Elephant)", "CC BY-SA 2.0"),
+    "frei-montagne-d-ambre.jpg": ("Waterfall Montagne d Ambre MS5563.jpg", "Marco Schmidt", "CC BY-SA 3.0"),
+    "frei-masoala-strand.jpg": ("Plage de Masoala village en couchée de soleil.jpg", "Mendel264", "CC BY-SA 4.0"),
+    "frei-mausmaki-mangabe.jpg": ("Brown Mouse Lemur, Nosy Mangabe, Madagascar.jpg", "Frank Vassen", "CC BY 2.0"),
+    "frei-chamaeleon-mangabe.jpg": ("Antongil Leaf Chameleon, Nosy Mangabe, Madagascar (3899499361) (2).jpg", "Frank Vassen", "CC BY 2.0"),
+    "frei-manakara-bahnhof.jpg": ("Manakara - train station.jpg", "Hardscarf", "CC BY-SA 3.0"),
+    "frei-manakara-be.jpg": ("Manakara Be - north.jpg", "Hardscarf", "CC BY-SA 3.0"),
+    "frei-manakara-fluss.jpg": ("Manakara river (cropped).jpg", "Hardscarf", "CC BY-SA 3.0"),
+    "frei-zafimaniry-reis.jpg": ("Plantation du riz en pays Zafimanary.JPG", "Olivdediego", "CC BY-SA 4.0"),
+    "frei-anakao.jpg": ("L'altra facia de la luna, Anakao, Madagascar (25990787371).jpg", "krishna naudin", "CC BY-SA 2.0"),
+    "frei-anakao-dorf.jpg": ("Anakao Beach - 8604185680.jpg", "sussexbirder", "CC BY 2.0"),
+    "frei-cap-sainte-marie.jpg": ("Falco peregrinus radama, Réserve du cap Sainte Marie, Madagascar.jpg", "Poulidori", "CC BY-SA 3.0"),
+    "frei-tsaranoro.jpg": ("Tsaranoro reserve 2013 08.jpg", "Smiley.toerist", "CC BY-SA 4.0"),
+    "frei-tsaranoro-2.jpg": ("Tsaranoro reserve 2013 07.jpg", "Smiley.toerist", "CC BY-SA 4.0"),
+    "frei-tsaranoro-3.jpg": ("Tsaranoro reserve 2013 14.jpg", "Smiley.toerist", "CC BY-SA 4.0"),
+    "frei-ranomafana-gecko.jpg": ("Satanic leaf-tailed gecko (Uroplatus phantasticus) Ranomafana 4.jpg", "Charles J. Sharp", "CC BY-SA 4.0"),
+    "frei-mantadia.jpg": ("Mantadia 01.JPG", "Heinonlein", "CC BY-SA 4.0"),
+    "frei-bemaraha.jpg": ("Parc Tsingy de Bemaraha, Madagascar.jpg", "Cactus0625", "CC BY-SA 4.0"),
+    "frei-bemaraha-nadeln.jpg": ("Tsingy de Bemaraha 156.jpg", "Olivier Lejade", "CC BY-SA 2.0"),
+    "frei-tsarabanjina.jpg": ("Nosy Tsarabanjina Mitsio (49058006).jpeg", "Eric Drakar", "CC BY-SA 3.0"),
+    "frei-tsarabanjina-felsen.jpg": ("Two of the Four Brothers.jpg", "VisitingMadagascar", "CC BY-SA 2.0"),
+    "frei-ambositra.jpg": ("Ambositra skyline.JPG", "Lemurbaby", "CC BY-SA 3.0"),
+}
+
+
+DE_KORREKTUR = {
+    "Lemurenland – Entwurf Startseite": "Lemurenland – Madagaskar-Reisen",
+    "Entwurf der Startseite eines Reisevermittlers für individuelle Madagaskar-Rundreisen. Großes Titelbild mit Baobab-Allee, Reisekarten zum seitlichen Blättern, Reisezeit nach Monat wählbar, Vorstellung des Teams und Anfrage. Orange und Schiefergrau, schmale Großbuchstaben-Überschrift im Stil eines Reisemagazins.":
+        "Lemurenland plant individuelle Rundreisen durch Madagaskar, mit einem Team in Deutschland und in Madagaskar.",
+    "Entwurf einer Reiseseite für die dreizehntägige Rundreise Süd-Madagaskar entlang der Nationalstraße 7 von Antananarivo bis Ifaty. Tagesprogramm zum Anklicken neben einer Karte mit der Route, Leistungen und Anfrage. Orange und Schiefergrau, schmale Großbuchstaben-Überschrift.":
+        "Dreizehntägige Rundreise durch Süd-Madagaskar entlang der Nationalstraße 7 von Antananarivo bis Ifaty.",
+    "Entwurf einer Reiseseite für eine fünftägige Inselreise auf Nosy Be in Madagaskar mit Ausflügen nach Nosy Komba, Nosy Tanikely und Nosy Iranja. Tagesprogramm zum Anklicken neben einer Karte, Leistungen und Anfrage. Orange und Schiefergrau, schmale Großbuchstaben-Überschrift.":
+        "Fünftägige Inselreise auf Nosy Be mit Ausflügen nach Nosy Komba, Nosy Tanikely und Nosy Iranja.",
+    "Entwurf einer Reiseseite für eine zwölftägige Rundreise durch Nord-Madagaskar von Diego Suarez bis Nosy Be. Tagesprogramm zum Anklicken neben einer Karte mit der Route, Leistungen und Anfrage. Orange und Schiefergrau, schmale Großbuchstaben-Überschrift im Stil eines Reisemagazins.":
+        "Zwölftägige Rundreise durch Nord-Madagaskar von Diego Suarez bis Nosy Be.",
+}
+
+
+SPRACH_CSS = """<style>
+.sprachen{display:inline-flex;gap:10px;align-items:center;margin-left:4px}
+.flagge{position:relative;display:block;width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;
+box-shadow:0 3px 6px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s}
+.flagge svg{display:block;width:100%;height:100%}
+.flagge::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0,rgba(255,255,255,.18) 28%,rgba(255,255,255,0) 52%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 60%)}
+.flagge:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 6px 12px rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.35)}
+.flagge[aria-current="true"]{outline:2px solid #E47B02;outline-offset:2px}
+.flagge:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.flagge{transition:none}}
+</style>"""
+
+
+START_CSS = """<style>
+.reisen-raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.reisen-raster a{position:relative;height:420px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fff;overflow:hidden;border-radius:4px}
+.reisen-raster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reisen-raster .schleier{position:absolute;inset:0;background:linear-gradient(to top,rgba(31,41,51,.92) 0%,rgba(31,41,51,.5) 45%,rgba(31,41,51,0) 75%)}
+.reisen-raster .txt{position:relative;padding:22px;display:flex;flex-direction:column;gap:8px}
+.reisen-raster .meta{font-size:15px;font-weight:700;color:#fff;margin:0}
+.reisen-raster strong{font-family:'League Gothic','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;letter-spacing:.02em}
+.reisen-raster .kurz{font-size:16px;line-height:1.45;color:#F3F4F7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reisen-raster .mehr{margin-top:6px;font-size:15px;font-weight:700;border-bottom:2px solid #E47B02;align-self:flex-start}
+.reisen-alle{display:flex;justify-content:flex-end;margin-top:4px}
+.reisen-alle a{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:#1F2933;text-decoration:none;border-bottom:2px solid #E47B02;padding-bottom:4px}
+.reisen-alle a span{font-size:24px;line-height:1;transition:transform .25s}
+.reisen-alle a:hover span{transform:translateX(6px)}
+@media (max-width:1000px){.reisen-raster{grid-template-columns:repeat(2,minmax(0,1fr))}.reisen-raster a{height:380px}}
+@media (max-width:520px){.reisen-raster{grid-template-columns:1fr}.reisen-raster a{height:340px}.reisen-alle{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.reisen-alle a span{transition:none}}
+</style>"""
