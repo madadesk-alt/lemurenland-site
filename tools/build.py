@@ -115,14 +115,14 @@ def galerie_html(slug, medien):
         if not quelle.exists():
             continue
         stamm = Path(name).stem
-        if not (ziel / f"{stamm}-gross.jpg").exists():
+        if not (ziel / f"{stamm}-gross.webp").exists():
             im = ImageOps.exif_transpose(Image.open(quelle)).convert("RGB")
-            gross = im.copy(); gross.thumbnail((1600, 1600)); gross.save(ziel / f"{stamm}-gross.jpg", quality=82, optimize=True, progressive=True)
-            klein = ImageOps.fit(im, (800, 600)); klein.save(ziel / f"{stamm}-klein.jpg", quality=78, optimize=True, progressive=True)
+            gross = im.copy(); gross.thumbnail((1600, 1600)); gross.save(ziel / f"{stamm}-gross.webp", "WEBP", quality=80, method=4)
+            klein = ImageOps.fit(im, (800, 600)); klein.save(ziel / f"{stamm}-klein.webp", "WEBP", quality=76, method=4)
         text = html.escape((eigener_text or medien.get(name) or "").strip())
         kacheln.append(
-            f'<figure><button type="button" data-gross="/galerie/{stamm}-gross.jpg" data-text="{text}">'
-            f'<img src="/galerie/{stamm}-klein.jpg" alt="{text}" loading="lazy" width="800" height="600"></button>'
+            f'<figure><button type="button" data-gross="/galerie/{stamm}-gross.webp" data-text="{text}">'
+            f'<img src="/galerie/{stamm}-klein.webp" alt="{text}" loading="lazy" width="800" height="600"></button>'
             + (f"<figcaption>{text}</figcaption>" if text else "") + "</figure>")
     if not kacheln:
         return ""
@@ -256,7 +256,7 @@ def web_bild(url, breite, hoehe=None):
     if quelle.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp") or not quelle.exists():
         return url
     from PIL import Image, ImageOps
-    name = f"{quelle.stem}-{breite}{'x' + str(hoehe) if hoehe else ''}.jpg"
+    name = f"{quelle.stem}-{breite}{'x' + str(hoehe) if hoehe else ''}.webp"
     ziel = OUT / "bilder-web" / name
     if not ziel.exists():
         ziel.parent.mkdir(exist_ok=True)
@@ -267,7 +267,7 @@ def web_bild(url, breite, hoehe=None):
         im = ImageOps.fit(im, (breite, hoehe)) if hoehe else im
         if not hoehe:
             im.thumbnail((breite, breite * 2))
-        im.save(ziel, quality=80, optimize=True, progressive=True)
+        im.save(ziel, "WEBP", quality=80, method=4)
     return f"/bilder-web/{name}"
 
 
@@ -322,7 +322,7 @@ def freie_bilder_laden():
 
 
 def bildnachweis(seite_html):
-    namen = sorted(set(m + ".jpg" for m in re.findall(r"(frei-[a-z0-9-]+?)(?:-gross|-klein|-\d+(?:x\d+)?)?\.jpg", seite_html)))
+    namen = sorted(set(m + ".jpg" for m in re.findall(r"(frei-[a-z0-9-]+?)(?:-gross|-klein|-\d+(?:x\d+)?)?\.(?:jpg|webp)", seite_html)))
     if not namen:
         return ""
     import urllib.parse
@@ -960,6 +960,16 @@ def englisch_bauen():
 
 
 
+def webp_umstellen():
+    """Alle übrigen Verweise auf /bilder/*.jpg|png in den Seiten durch WebP-Fassungen ersetzen."""
+    muster = re.compile(r'(src|data-gross|content)="(/bilder/[^"?]+\.(?:jpe?g|png))"', re.I)
+    for seite_datei in OUT.rglob("*.html"):
+        text = seite_datei.read_text(encoding="utf-8")
+        neu = muster.sub(lambda m: f'{m.group(1)}="{web_bild(m.group(2), 1800)}"', text)
+        if neu != text:
+            seite_datei.write_text(neu, encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -1041,6 +1051,7 @@ def main():
     # 404, robots, Server-Einstellungen
     schreibe("/404.html", seite("Seite nicht gefunden",
              '<h1>Seite nicht gefunden</h1><p>Diese Seite gibt es nicht. <a href="/">Zur Startseite</a></p>'))
+    webp_umstellen()
     (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (OUT / ".htaccess").write_text(
         "Options -Indexes\nErrorDocument 404 /404.html\n"
