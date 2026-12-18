@@ -398,6 +398,34 @@ def startseite_reisen(s):
     return s[:anfang] + neu + reisearten() + s[ende:]
 
 
+RECHT_SEITEN = {"impressum": "Impressum", "datenschutzerklarung": "Datenschutz", "agb": "AGB"}
+
+
+def rechts_seite(meta, text):
+    """Impressum, Datenschutz und AGB im Seitendesign, mit Reitern und Inhaltsverzeichnis."""
+    slug = meta["slug"]
+    inhalt = md(text)
+    kapitel = []
+
+    def anker(m):
+        titel = re.sub(r"<[^>]+>", "", m.group(1))
+        k = "k" + str(len(kapitel) + 1)
+        kapitel.append((k, titel))
+        nr = re.match(r"(\d+)\.\s+(.*)", m.group(1))
+        kopf = f'<span class="nr">{nr.group(1)}</span>{nr.group(2)}' if nr else m.group(1)
+        return f'<h2 id="{k}">{kopf}</h2>'
+    inhalt = re.sub(r"<h2>(.*?)</h2>", anker, inhalt)
+    inhalt = re.sub(r"<p><strong>(\d+\.\d+)</strong>\s*", r'<p class="klausel"><strong>\1</strong> ', inhalt)
+    reiter = "".join(f'<a href="/{k}/"' + (' aria-current="page"' if k == slug else "") + f'>{t}</a>' for k, t in RECHT_SEITEN.items())
+    vor = (RECHT_CSS + '<section class="recht-kopf"><div class="w"><span class="ueber">Rechtliches</span>'
+           f'<h1>{html.escape(meta.get("title", slug))}</h1><nav class="recht-reiter" aria-label="Rechtliche Seiten">{reiter}</nav></div></section>')
+    verz = ""
+    if len(kapitel) >= 4:
+        verz = ('<nav class="recht-verz" aria-label="Inhalt"><span>Inhalt</span><ol>'
+                + "".join(f'<li><a href="#{k}">{html.escape(t)}</a></li>' for k, t in kapitel) + '</ol></nav>')
+    return seite(meta.get("title", slug), f'<div class="recht{" mit-verz" if verz else ""}">{verz}<div class="recht-text">{inhalt}</div></div>', vor=vor)
+
+
 def reisearten():
     bild = lambda slug, b, h: web_bild(REISE_BILD.get(slug), b, h) or ""
     wer = "".join(f'<a href="/angebot-anfragen/?mit={k}"><div class="bild"><img src="{bild(slug, 640, 480)}" alt="" loading="lazy"></div>'
@@ -881,6 +909,9 @@ def main():
     for f in sorted((CONTENT / "seiten").glob("*.md")):
         meta, text = front_matter(f)
         if meta.get("slug", f.stem) == "angebot-anfragen":
+            continue
+        if meta.get("slug", f.stem) in RECHT_SEITEN:
+            schreibe(f"/{meta['slug']}/", rechts_seite(meta, text))
             continue
         schreibe(f"/{meta.get('slug', f.stem)}/", seite(meta.get("title", f.stem),
                  f'<h1>{html.escape(meta.get("title", ""))}</h1><div class="text">{md(text)}</div>'))
