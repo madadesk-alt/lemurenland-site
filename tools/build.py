@@ -29,6 +29,14 @@ BILDER = {
     "img/baobab-meer.jpg": "/bilder/imgp2774.jpg",
 }
 
+LOGO = ('<a href="/" aria-label="Lemurenland – Startseite" style="display:inline-flex;align-items:center;'
+        'background:#FFFFFF;padding:6px 12px;border-radius:4px;line-height:0">'
+        '<img src="/assets/logo-lemurenland.png" alt="Lemurenland – Ihre Reise durch Madagaskar" '
+        'width="122" height="58" style="position:static;inset:auto;display:block;height:58px;width:auto;max-width:none;object-fit:contain"></a>')
+FAVICON = ('<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">\n'
+           '<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">\n'
+           '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n')
+
 REISEN_REIHENFOLGE = [
     "sued-madagaskar", "ost-und-sued-madagaskar", "osten-und-sainte-marie",
     "west-madagaskar", "nosy-be", "makay-sued-nach-nord",
@@ -69,6 +77,9 @@ def statische_seite(name):
 
     s = re.sub(r'<a([^>]*?)href="#"(?=[^>]*>([^<]*)<)', lambda m: (
         f'<a{m.group(1)}href="{LINKS[m.group(2).strip()]}"' if m.group(2).strip() in LINKS else m.group(0)), s)
+    s = re.sub(r'<div data-picture-slot="contain"[^>]*>Logo</div>', LOGO, s)
+    s = re.sub(r'<a class="logo" href="[^"]*">Lemurenland</a>', LOGO, s)
+    s = s.replace("</head>", FAVICON + "</head>", 1)
     # Reisekarten auf der Startseite der Reihe nach verlinken
     karten = iter(REISEN_REIHENFOLGE)
     s = re.sub(r'<a href="#" (style="flex:0 0 290px)', lambda m: f'<a href="/reisen/{next(karten, "")}/" {m.group(1)}', s)
@@ -83,10 +94,10 @@ KOPF = """<!DOCTYPE html>
 <meta name="robots" content="noindex, nofollow">
 <title>{titel} – Lemurenland</title>
 <link rel="stylesheet" href="/assets/seite.css">
-</head>
+{favicon}</head>
 <body>
 <header class="kopf"><div class="w">
-<a class="logo" href="/">Lemurenland</a>
+{logo}
 <nav><a href="/#reisen">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/#anfrage">Reise anfragen</a></nav>
 </div></header>
 <main class="w">
@@ -139,7 +150,7 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 
 
 def seite(titel, inhalt):
-    return KOPF.format(titel=html.escape(titel)) + inhalt + FUSS
+    return KOPF.format(titel=html.escape(titel), logo=LOGO, favicon=FAVICON) + inhalt + FUSS
 
 
 def datum_de(d):
@@ -160,6 +171,9 @@ def main():
         (fonts / datei).write_bytes(urllib.request.urlopen(url, timeout=60).read())
     (OUT / "assets" / "seite.css").write_text(CSS, encoding="utf-8")
     shutil.copytree(CONTENT / "bilder", OUT / "bilder")
+    statisch = ROOT / "site" / "static"
+    if statisch.exists():
+        shutil.copytree(statisch, OUT / "assets", dirs_exist_ok=True)
 
     # Gestaltete Seiten
     schreibe("/", statische_seite("start.html"))
