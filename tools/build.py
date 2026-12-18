@@ -29,10 +29,10 @@ BILDER = {
     "img/baobab-meer.jpg": "/bilder/imgp2774.jpg",
 }
 
-LOGO = ('<a href="/" aria-label="Lemurenland – Startseite" style="display:inline-flex;align-items:center;'
-        'background:#FFFFFF;padding:6px 12px;border-radius:4px;line-height:0">'
-        '<img src="/assets/logo-lemurenland.png" alt="Lemurenland – Ihre Reise durch Madagaskar" '
-        'width="122" height="58" style="position:static;inset:auto;display:block;height:58px;width:auto;max-width:none;object-fit:contain"></a>')
+LOGO = ('<a href="/" aria-label="Lemurenland – Startseite" style="display:inline-flex;align-items:center;line-height:0">'
+        '<img src="/assets/logo-hell.png" alt="Lemurenland – Ihre Reise durch Madagaskar" width="139" height="66" '
+        'style="position:static;inset:auto;display:block;height:66px;width:auto;max-width:none;object-fit:contain;'
+        'filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))"></a>')
 FAVICON = ('<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">\n'
            '<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">\n'
            '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n')
