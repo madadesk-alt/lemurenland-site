@@ -790,8 +790,8 @@ def main():
         shutil.copytree(statisch, OUT / "assets", dirs_exist_ok=True)
 
     # Gestaltete Seiten
-    schreibe("/", statische_seite("start.html"))
     bilder_vorbereiten()
+    schreibe("/", statische_seite("start.html"))
     medien = {}
     if (CONTENT / "medien.json").exists():
         import json
