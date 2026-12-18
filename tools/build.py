@@ -201,6 +201,9 @@ def statische_seite(name):
         s = startseite_reisen(s)
         s = reisezeit_html(s)
         s = warum_icons(s)
+        s = s.replace('<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#F3F4F7;color:#52606D;font-size:14px;display:flex;align-items:center;justify-content:center">Foto: Lova Sandkämper</div>',
+                      f'<img src="{web_bild("/bilder/lova.jpeg", 900)}" alt="Lova Sandkämper, Gründerin von Lemurenland" loading="lazy" '
+                      'style="width:100%;aspect-ratio:4 / 5;max-height:620px;object-fit:cover;object-position:center 20%;border-radius:3px">', 1)
         s = s.replace('<a href="#anfrage" style="color:#1F2933;background:#E47B02', TELEFON + '<a href="#anfrage" style="color:#1F2933;background:#E47B02', 1)
         s = s.replace('href="#anfrage"', 'href="/angebot-anfragen/"')
     s = re.sub(r'<li><span>Preis</span><b>[^<]*</b></li>', '', s)
@@ -224,7 +227,7 @@ KOPF = """<!DOCTYPE html>
 <body>
 <header class="kopf"><div class="w">
 {logo}
-<nav><a href="/reisen/">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="kopf-tel" href="tel:+49540159554" style="color:#E47B02;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:.02em">+49 5401 59554</a><a class="btn" href="/angebot-anfragen/">Reise anfragen</a></nav>
+<nav><a href="/reisen/">Reisen</a><a href="/#reisezeit">Reisezeit</a><a href="/uber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="kopf-tel" href="tel:+49540159554" style="color:#E47B02;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap;letter-spacing:.02em">+49 5401 59554</a><a class="btn" href="/angebot-anfragen/">Reise anfragen</a></nav>
 </div></header>
 {vor}<main class="w">
 """
@@ -384,7 +387,7 @@ def bildkarte(slug, region=None, kurz=None):
             f'<span class="kurz">{html.escape(kurz)}</span><span class="mehr">Reise ansehen</span></span></a>')
 
 
-TELEFON = '<a class="kopf-tel" href="tel:+49540159554" style="color:#E47B02;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:.02em">+49 5401 59554</a>'
+TELEFON = '<a class="kopf-tel" href="tel:+49540159554" style="color:#E47B02;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap;letter-spacing:.02em">+49 5401 59554</a>'
 
 
 WARUM_ICONS = {
@@ -519,6 +522,44 @@ def reiseart_seite(slug):
               '<p class="ra-hinweis">Jede Reise passen wir an Ihre Wünsche an.</p>'
               f'<h2 class="ra-h2">Andere Arten zu reisen</h2><nav class="ra-andere">{andere}</nav></div>')
     return seite(a["titel"], inhalt, vor=vor)
+
+
+UEBER_FOTOS = [
+    ("/bilder/1-madaschleife-1.jpg", "Unterwegs zwischen den Baobabs auf der Madaschleife."),
+    ("/bilder/8west-1.jpg", "Auf der Piste von Morondava nach Bekopaka, mit zwei Fährüberfahrten."),
+    ("/bilder/karenjy-1.jpg", "Das Auto „Made in Madagaskar“."),
+    ("/bilder/4-madaschleife-2.jpg", "Nicht überall in Madagaskar ist die Straße asphaltiert."),
+]
+
+
+def ueber_uns_seite():
+    vor = (UEBER_CSS + f'<section class="artikel-hero ue-hero"><img src="{web_bild("/bilder/1-madaschleife-1.jpg", 1800)}" alt="Zwei Geländewagen zwischen Baobabs">'
+           '<div class="w"><h1>Über uns</h1><p class="anf-lead">Seit 2013 planen wir Reisen nach Madagaskar, mit einem Team in Deutschland und in Madagaskar.</p></div></section>')
+    fotos = "".join(f'<figure><img src="{web_bild(b, 900, 675)}" alt="{html.escape(t)}" loading="lazy"><figcaption>{html.escape(t)}</figcaption></figure>'
+                    for b, t in UEBER_FOTOS)
+    inhalt = (START_CSS + '<div class="ue">'
+              '<section class="ue-start"><figure class="ue-lova"><img src="' + web_bild("/bilder/lova.jpeg", 900) + '" alt="Lova Sandkämper" loading="lazy">'
+              '<figcaption>Lova Sandkämper, Gründerin von Lemurenland</figcaption></figure>'
+              '<div class="ue-text"><h2>Wie alles begann</h2>'
+              '<p>Lova Sandkämper hat Lemurenland 2013 gegründet. Sie wollte ein umfassendes Bild von Madagaskar vermitteln, und daraus ist eine Reisevermittlung geworden, die sich ganz auf diese eine Insel konzentriert.</p>'
+              '<p>Unser Sitz ist in Hagen am Teutoburger Wald. Geplant wird Ihre Reise von einem Team in Deutschland und in Madagaskar, und dieses Team ist auch unterwegs für Sie da.</p>'
+              '<p>Wir arbeiten mit Partnern in Madagaskar zusammen und kennen die Strecken selbst. Darum können wir Ihnen ehrlich sagen, wie lang ein Fahrtag wirklich ist und welche Unterkunft zu Ihnen passt.</p></div></section>'
+              f'<section class="ue-fotos"><h2>Unterwegs in Madagaskar</h2><div class="ue-raster">{fotos}</div></section>'
+              '<section class="ue-werte"><h2>Was uns wichtig ist</h2><div class="ue-karten">'
+              '<div><span class="ue-wort">Persönlich</span><p>Jede Reise planen wir einzeln, nach Ihren Wünschen. Es gibt keine festen Abfahrten und keine Reisegruppe, in die Sie passen müssen.</p></div>'
+              '<div><span class="ue-wort">Vor Ort</span><p>Ein Team in Madagaskar begleitet Sie, mit Fahrern und Guides, die das Land kennen.</p></div>'
+              '<div><span class="ue-wort">Ehrlich</span><p>Wir sagen Ihnen auch, was nicht geht: wenn eine Piste in der Regenzeit nicht befahrbar ist oder ein Zug nicht zuverlässig fährt.</p></div>'
+              '</div></section>'
+              '<section class="ue-schritte"><h2>So planen wir Ihre Reise</h2><ol>'
+              '<li><b>Sie schicken uns Ihre Wünsche.</b> Je mehr wir wissen, desto genauer wird der Vorschlag.</li>'
+              '<li><b>Wir melden uns persönlich</b> auf dem Weg, den Sie gewählt haben, und klären offene Fragen.</li>'
+              '<li><b>Sie erhalten Ihren Reisevorschlag</b> mit Route und Unterkünften. Wir ändern ihn, bis er passt.</li>'
+              '</ol></section></div>')
+    cta = (f'<section class="ue-cta"><img src="{web_bild("/bilder/8west-1.jpg", 1800)}" alt="" loading="lazy"><div class="w">'
+           '<h2>Erzählen Sie uns von Ihrer Reise</h2><p>Unverbindlich und kostenlos.</p>'
+           '<div class="ue-cta-knopf"><a class="btn" href="/angebot-anfragen/">Reise anfragen</a>'
+           '<a class="ue-tel" href="tel:+49540159554">+49 5401 59554</a></div></div></section>')
+    return seite("Über uns", inhalt, vor=vor).replace("<footer", cta + "<footer", 1)
 
 
 def reisearten_uebersicht():
@@ -924,7 +965,7 @@ def englisch_bauen():
     for datei in list(OUT.rglob("index.html")):
         rel = "/" + str(datei.parent.relative_to(OUT)).replace("\\", "/").strip(".") + "/"
         rel = rel.replace("//", "/")
-        if rel.startswith("/en/") or rel.startswith("/blog") or rel.startswith("/uber-uns"):
+        if rel.startswith("/en/") or rel.startswith("/blog"):
             continue
         ziel = en_pfad(rel)
         if ziel:
@@ -932,11 +973,6 @@ def englisch_bauen():
     # 2) Blog und Über uns aus englischen Texten
     for rel, inhalt in blog_seiten(blog_laden(en=True)).items():
         schreibe(en_pfad(rel), uebersetzen(inhalt))
-    ueber = CONTENT / "en" / "seiten" / "uber-uns.md"
-    if ueber.exists():
-        meta, text = front_matter(ueber)
-        schreibe("/en/about/", uebersetzen(seite(meta.get("title", "About us"),
-                 f'<h1>{html.escape(meta.get("title", "About us"))}</h1><div class="text">{md(text)}</div>')))
     schreibe("/en/thank-you/", uebersetzen(danke_seite()))
     # 3) Sprachwahl in alle Seiten einsetzen
     for datei in OUT.rglob("index.html"):
@@ -1032,6 +1068,7 @@ def main():
         schreibe(rel, inhalt)
 
     schreibe("/reisen/", reisen_uebersicht())
+    schreibe("/uber-uns/", ueber_uns_seite())
     for slug in REISEARTEN:
         schreibe(f"/reisearten/{slug}/", reiseart_seite(slug))
     if REISEARTEN:
