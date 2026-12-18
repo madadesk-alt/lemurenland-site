@@ -409,8 +409,8 @@ def warum_icons(s):
     for text, (farbe, pfade) in WARUM_ICONS.items():
         alt = f'<li style="border-top:3px solid #E47B02;padding-top:16px;font-weight:600">{text}</li>'
         svg = (f'<svg aria-hidden="true" width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="{farbe}" stroke-width="1.6" '
-               f'stroke-linecap="round" stroke-linejoin="round" style="display:block;margin-bottom:14px">{pfade}</svg>')
-        s = s.replace(alt, f'<li style="border-top:3px solid #E47B02;padding-top:20px;font-weight:600">{svg}{text}</li>')
+               f'stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 14px">{pfade}</svg>')
+        s = s.replace(alt, f'<li style="padding-top:8px;font-weight:600;text-align:center">{svg}{text}</li>')
     return s
 
 
