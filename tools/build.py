@@ -201,6 +201,7 @@ def statische_seite(name):
         s = startseite_reisen(s)
         s = reisezeit_html(s)
         s = warum_icons(s)
+        s = s.replace('<nav class="caps" style="display:flex;flex-wrap:wrap;gap:30px;', '<nav class="caps" style="display:flex;flex-wrap:wrap;gap:18px;', 1)
         s = s.replace('<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#F3F4F7;color:#52606D;font-size:14px;display:flex;align-items:center;justify-content:center">Foto: Lova Sandkämper</div>',
                       f'<img src="{web_bild("/bilder/lova.jpeg", 900)}" alt="Lova Sandkämper, Gründerin von Lemurenland" loading="lazy" '
                       'style="width:100%;aspect-ratio:4 / 5;max-height:620px;object-fit:cover;object-position:center 20%;border-radius:3px">', 1)
