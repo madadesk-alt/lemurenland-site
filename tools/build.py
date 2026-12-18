@@ -157,11 +157,13 @@ def schreibe(rel, inhalt):
 HERO_SLIDES = [
     ("/bilder/ty-sary-ity-dia-atao-fond-fa-tsy-ilay-baobab-misy-mena-masoandro-io.jpg", "Allee der Baobabs bei Sonnenuntergang"),
     ("/bilder/01-133.jpg", "Boot auf türkisfarbenem Meer im Norden Madagaskars"),
+    ("/bilder/1-madaschleife-1.jpg", "Zwei Geländewagen zwischen Baobabs"),
 ]
 HERO_CSS = """<style>
 .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-slide+.hero-slide{opacity:0;animation:heroWechsel 16s ease-in-out infinite}
-@keyframes heroWechsel{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.hero-slide+.hero-slide{opacity:0;animation:heroWechsel 24s ease-in-out infinite}
+.hero-s2{animation-delay:8s!important}.hero-s3{animation-delay:16s!important}
+@keyframes heroWechsel{0%{opacity:0}5%{opacity:1}33%{opacity:1}38%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero-slide+.hero-slide{animation:none;opacity:0}}
 </style>
 """
@@ -172,7 +174,7 @@ def hero_slider(s):
     if not alt:
         return s
     bilder = "".join(
-        f'<img class="hero-slide" src="{src}" alt="{html.escape(text)}"' + (' fetchpriority="high"' if i == 0 else ' loading="lazy"') + '>'
+        f'<img class="hero-slide hero-s{i + 1}" src="{src}" alt="{html.escape(text)}"' + (' fetchpriority="high"' if i == 0 else ' loading="lazy"') + '>'
         for i, (src, text) in enumerate(HERO_SLIDES))
     s = s[:alt.start()] + bilder + s[alt.end():]
     return s.replace("</head>", HERO_CSS + "</head>", 1)
@@ -391,22 +393,6 @@ def bildkarte(slug, region=None, kurz=None):
 TELEFON = '<a class="sozial" href="https://www.facebook.com/lemurenland.Madagaskar" target="_blank" rel="noopener" aria-label="Lemurenland auf Facebook" title="Facebook" style="display:inline-flex"><svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1877F2"/><path fill="#fff" d="M17.6 25v-7.4h2.5l.4-2.9h-2.9v-1.8c0-.8.2-1.4 1.4-1.4h1.6V8.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2h-2.5v2.9h2.5V25z"/></svg></a><a class="sozial" href="https://www.instagram.com/lemurenlandreise/" target="_blank" rel="noopener" aria-label="Lemurenland auf Instagram" title="Instagram" style="display:inline-flex"><svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#E4405F"/><rect x="9" y="9" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="16" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="20.2" cy="11.8" r="1" fill="#fff"/></svg></a><a class="kopf-tel" href="tel:+49540159554" style="color:#E47B02;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap;letter-spacing:.02em">+49 5401 59554</a>'
 
 
-WARUM_ICONS = {
-    "Seit 2013 auf Madagaskar spezialisiert": ("#F2B661",
-        '<path d="M19 44c1.5-8 1-16-1-24h12c-2 8-2.5 16-1 24z"/><path d="M19 20c-3-3-7-4-10-3M21 20c-1-4-3-8-6-10M24 20V9M27 20c1-4 3-8 6-10M29 20c3-3 7-4 10-3M12 44h24"/>'
-        '<circle cx="8" cy="16" r="3"/><circle cx="14" cy="9" r="3"/><circle cx="24" cy="7" r="3"/><circle cx="34" cy="9" r="3"/><circle cx="40" cy="16" r="3"/>'),
-    "Team in Deutschland und in Madagaskar": ("#6FA3D1",
-        '<circle cx="13" cy="15" r="4.5"/><path d="M5 31c0-6 16-6 16 0"/><circle cx="35" cy="15" r="4.5"/><path d="M27 31c0-6 16-6 16 0"/>'
-        '<path d="M12 38q12 9 24 0" stroke-dasharray="2.5 3"/><path d="M33 35l3 3-4 1"/>'),
-    "Jede Reise individuell geplant": ("#E08A7A",
-        '<rect x="8" y="7" width="22" height="31" rx="2"/><path d="M13 15h12M13 21h12M13 27h7"/>'
-        '<path d="M29 37l11-11 3.5 3.5-11 11-4.5 1z"/><path d="M37.5 28.5l3.5 3.5"/>'),
-    "Begleitung vor Ort": ("#6FB08A",
-        '<path d="M24 43S11 30 11 20a13 13 0 0 1 26 0c0 10-13 23-13 23z"/><circle cx="24" cy="17" r="3.5"/><path d="M18.5 27c0-4 11-4 11 0"/>'),
-    "Fahrer und Lokalguides, die das Land kennen": ("#E47B02",
-        '<path d="M5 31v-7l6-8h20l6 8h6v7h-4M15 31h14M9 31H5"/><path d="M13 24h22M23 16v8"/><path d="M12 12h18"/>'
-        '<circle cx="12" cy="32" r="4"/><circle cx="33" cy="32" r="4"/>'),
-}
 
 
 def warum_icons(s):
