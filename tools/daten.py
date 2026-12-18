@@ -272,18 +272,18 @@ ARTEN_CSS = """<style>.arten{background:#fff;padding:96px 0 104px}.arten .in{max
 .arten .wer img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.arten .wer a:hover img{transform:scale(1.04)}
 .arten .wer b{font:400 30px/1 'League Gothic','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em;display:block;margin-bottom:8px}
 .arten .wer p{margin:0;font-size:16px;line-height:1.5;color:#52606D}
-.arten .was{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;margin-bottom:56px}
-.arten .was a{display:flex;gap:16px;align-items:center;text-decoration:none;color:#1F2933;padding:10px;border-radius:44px 8px 8px 44px;transition:background .2s}
+.arten .was{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px;margin-bottom:56px}
+.arten .was a{display:flex;flex-direction:column;gap:14px;align-items:flex-start;text-decoration:none;color:#1F2933;padding:12px;border-radius:8px;transition:background .2s}
 .arten .was a:hover{background:#F3F4F7}
-.arten .was img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4px #E47B02}
-.arten .was b{display:block;font-size:17px;line-height:1.2}.arten .was span span{font-size:14px;color:#52606D}
+.arten .was img{width:100%;max-width:200px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4px #E47B02}
+.arten .was b{display:block;font-size:19px;line-height:1.2;margin-bottom:4px}.arten .was span span{font-size:14px;color:#52606D}
 .arten .fuss{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .arten .fuss .btn{background:#E47B02;border:0;color:#1F2933;padding:16px 28px;border-radius:3px;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px}
 .arten .fuss span{color:#3E4C59}
 .arten a:focus-visible{outline:3px solid #E47B02;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.arten .wer img{transition:none}}
 @media(max-width:1000px){.arten .wer,.arten .was{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.arten{padding:64px 0 72px}.arten .in{padding:0 20px}.arten .wer{grid-template-columns:1fr}.arten .was{grid-template-columns:1fr}}
+@media(max-width:560px){.arten{padding:64px 0 72px}.arten .in{padding:0 20px}.arten .wer{grid-template-columns:1fr}.arten .was{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.arten .was a{padding:4px}.arten .was b{font-size:17px}}
 </style>"""
 
 
