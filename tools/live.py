@@ -26,6 +26,7 @@ def live_umstellen(out, en_pfad, de_pfad):
         rel = seite_pfad(datei, out)
         text = datei.read_text(encoding="utf-8")
         text = re.sub(r'<meta name="robots" content="[^"]*">\s*', "", text)
+        text = re.sub(r" – (Reiseseite|Reisevorschlag)</title>", " – Lemurenland</title>", text)
         if rel != "/404.html":
             if rel not in ("/anfrage-danke/", "/en/thank-you/"):
                 seiten.append(rel)
