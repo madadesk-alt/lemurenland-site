@@ -22,6 +22,7 @@ main.w>h1:first-child{margin-top:56px}
 .artikel figure.bild figcaption{font-size:14px;color:#52606D;margin-top:8px}
 .artikel figure.eigen img{width:auto!important;max-width:100%!important;height:auto;margin:0 auto}
 .artikel figure.bild{max-width:100%}
+@media(max-width:600px){h2.disp{font-size:clamp(30px,8.5vw,52px)!important;hyphens:auto;overflow-wrap:break-word}}
 @media(max-width:600px){.hb h1{font-size:clamp(40px,12vw,76px)!important;hyphens:auto;overflow-wrap:break-word}}
 .reise-tipp{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:22px;align-items:center;margin:36px 0;padding:18px;background:#F3F4F7;border-left:4px solid #E47B02;border-radius:3px}
 .reise-tipp img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;display:block}
