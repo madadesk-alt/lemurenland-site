@@ -40,7 +40,17 @@ JS = """<script>
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, ns = 'http://www.w3.org/2000/svg';
 const meer = document.getElementById('hb-meer'), glanz = document.getElementById('hb-glanz');
 if (meer && still) meer.pauseAnimations();
-if (glanz && !still) for (let i = 0; i < 26; i++) {
+const klein = matchMedia('(max-width: 700px)').matches;
+// Handy: das rechenintensive Wellenfilter weglassen, Boot und Gischt bewegen sich weiter
+if (meer && klein) meer.querySelectorAll('[filter]').forEach(e => e.removeAttribute('filter'));
+let sichtbar = true;
+const buehne = (meer || document.getElementById('hb-wolken'))?.closest('.hero-slide')?.parentElement;
+if (buehne && 'IntersectionObserver' in window) new IntersectionObserver(e => {
+  sichtbar = e[0].isIntersecting;
+  if (meer && !still) sichtbar ? meer.unpauseAnimations() : meer.pauseAnimations();
+  if (sichtbar && window.hbWeiter) window.hbWeiter();
+}).observe(buehne);
+if (glanz && !still && !klein) for (let i = 0; i < 26; i++) {
   const c = document.createElementNS(ns, 'ellipse'), y = 520 + Math.random() * 360;
   c.setAttribute('cx', (Math.random() * 1600).toFixed(0)); c.setAttribute('cy', y.toFixed(0));
   c.setAttribute('rx', (2 + (y - 500) / 90).toFixed(1)); c.setAttribute('ry', '1.3');
@@ -87,8 +97,10 @@ function wolken() {
     ctx.globalCompositeOperation = 'copy'; ctx.drawImage(t, -off, 0, TW, H);
     ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(t, TW - off, 0, TW, H);
     ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(m, 0, 0);
-    if (!still) requestAnimationFrame(malen);
+    if (!still && sichtbar) requestAnimationFrame(malen); else laeuft = false;
   }
+  let laeuft = true;
+  window.hbWeiter = () => { if (!laeuft && !still) { laeuft = true; requestAnimationFrame(malen); } };
   requestAnimationFrame(malen);
 }
 if (cv && bild) { if (bild.complete && bild.naturalWidth) setTimeout(wolken, 300); else bild.addEventListener('load', () => setTimeout(wolken, 300)); }
