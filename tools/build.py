@@ -1078,6 +1078,7 @@ def main():
              '<h1>Seite nicht gefunden</h1><p>Diese Seite gibt es nicht. <a href="/">Zur Startseite</a></p>'))
     webp_umstellen()
     import whatsapp; whatsapp.alle_seiten(OUT)
+    import bewegung; bewegung.startseiten(OUT)
     from live import ist_live, live_umstellen
     if ist_live(ROOT):
         print("LIVE:", live_umstellen(OUT, en_pfad, de_pfad), "Seiten in der Sitemap")
@@ -1087,7 +1088,6 @@ def main():
             "Options -Indexes\nErrorDocument 404 /404.html\n"
             "Header set X-Robots-Tag \"noindex, nofollow\"\n", encoding="utf-8")
 
-    import vorschau; vorschau.schreiben(ROOT, OUT)
     seiten = len(list(OUT.rglob("index.html")))
     print(f"Fertig: {seiten} Seiten, {len(artikel)} Blogartikel")
 
