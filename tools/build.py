@@ -1079,6 +1079,7 @@ def main():
     webp_umstellen()
     import whatsapp; whatsapp.alle_seiten(OUT)
     import bewegung; bewegung.startseiten(OUT)
+    import feinschliff; feinschliff.anwenden(OUT, REISEN_REIHENFOLGE)
     from live import ist_live, live_umstellen
     if ist_live(ROOT):
         print("LIVE:", live_umstellen(OUT, en_pfad, de_pfad), "Seiten in der Sitemap")
