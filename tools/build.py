@@ -1077,6 +1077,7 @@ def main():
     schreibe("/404.html", seite("Seite nicht gefunden",
              '<h1>Seite nicht gefunden</h1><p>Diese Seite gibt es nicht. <a href="/">Zur Startseite</a></p>'))
     webp_umstellen()
+    import whatsapp; whatsapp.alle_seiten(OUT)
     from live import ist_live, live_umstellen
     if ist_live(ROOT):
         print("LIVE:", live_umstellen(OUT, en_pfad, de_pfad), "Seiten in der Sitemap")
