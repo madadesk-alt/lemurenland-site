@@ -63,4 +63,8 @@ def live_umstellen(out, en_pfad, de_pfad):
         "<IfModule mod_headers.c>\n"
         "<FilesMatch \"\\.(webp|jpg|jpeg|png|woff2|css|svg|mp4)$\">\nHeader set Cache-Control \"public, max-age=2592000\"\n</FilesMatch>\n"
         "</IfModule>\n", encoding="utf-8")
+    # Der alte Ordner von neu.lemurenland.de leitet auf die Hauptadresse um
+    (out / "neu").mkdir(exist_ok=True)
+    (out / "neu" / ".htaccess").write_text(
+        "RewriteEngine On\nRewriteRule ^(.*)$ https://lemurenland.de/$1 [R=301,L,NE]\n", encoding="utf-8")
     return len(seiten)
