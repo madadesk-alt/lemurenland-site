@@ -78,12 +78,12 @@ function wolken() {
       n += (a + (b - a) * sy) * o.w;
     }
     const s = Math.min(1, Math.max(0, (n - .5) / .22)), k = (y * TW + x) * 4;
-    q[k] = 255; q[k + 1] = 238; q[k + 2] = 220; q[k + 3] = glatt(s) * 150;
+    const z = glatt(s); q[k] = 255; q[k + 1] = 150 + 60 * z; q[k + 2] = 120 + 50 * z; q[k + 3] = z * 165;
   }
   tc.putImageData(td, 0, 0);
   const t0 = performance.now();
   function malen(now) {
-    const off = ((now - t0) / 1000 * 9) % TW;
+    const off = ((now - t0) / 1000 * 50) % TW;
     ctx.globalCompositeOperation = 'copy'; ctx.drawImage(t, -off, 0, TW, H);
     ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(t, TW - off, 0, TW, H);
     ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(m, 0, 0);
@@ -104,9 +104,9 @@ def einbauen(html):
         return html
     boot = _boot(m2.group(1), m2.group(2))
     html = html[:m2.start()] + boot + html[m2.end():]
-    baobab = (f'<div class="hero-slide hero-s1 hb-wrap"><div class="hb-kb" style="transform-origin:45% 65%">'
+    baobab = (f'<div class="hero-slide hero-s1 hb-wrap"><div class="hb-kb" style="animation:none">'
               f'<img id="hb-baobab" src="{m1.group(1)}" alt="{m1.group(2)}"{m1.group(3)}>'
-              '<canvas id="hb-wolken" width="400" height="300" aria-hidden="true"></canvas><div class="hb-licht"></div></div></div>')
+              '<canvas id="hb-wolken" width="400" height="300" aria-hidden="true"></canvas></div></div>')
     html = html[:m1.start()] + baobab + html[m1.end():]
     html = html.replace("</head>", CSS + "</head>", 1)
     return html.replace("</body>", JS + "</body>", 1)
