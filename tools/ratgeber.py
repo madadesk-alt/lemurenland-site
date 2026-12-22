@@ -9,14 +9,14 @@ TEXT = {
     "de": dict(titel="Praktische Infos", lesen="Ratgeber lesen", weitere="Weitere Ratgeber", quellen="Quellen",
                intro="Antworten auf die Fragen, die uns Reisende vor einer Madagaskar-Reise am häufigsten stellen: "
                      "Visum, Gesundheit, Geld, Straßen, Sicherheit und der Umgang mit den Menschen vor Ort. "
-                     "Wir haben jede Zahl bei mindestens zwei Quellen geprüft und nennen sie unter jedem Ratgeber.",
+                     "Wir haben jede Zahl bei mindestens zwei Quellen geprüft.",
                cta_t="Noch Fragen?", cta="Schreiben Sie uns, was Sie vorhaben. Wir antworten persönlich und planen Ihre Reise mit Ihnen.",
                cta_b="Reise anfragen",
                reihenfolge=["Vor der Reise", "Gesundheit und Sicherheit", "Geld und Kosten", "Unterwegs", "Vor Ort"]),
     "en": dict(titel="Practical info", lesen="Read the guide", weitere="More practical guides", quellen="Sources",
                intro="Answers to the questions travellers ask us most often before a trip to Madagascar: "
                      "visas, health, money, roads, safety and how to get on with people on the ground. "
-                     "We checked every figure against at least two sources and list them under each guide.",
+                     "We checked every figure against at least two sources.",
                cta_t="Any questions?", cta="Tell us what you have in mind. We reply personally and plan your trip with you.",
                cta_b="Plan your trip",
                reihenfolge=["Before you go", "Health and safety", "Money and costs", "Getting around", "On the ground"]),
@@ -78,7 +78,8 @@ def seiten(content, seite, md, front_matter, en=False):
             haupt, quellen = re.split(r"^## (?:Quellen|Sources)\s*$", text, maxsplit=1, flags=re.M)
         else:
             haupt, quellen = text, ""
-        quellen_html = (f'<section class="rg-quellen"><h2>{t["quellen"]}</h2>{md(quellen)}</section>' if quellen.strip() else "")
+        punkte = [re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", z.strip()[2:].strip()) for z in quellen.splitlines() if z.strip().startswith(("- ", "* "))][:3]
+        quellen_html = (f'<section class="rg-quellen"><h2>{t["quellen"]}</h2><ul>{"".join("<li>%s</li>" % html.escape(x) for x in punkte)}</ul></section>' if punkte else "")
         gleiche = [x for x in artikel if x is not a and x.get("kategorie") == a.get("kategorie")]
         andere = [x for x in artikel if x is not a and x not in gleiche]
         weitere = (gleiche + andere)[:3]
