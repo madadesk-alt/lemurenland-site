@@ -112,7 +112,16 @@ def einbauen(html):
     return html.replace("</body>", JS + "</body>", 1)
 
 
+def vorschau(out):
+    quelle = out.parent / "site" / "vorschau" / "index.html"
+    if quelle.exists():
+        (out / "vorschau").mkdir(exist_ok=True)
+        (out / "vorschau" / "index.html").write_text(quelle.read_text(encoding="utf-8"), encoding="utf-8")
+        (out / "vorschau" / ".htaccess").write_text('Header set X-Robots-Tag "noindex, nofollow"\n', encoding="utf-8")
+
+
 def startseiten(out):
+    vorschau(out)
     for datei in (out / "index.html", out / "en" / "index.html"):
         if datei.exists():
             datei.write_text(einbauen(datei.read_text(encoding="utf-8")), encoding="utf-8")

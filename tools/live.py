@@ -24,6 +24,8 @@ def live_umstellen(out, en_pfad, de_pfad):
     seiten = []
     for datei in sorted(out.rglob("*.html")):
         rel = seite_pfad(datei, out)
+        if rel.startswith("/vorschau/"):
+            continue
         text = datei.read_text(encoding="utf-8")
         text = re.sub(r'<meta name="robots" content="[^"]*">\s*', "", text)
         text = re.sub(r" – (Reiseseite|Reisevorschlag)</title>", " – Lemurenland</title>", text)
