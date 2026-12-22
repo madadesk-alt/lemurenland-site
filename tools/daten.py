@@ -11,9 +11,9 @@ body{margin:0;font:18px/1.65 'Josefin Sans',system-ui,sans-serif;color:var(--dk)
 .w{max-width:1120px;margin:0 auto;padding:0 32px}
 a{color:#A85A00}
 .kopf{background:var(--dk);color:#fff}
-.kopf .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.kopf .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
 .logo{font-family:'League Gothic',sans-serif;font-size:34px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none}
-.kopf nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.kopf nav{display:flex;flex-wrap:wrap;gap:13px;align-items:center;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
 .kopf nav a{color:#fff;text-decoration:none}
 .btn{background:var(--or);color:var(--dk)!important;padding:11px 20px;border-radius:3px;font-weight:700}
 main{padding-top:56px;padding-bottom:80px}
