@@ -1,4 +1,4 @@
-"""Praktische Infos: 20 Ratgeber auf Deutsch (content/ratgeber) und Englisch (content/en/ratgeber)."""
+"""Praktische Infos (Ratgeber): 20 Ratgeber auf Deutsch (content/ratgeber) und Englisch (content/en/ratgeber)."""
 import html
 import re
 
