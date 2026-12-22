@@ -211,6 +211,7 @@ def statische_seite(name):
         s = s.replace('href="#anfrage"', 'href="/angebot-anfragen/"')
     s = re.sub(r'<li><span>Preis</span><b>[^<]*</b></li>', '', s)
     if name.startswith("reise-"):
+        s = re.sub(r'(<nav class="caps")(>.*?)(<a class="btn")', lambda m: m.group(1) + ' style="display:flex;flex-wrap:wrap;align-items:center;gap:18px"' + m.group(2) + TELEFON + m.group(3), s, count=1, flags=re.S)
         s = reise_formular(s, name[len("reise-"):-len(".html")])
     # Reisekarten auf der Startseite der Reihe nach verlinken
     karten = iter(REISEN_REIHENFOLGE)
