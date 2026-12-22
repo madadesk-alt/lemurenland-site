@@ -686,7 +686,7 @@ def anfrage_seite():
     mitreisende = "".join(f'<label class="chip"><input type="radio" name="mitreisende" value="{html.escape(t)}" data-m="{k}"><span>{html.escape(t)}</span></label>'
                           for k, t in MITREISENDE)
     jahre = ["2027", "2028", "2029"]
-    vor = ('<section class="artikel-hero anf-hero"><img src="' + web_bild("/bilder/frei-tsingy-bruecke.jpg", 1800) + '" alt="Hängebrücke über den Tsingy de Bemaraha">'
+    vor = ('<section class="artikel-hero anf-hero"><img src="' + web_bild("/bilder/tsingy-haengebruecke.jpg", 1800) + '" alt="Reisende auf einer Hängebrücke im Tsingy de Bemaraha">'
            '<div class="w"><h1>Ihre Reise anfragen</h1>'
            '<p class="anf-lead">Erzählen Sie uns, was Sie in Madagaskar erleben möchten. Wir stellen daraus eine Route zusammen, '
            'die zu Ihnen passt – unverbindlich und kostenlos.</p></div></section>')
