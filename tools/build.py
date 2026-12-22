@@ -834,7 +834,7 @@ for _tsv in sorted((CONTENT / "en").glob("uebersetzungen*.tsv")):
             _de, _en = _zeile.split("\t", 1)
             UEBERSETZUNG[_de.strip()] = _en.strip()
 FEHLT = set()
-EN_PFADE = [("/reisearten/", "/en/ways-to-travel/"), ("/reisen/", "/en/tours/"), ("/blog/", "/en/blog/"), ("/angebot-anfragen/", "/en/enquiry/"),
+EN_PFADE = [("/praktische-infos/", "/en/practical-info/"), ("/reisearten/", "/en/ways-to-travel/"), ("/reisen/", "/en/tours/"), ("/blog/", "/en/blog/"), ("/angebot-anfragen/", "/en/enquiry/"),
             ("/uber-uns/", "/en/about/"), ("/anfrage-danke/", "/en/thank-you/")]
 JS_EN = [
     ('["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]',
@@ -953,13 +953,16 @@ def englisch_bauen():
     for datei in list(OUT.rglob("index.html")):
         rel = "/" + str(datei.parent.relative_to(OUT)).replace("\\", "/").strip(".") + "/"
         rel = rel.replace("//", "/")
-        if rel.startswith("/en/") or rel.startswith("/blog"):
+        if rel.startswith(("/en/", "/blog", "/praktische-infos")):
             continue
         ziel = en_pfad(rel)
         if ziel:
             schreibe(ziel, uebersetzen(datei.read_text(encoding="utf-8")))
     # 2) Blog und Über uns aus englischen Texten
     for rel, inhalt in blog_seiten(blog_laden(en=True)).items():
+        schreibe(en_pfad(rel), uebersetzen(inhalt))
+    import ratgeber
+    for rel, inhalt in ratgeber.seiten(CONTENT, seite, md, front_matter, en=True).items():
         schreibe(en_pfad(rel), uebersetzen(inhalt))
     schreibe("/en/thank-you/", uebersetzen(danke_seite()))
     # 3) Sprachwahl in alle Seiten einsetzen
@@ -1053,6 +1056,9 @@ def main():
     # Blog
     artikel = blog_laden()
     for rel, inhalt in blog_seiten(artikel).items():
+        schreibe(rel, inhalt)
+    import ratgeber
+    for rel, inhalt in ratgeber.seiten(CONTENT, seite, md, front_matter).items():
         schreibe(rel, inhalt)
 
     schreibe("/reisen/", reisen_uebersicht())
