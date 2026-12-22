@@ -36,7 +36,7 @@ main.w>h1:first-child{margin-top:56px}
 .gut-zu-wissen a{color:#E47B02;font-weight:700}
 @media(max-width:600px){.reise-tipp{grid-template-columns:1fr}}
 .fuss2{background:#F9F9FB;border-top:4px solid #E47B02;color:#3E4C59;font-size:16px;margin-top:0}
-.fuss2 .w{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:36px;padding-top:52px;padding-bottom:36px}
+.fuss2 .w{max-width:1120px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:36px;padding-top:52px;padding-bottom:36px}
 .fuss2 h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#1F2933;margin:0 0 14px}
 .fuss2 .marke{font-family:'League Gothic','Arial Narrow',sans-serif;font-size:34px;letter-spacing:.03em;color:#1F2933;text-decoration:none;line-height:1}
 .fuss2 p{margin:10px 0 0;line-height:1.55}
@@ -48,7 +48,7 @@ main.w>h1:first-child{margin-top:56px}
 .fuss2 .unten .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:22px;font-size:14px;grid-template-columns:none}
 .fuss2 .unten nav{display:flex;flex-wrap:wrap;gap:20px}
 @media(max-width:900px){.fuss2 .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:560px){.fuss2 .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fuss2 .w{grid-template-columns:minmax(0,1fr);padding-left:20px;padding-right:20px}}
 .nf-reisen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin:30px 0 50px}
 .nf-reisen a{color:#1F2933;text-decoration:none}.nf-reisen img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;display:block}
 .nf-reisen b{display:block;margin-top:10px;font-size:18px}.nf-reisen small{color:#52606D}
