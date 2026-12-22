@@ -63,7 +63,7 @@ h2{font-size:30px}h3{font-size:24px}h4,h5,h6{font-size:19px}
 .reisen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;list-style:none;padding:0;margin:0}
 .reisen-liste .reise-karte{height:100%;background:#F3F4F7}
 .ohne-bild{display:block;aspect-ratio:4/3;background:#E4E7EB;border-radius:4px}
-.anf-hero{min-height:56vh}.anf-hero img{object-position:center 42%}
+.anf-hero{min-height:56vh}.anf-hero img{object-position:center 72%}
 .anf-lead{font-size:20px!important;text-transform:none!important;letter-spacing:0!important;max-width:34em;margin:18px 0 0!important;line-height:1.5}
 .anf-raster{margin:56px 0 72px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
 .anf-form fieldset{border:0;padding:0;margin:0 0 40px}
