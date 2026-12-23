@@ -1095,6 +1095,7 @@ def main():
             "Options -Indexes\nErrorDocument 404 /404.html\n"
             "Header set X-Robots-Tag \"noindex, nofollow\"\n", encoding="utf-8")
 
+    import seo; seo.anwenden(OUT)
     seiten = len(list(OUT.rglob("index.html")))
     print(f"Fertig: {seiten} Seiten, {len(artikel)} Blogartikel")
 
