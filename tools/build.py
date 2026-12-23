@@ -141,7 +141,10 @@ def front_matter(path):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     if not m:
         return {}, text
-    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+    meta = yaml.safe_load(m.group(1)) or {}
+    if meta.get("slug") in BLOG_DATUM:
+        meta["date"] = BLOG_DATUM[meta["slug"]]
+    return meta, m.group(2)
 
 
 def md(text):
@@ -795,10 +798,10 @@ def blog_laden(en=False):
                 continue
             _, kopf, text = roh.split("---", 2)
             meta_en = yaml.safe_load(kopf) or {}
-            meta = {**meta, **{k: v for k, v in meta_en.items() if v is not None}}
+            meta = {**meta, **{k: v for k, v in meta_en.items() if v is not None and k != "date"}}
         meta["_text"] = text
         artikel.append(meta)
-    return artikel
+    return sorted(artikel, key=lambda a: str(a.get("date")), reverse=True)
 
 
 def blog_seiten(artikel):
