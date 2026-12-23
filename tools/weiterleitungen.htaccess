@@ -1,4 +1,6 @@
 # Weiterleitungen alter Adressen auf die neuen Seiten (301)
+RewriteRule ^(ueber-uns|uber-uns-2|about-us)/?$ /uber-uns/ [R=301,L,NE]
+RewriteRule ^en/about-us/?$ /en/about/ [R=301,L,NE]
 RewriteRule ^amoroni-onilahy-biodiversitat-im-sudwesten-madagaskars/?$ /blog/amoroni-onilahy-biodiversitat-im-sudwesten-madagaskars/ [R=301,L,NE]
 RewriteRule ^anja-reservat-in-madagaskar/?$ /blog/anja-reservat-in-madagaskar/ [R=301,L,NE]
 RewriteRule ^beanka-mandrozo-und-maromizaha/?$ /blog/beanka-mandrozo-und-maromizaha/ [R=301,L,NE]
