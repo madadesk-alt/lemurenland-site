@@ -418,3 +418,28 @@ WARUM_ICONS = {
         '<path d="M5 31v-7l6-8h20l6 8h6v7h-4M15 31h14M9 31H5"/><path d="M13 24h22M23 16v8"/><path d="M12 12h18"/>'
         '<circle cx="12" cy="32" r="4"/><circle cx="33" cy="32" r="4"/>'),
 }
+
+# Ursprüngliche Veröffentlichungsdaten der Blogartikel (alte Website, Web-Archiv)
+BLOG_DATUM = {
+    "die-beschneidung-in-madagaskar": "2018-12-26",
+    "mahajanga-und-seine-sehenswurdigkeiten": "2018-12-26",
+    "iles-aux-nattes": "2018-12-26",
+    "das-fest-der-unabhangigkeit-in-madagaskar-eine-feier-der-freiheit-und-kultur": "2024-06-14",
+    "taolagnaro-fort-dauphin": "2024-09-10",
+    "lokobe-das-letzte-urwaldgebiet-der-region-von-nosy-be": "2020-01-06",
+    "mazana": "2019-09-05",
+    "walbeobachtung-in-madagaskar": "2024-08-13",
+    "madagaskar-reise": "2024-03-01",
+    "kirindy-mitea": "2024-10-22",
+    "das-fest-der-unabhangigkeit": "2018-12-23",
+    "belo-sur-mer-madagaskar": "2024-09-18",
+    "landestourismus": "2019-08-27",
+    "nosy-be-und-sainte-marie-als-schonste-inseln-afrikas-bezeichnet": "2018-12-23",
+    "beanka-mandrozo-und-maromizaha": "2018-12-23",
+    "nosy-be-die-entwicklung-des-tourismus-fur-die-reisesaison-2018-2": "2018-12-23",
+    "anja-reservat-in-madagaskar": "2018-12-23",
+    "amoroni-onilahy-biodiversitat-im-sudwesten-madagaskars": "2017-12-26",
+    "makay-madagaskar-in-der-schatzgrube-der-natur": "2016-12-26",
+    "das-norden-madagaskars": "2018-12-23",
+    "litschis-aus-madagaskar": "2018-12-26",
+}

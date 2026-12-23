@@ -175,6 +175,14 @@ def anwenden(out):
                 ("og:image", _bild_fuer_teilen(s)),
             ]
             kopf += [f'<meta property="{k}" content="{_attr(v)}">' for k, v in werte if v]
+            d = re.search(r'Blog</a> · (\d\d)\.(\d\d)\.(\d{4})', s)
+            if d and artikel:
+                iso = f"{d.group(3)}-{d.group(2)}-{d.group(1)}"
+                kopf.append(f'<meta property="article:published_time" content="{iso}">')
+                kopf.append('<script type="application/ld+json">%s</script>' % json.dumps({
+                    "@context": "https://schema.org", "@type": "BlogPosting", "headline": titel.replace(" – Lemurenland", ""),
+                    "datePublished": iso, "url": DOMAIN + rel, "image": _bild_fuer_teilen(s), "inLanguage": "en" if en else "de",
+                    "publisher": {"@id": DOMAIN + "/#lemurenland"}}, ensure_ascii=False))
             kopf.append('<meta name="twitter:card" content="summary_large_image">')
 
         if rel in ("/", "/en/", "/impressum/"):
