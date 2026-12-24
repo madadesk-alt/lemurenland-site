@@ -101,4 +101,6 @@ def seiten(content, seite, md, front_matter, en=False):
     s = seite(t["titel"], CSS + f'<h1 style="margin-top:56px">{t["titel"]}</h1><p class="rg-intro">{t["intro"]}</p>{gruppen}{cta}')
     s = s.replace("</title>", f'</title>\n<meta name="description" content="{html.escape(t["intro"][:150], quote=True)}">', 1)
     out[PFAD] = s
+    import faq
+    out[PFAD + "faq/"] = faq.seite_html(seite, en)
     return out

@@ -15,6 +15,8 @@ RewriteRule ^blog/souvenirs-zoll-madagaskar/?$ /praktische-infos/souvenirs-zoll-
 RewriteRule ^en/blog/souvenirs-zoll-madagaskar/?$ /en/practical-info/souvenirs-zoll-madagaskar/ [R=301,L,NE]
 RewriteRule ^blog/reiseversicherung-madagaskar/?$ /praktische-infos/reiseversicherung-madagaskar/ [R=301,L,NE]
 RewriteRule ^en/blog/reiseversicherung-madagaskar/?$ /en/practical-info/reiseversicherung-madagaskar/ [R=301,L,NE]
+RewriteRule ^faq/?$ /praktische-infos/faq/ [R=301,L,NE]
+RewriteRule ^en/faq/?$ /en/practical-info/faq/ [R=301,L,NE]
 RewriteRule ^(ueber-uns|uber-uns-2|about-us)/?$ /uber-uns/ [R=301,L,NE]
 RewriteRule ^en/about-us/?$ /en/about/ [R=301,L,NE]
 RewriteRule ^amoroni-onilahy-biodiversitat-im-sudwesten-madagaskars/?$ /blog/amoroni-onilahy-biodiversitat-im-sudwesten-madagaskars/ [R=301,L,NE]
