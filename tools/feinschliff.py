@@ -230,6 +230,12 @@ def _nicht_gefunden(out, reihenfolge):
 
 
 def anwenden(out, reihenfolge):
+    import base64, pathlib
+    ziel = out / "assets" / "lemurenland-logo.webp"
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    quelle = pathlib.Path(__file__).parent / "logo_webp.b64"
+    if quelle.exists():
+        ziel.write_bytes(base64.b64decode(quelle.read_text().strip()))
     lova = next((f"/bilder-web/{p.name}" for p in sorted((out / "bilder-web").glob("lova*.webp"))), "")
     _nicht_gefunden(out, reihenfolge)
     fuss = {"de": _fuss(out, "de", reihenfolge), "en": _fuss(out, "en", reihenfolge)}
