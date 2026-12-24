@@ -784,8 +784,8 @@ def danke_seite():
 
 
 EN_BLOG = {}
-if (CONTENT / "en" / "blog.json").exists():
-    EN_BLOG = json.loads((CONTENT / "en" / "blog.json").read_text(encoding="utf-8"))
+for _f in sorted((CONTENT / "en").glob("blog*.json")):
+    EN_BLOG.update(json.loads(_f.read_text(encoding="utf-8")))
 
 
 def blog_laden(en=False):
