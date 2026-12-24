@@ -41,7 +41,7 @@ Zur Zeitverschiebung: Madagaskar liegt im Winter zwei Stunden vor Deutschland, i
 
 ## Was kosten die Flüge?
 
-Preise ändern sich täglich, deshalb nennen wir nur die Größenordnung aus den Vergleichsportalen. Hin- und Rückflüge in der Economy lagen 2026 meist zwischen 800 und 1.300 Euro. Am günstigsten waren laut momondo Flüge im November und im Mai.
+Die Preise ändern sich ständig, je nach Saison, Fluggesellschaft und Buchungszeitpunkt. Vergleichen Sie deshalb kurz vor der Buchung auf mehreren Portalen und bei den Fluggesellschaften direkt.
 
 ## Praktische Hinweise
 
