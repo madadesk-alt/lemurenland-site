@@ -15,7 +15,7 @@ tags:
 
 Wenn jemand von „der“ Madagaskar-Rundreise spricht, meint er meist die RN7. Die Nationalstraße führt über gut 900 Kilometer von Antananarivo nach Süden bis Tuléar am Kanal von Mosambik. Unterwegs wechselt die Landschaft mehrmals: Reisterrassen im Hochland, Regenwald bei Ranomafana, die Graslandschaft um Ihosy, die Sandsteinberge von Isalo, am Ende Dornenwald und Lagunen.
 
-Die Strecke ist beliebt, weil sie viel auf einer Linie verbindet. Gemütlich ist sie nicht. Der Zustand der Straße hat sich 2025 stark verschlechtert, an vielen Stellen wird gebaut. Wie sich das auf die Fahrzeiten auswirkt, lesen Sie in unserem Ratgeber [Wie lange dauert die Fahrt?](/praktische-infos/reisezeiten-strasse/). Hier geht es um die Frage, wo es sich anzuhalten lohnt.
+Die Strecke ist beliebt, weil sie viel auf einer Linie verbindet, auch wenn die Fahrt anstrengend ist. Der Zustand der Straße hat sich 2025 stark verschlechtert, an vielen Stellen wird gebaut. Wie sich das auf die Fahrzeiten auswirkt, lesen Sie in unserem Ratgeber [Wie lange dauert die Fahrt?](/praktische-infos/reisezeiten-strasse/). Hier geht es um die Frage, wo es sich anzuhalten lohnt.
 
 ## Die Etappen auf einen Blick
 
@@ -121,20 +121,3 @@ Am angenehmsten ist die Trockenzeit von Mai bis Oktober. Im Hochland um Antsirab
 - [Naturreise Lemuren](/reisen/lemuren-naturreise/), 14 Tage: mit Schwerpunkt auf den Parks unterwegs
 
 Alle Reisen passen wir an Ihre Zeit und Ihr Tempo an. Schreiben Sie uns, was Sie unterwegs sehen möchten: [Reise anfragen](/angebot-anfragen/).
-
-## Quellen
-
-- [Wikipedia: Route nationale 7 (Madagaskar)](https://de.wikipedia.org/wiki/Route_nationale_7_(Madagaskar))
-- [Wikipedia: Antsirabe](https://en.wikipedia.org/wiki/Antsirabe)
-- [UNESCO: Woodcrafting knowledge of the Zafimaniry](https://ich.unesco.org/en/RL/woodcrafting-knowledge-of-the-zafimaniry-00080)
-- [Wikipedia: Ranomafana National Park](https://en.wikipedia.org/wiki/Ranomafana_National_Park)
-- [World Monuments Fund: Fianarantsoa Old City](https://wmf.org/node/13469)
-- [Lonely Planet: Haute-Ville, Fianarantsoa](https://www.lonelyplanet.com/pois/1435662)
-- [Lonely Planet: Zebu Market, Ambalavao](https://www.lonelyplanet.com/points-of-interest/zebu-market/1356635)
-- [MadaCamp: Ambalavao](https://www.madacamp.com/Ambalavao)
-- [Wikipedia: Isalo National Park](https://en.wikipedia.org/wiki/Isalo_National_Park)
-- [MadaCamp: Isalo National Park](https://madacamp.com/Isalo)
-- [Rainbow Tours: Isalo National Park](https://rainbowtours.co.uk/madagascar/the-south/isalo-national-park)
-- [Wikipedia: Ilakaka](https://en.wikipedia.org/wiki/Ilakaka)
-- [GIA: Update on Sapphire Mining in Ilakaka-Sakaraha](https://gia.edu/gia-news-research-sapphire-mining-ilakaka-madagascar)
-- [Auswärtiges Amt: Madagaskar, Reise- und Sicherheitshinweise](https://www.auswaertiges-amt.de/de/service/laender/madagaskar-node/madagaskarsicherheit-208374)

@@ -119,12 +119,10 @@ def _nachweis(s, en, freie):
             namen.append(n + ".jpg")
     if not namen:
         return s
-    import urllib.parse
     teile = []
     for n in namen:
         titel, autor, lizenz = freie[n]
-        link = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(titel.replace(" ", "_"))
-        teile.append(f'<a href="{link}" rel="noopener">{html.escape(autor)}</a> ({lizenz})')
+        teile.append(f'{html.escape(autor)} ({lizenz})')
     satz = ("Photos: " if en else "Fotos: ") + ", ".join(teile) + (", via Wikimedia Commons." if en else ", über Wikimedia Commons.")
     absatz = f'<p class="foto-nachweis" style="font-size:13px;color:#52606D;margin-top:34px">{satz}</p>'
     return s[:m.end(2)] + absatz + s[m.end(2):]

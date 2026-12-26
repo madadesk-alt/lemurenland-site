@@ -17,7 +17,7 @@ Es gibt kaum ein Bild, das so sehr für Madagaskar steht: eine rote Sandpiste, l
 
 ## Was Sie dort sehen
 
-Auf einem Abschnitt von rund 260 Metern stehen 20 bis 25 Grandidier-Baobabs (Adansonia grandidieri), weitere wachsen verstreut in den Reisfeldern und Wiesen ringsum. Die Bäume werden etwa 30 Meter hoch. Auf Madagassisch heißen sie renala, „Mutter des Waldes“. Der Name passt: Die Baobabs sind die Überreste eines dichten Trockenwaldes, der hier einmal stand. Der Wald wurde gerodet, die Baobabs blieben stehen. Die ältesten sollen bis zu 800 Jahre alt sein.
+Auf einem Abschnitt von rund 260 Metern stehen 20 bis 25 Grandidier-Baobabs (Adansonia grandidieri), weitere wachsen verstreut in den Reisfeldern und Wiesen ringsum. Die Bäume werden etwa 30 Meter hoch. Auf Madagassisch heißen sie renala, „Mutter des Waldes“. Die Baobabs sind tatsächlich die Überreste eines dichten Trockenwaldes, der hier einmal stand. Der Wald wurde gerodet, die Baobabs blieben stehen. Die ältesten sollen bis zu 800 Jahre alt sein.
 
 Im Juli 2007 stellte das Umweltministerium die Allee vorläufig unter Schutz, im Juli 2015 wurde sie das erste Naturdenkmal Madagaskars. Heute kümmert sich die Organisation Fanamby zusammen mit den Gemeinden um den Ort.
 
@@ -81,16 +81,3 @@ Die Allee ist meist ein Halt auf einer längeren Reise durch den Westen. Diese Z
 - [Tsingy über den Fluss](/reisen/tsingy-und-fluss/), 11 Tage
 
 Sie möchten die Allee mit der RN7 verbinden? Dann biegen Sie in Antsirabe nach Westen ab. Wie die Route weitergeht, steht in unserem Artikel über die [RN7](/blog/madagaskar-rn7-route/). Schreiben Sie uns, wie viel Zeit Sie haben, wir planen den Westen mit Ihnen: [Reise anfragen](/angebot-anfragen/).
-
-## Quellen
-
-- [Wikipedia: Avenue of the Baobabs](https://en.wikipedia.org/wiki/Avenue_of_the_Baobabs)
-- [Wikipedia: Adansonia grandidieri](https://en.wikipedia.org/wiki/Adansonia_grandidieri)
-- [Routard: Allée des Baobabs](https://www.routard.com/guide_voyage_lieu/14679-allee_des_baobabs.htm)
-- [Wan et al.: The rise of baobab trees in Madagascar, Nature 629, 2024](https://www.nature.com/articles/s41586-024-07447-4)
-- [Live Science: Avenue of the Baobabs](https://www.livescience.com/planet-earth/plants/avenue-of-the-baobabs-madagascars-natural-monument-with-dozens-of-mother-of-the-forest-trees)
-- [Lonely Planet: Allée des Baobabs](https://www.lonelyplanet.com/pois/1616841)
-- [Fairmoove: Allée des Baobabs](https://www.fairmoove.fr/guide-voyage/madagascar/ou-aller/ouest-mada/allee-baobabs)
-- [Safarifind: Avenue of the Baobabs](https://safarifind.com/fr/destinations/avenue-of-the-baobabs)
-- [Lonely Planet: Baobab Amoureux](https://www.lonelyplanet.com/madagascar/morondava-district/attractions/baobab-amoureux/a/poi-sig/1628499/1331362)
-- [Hostelworld: Morondava](https://www.hostelworld.com/blog/africa/madagascar/morondava/)

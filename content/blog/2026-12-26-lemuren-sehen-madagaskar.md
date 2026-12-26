@@ -70,7 +70,7 @@ Die Tiere sind an Menschen gewöhnt, was Fotos leicht macht. Manche Besucher emp
 
 ## Kirindy: Nachts das kleinste Primat der Welt
 
-Der Trockenwald von Kirindy liegt nördlich von Morondava, nicht weit von der [Allee der Baobabs](/blog/allee-der-baobabs-morondava/). Tagsüber sehen Sie Larvensifakas und Rotstirnmakis. Spannender wird es nachts: Dann sind Mausmakis, Wieselmakis und mit viel Glück der Berthe-Mausmaki unterwegs. Er wiegt etwa 30 Gramm und gilt als kleinster Primat der Welt. Entdeckt wurde er erst 1992, und er lebt nur in dieser Region.
+Der Trockenwald von Kirindy liegt nördlich von Morondava, nicht weit von der [Allee der Baobabs](/blog/allee-der-baobabs-morondava/). Tagsüber sehen Sie Larvensifakas und Rotstirnmakis. Nachts sind Mausmakis, Wieselmakis und mit viel Glück der Berthe-Mausmaki unterwegs. Er wiegt etwa 30 Gramm und gilt als kleinster Primat der Welt. Entdeckt wurde er erst 1992, und er lebt nur in dieser Region.
 
 Kirindy ist auch der beste Ort für die Fossa, das größte Raubtier der Insel. Am leichtesten sieht man sie in der Paarungszeit, etwa von Oktober bis Dezember. Der Lebensraum schrumpft allerdings: Im Schutzgebiet Menabe Antimena ist seit 2015 rund ein Drittel der Baumfläche verschwunden. Unsere Reisen: [Kirindy-Wald](/reisen/kirindy/), [West-Madagaskar](/reisen/west-madagaskar/) und die [Madaschleife](/reisen/madaschleife/).
 
@@ -126,28 +126,3 @@ Lemuren sehen Sie das ganze Jahr. In der Trockenzeit von Mai bis Oktober sind di
 Wer Andasibe, Ranomafana und Anja verbindet, sieht in gut zwei Wochen Indris, Bambuslemuren, Sifakas und Kattas. Genau so ist unsere [Naturreise Lemuren](/reisen/lemuren-naturreise/) aufgebaut. Wer mehr Zeit hat, ergänzt den Westen mit Kirindy oder den Norden.
 
 Schreiben Sie uns, welche Lemuren Sie unbedingt sehen möchten und wie viel Zeit Sie haben. Wir planen die Route mit Ihnen: [Reise anfragen](/angebot-anfragen/).
-
-## Quellen
-
-- [IUCN: On World Lemur Day, 2025](https://iucn.org/news/202510/world-lemur-day-reflecting-progress-and-path-ahead-sos-lemurs)
-- [IUCN: Almost a third of lemurs now Critically Endangered, 2020](https://www.iucn.org/news/eastern-and-southern-africa/202007/almost-a-third-lemurs-now-critically-endangered-iucn-red-list)
-- [Wikipedia: Andasibe-Mantadia National Park](https://en.wikipedia.org/wiki/Mantadia_National_Park)
-- [SafariBookings: Mitsinjo Forest](https://safaribookings.com/mitsinjo/wildlife)
-- [Stony Brook University: Dr. Patricia C. Wright](https://www.stonybrook.edu/commcms/centre-valbio/valbio/wright.php)
-- [Smithsonian Magazine: For the Love of Lemurs](https://www.smithsonianmag.com/science-nature/for-the-love-of-lemurs-114220002/)
-- [Wikipedia: Ranomafana National Park](https://en.wikipedia.org/wiki/Ranomafana_National_Park)
-- [Wikipedia: Anja Community Reserve](https://en.wikipedia.org/wiki/Anja_Community_Reserve)
-- [SafariBookings: Anja Reserve](https://safaribookings.com/anja/expert-reviews)
-- [Wikipedia: Isalo National Park](https://en.wikipedia.org/wiki/Isalo_National_Park)
-- [Rainbow Tours: Isalo National Park](https://rainbowtours.co.uk/madagascar/the-south/isalo-national-park)
-- [Wildmadagascar.org: Berenty](https://amp.wildmadagascar.org/conservation/parks/Berenty.html)
-- [SafariBookings: Berenty Reserve](https://safaribookings.com/berenty)
-- [Wikipedia: Madame Berthe's mouse lemur](https://en.wikipedia.org/wiki/Madame_Berthe%27s_mouse_lemur)
-- [Mongabay: World's smallest primate is fading into extinction, 2022](https://news.mongabay.com/2022/09/worlds-smallest-primate-is-fading-into-extinction-scientists-fear/)
-- [SafariBookings: Kirindy Forest](https://safaribookings.com/kirindy)
-- [Wildlife Worldwide: Montagne d'Ambre](https://www.wildlifeworldwide.com/locations/montagne-dambre-national-park)
-- [Wikipedia: Crowned lemur](https://en.wikipedia.org/wiki/Crowned_lemur)
-- [Wikivoyage/Sygic: Nosy Komba](https://guides.travel.sygic.com/production/en/Nosy_Komba)
-- [National Geographic: Lemurs, tourism and the pet trade](https://www.nationalgeographic.com/animals/article/160317-lemurs-tourism-pet-trade-madagascar-endangered-species)
-- [Mongabay: Seeking the aye-aye on Nosy Mangabe](https://news.mongabay.com/2005/04/seeking-the-worlds-strangest-primate-on-a-tropical-island-paradise/)
-- [Routard: Réserve forestière d'Ampijoroa](https://www.routard.com/fr/guide/afrique/madagascar/majunga-mahajanga-et-sa-region/parc-national-d-ankarafantsika/reserve-forestiere-d-ampijoroa)
