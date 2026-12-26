@@ -139,9 +139,24 @@ def _schrift(out):
         print("Schrift für Polaroids nicht geladen:", fehler)
 
 
+LISTE_CSS = """<style>
+.liste li a img{box-sizing:border-box;background:#fff;padding:10px;border-radius:0!important;box-shadow:0 2px 4px rgba(31,41,51,.10),0 10px 24px rgba(31,41,51,.16);transform:rotate(-1.2deg);transition:transform .25s ease,box-shadow .25s ease}
+.liste li:nth-child(even) a img{transform:rotate(1.2deg)}
+.liste li a:hover img,.liste li a:focus-visible img{transform:rotate(0) scale(1.02);box-shadow:0 3px 6px rgba(31,41,51,.12),0 16px 32px rgba(31,41,51,.20)}
+.liste small{display:inline-block;margin-top:14px;padding-left:12px;border-left:3px solid #E47B02;color:#52606D}
+@media(prefers-reduced-motion:reduce){.liste li a img{transition:none}}
+</style>
+"""
+
+
 def anwenden(out):
     freie = _freie_bilder()
     galerien = 0
+    for datei in [out / "blog" / "index.html", out / "en" / "blog" / "index.html"]:
+        if datei.exists():
+            s = datei.read_text(encoding="utf-8")
+            if 'class="liste"' in s and "LISTE_POLA" not in s:
+                datei.write_text(s.replace("</head>", "<!-- LISTE_POLA -->" + LISTE_CSS + "</head>", 1), encoding="utf-8")
     for datei in list(out.glob("blog/*/index.html")) + list(out.glob("en/blog/*/index.html")):
         s = alt = datei.read_text(encoding="utf-8")
         en = datei.relative_to(out).as_posix().startswith("en/")
