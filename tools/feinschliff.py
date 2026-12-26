@@ -252,3 +252,5 @@ def anwenden(out, reihenfolge):
         if s != alt:
             s = s.replace("</head>", CSS + "</head>", 1)
             datei.write_text(s, encoding="utf-8")
+    import polaroid
+    polaroid.anwenden(out)
