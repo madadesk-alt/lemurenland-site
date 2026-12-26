@@ -47,7 +47,7 @@ Vor Fianarantsoa zweigt die RN25 nach Osten ab und führt hinunter in den Regenw
 
 ## Fianarantsoa: die Oberstadt
 
-Fianarantsoa ist Hauptstadt der Region Haute Matsiatra und Universitätsstadt. Steigen Sie in die Oberstadt, auf Madagassisch Tanana Ambony. Dort stehen Kirchen und Häuser aus dem 19. Jahrhundert dicht beieinander, an Kopfsteinpflastergassen. Ein solches Ensemble aus dieser Zeit gibt es sonst nirgends in Madagaskar. Der World Monuments Fund hat die Altstadt 2008 auf seine Liste gefährdeter Denkmäler gesetzt, viele Häuser sind in schlechtem Zustand. Ein UNESCO-Welterbe ist sie entgegen manchen Behauptungen nicht.
+Fianarantsoa ist Hauptstadt der Region Haute Matsiatra und Universitätsstadt. Steigen Sie in die Oberstadt, auf Madagassisch Tanana Ambony. Dort stehen Kirchen und Häuser aus dem 19. Jahrhundert dicht beieinander, an Kopfsteinpflastergassen. Ein solches Ensemble aus dieser Zeit gibt es sonst nirgends in Madagaskar. Viele Häuser sind allerdings in schlechtem Zustand. Ein UNESCO-Welterbe ist sie entgegen manchen Behauptungen nicht.
 
 Von Fianarantsoa fährt der Zug hinunter an die Ostküste nach Manakara, eine eigene kleine Reise: [Mit dem Zug nach Manakara](/reisen/zug-nach-manakara/).
 
@@ -105,7 +105,7 @@ Planen Sie zwei Nächte ein. Am späten Nachmittag leuchtet der Sandstein rot, d
 
 ## Wie viele Tage brauchen Sie?
 
-Für Antananarivo bis Tuléar mit Ranomafana und Isalo sollten Sie mindestens zehn Tage rechnen, besser zwölf bis vierzehn mit ein paar Tagen am Meer. Fahren Sie nicht nach Einbruch der Dunkelheit, das raten das Auswärtige Amt und der Reiseführer Routard. Eine Etappe, die bei Tageslicht nicht zu schaffen ist, teilen Sie besser mit einer Übernachtung.
+Für Antananarivo bis Tuléar mit Ranomafana und Isalo sollten Sie mindestens zehn Tage rechnen, besser zwölf bis vierzehn mit ein paar Tagen am Meer. Fahren Sie nicht nach Einbruch der Dunkelheit. Eine Etappe, die bei Tageslicht nicht zu schaffen ist, teilen Sie besser mit einer Übernachtung.
 
 Viele Reisende fliegen am Ende von Tuléar zurück nach Antananarivo, statt die ganze Strecke wieder hochzufahren. Es geht auch andersherum: in den Süden fliegen und die RN7 nach Norden fahren. Dann liegt die lange Rückfahrt nicht am Ende der Reise. Fragen Sie uns nach den aktuellen Flugzeiten, die Inlandsflüge sind oft verspätet. Mehr im Ratgeber [Inlandsflüge](/praktische-infos/inlandsfluege/).
 

@@ -23,7 +23,7 @@ Im Juli 2007 stellte das Umweltministerium die Allee vorläufig unter Schutz, im
 
 ## Sechs von acht Baobab-Arten wachsen nur hier
 
-Weltweit gibt es acht Baobab-Arten. Eine wächst auf dem afrikanischen Festland, eine im Nordwesten Australiens, sechs nur auf Madagaskar. Eine Studie in der Zeitschrift Nature kam 2024 nach der Analyse des Erbguts aller acht Arten zu dem Schluss, dass die Baobabs ursprünglich von Madagaskar stammen. Die Forscher warnen zugleich: Mehrere madagassische Arten sind bedroht, Adansonia perrieri im Norden ist vom Aussterben bedroht.
+Weltweit gibt es acht Baobab-Arten. Eine wächst auf dem afrikanischen Festland, eine im Nordwesten Australiens, sechs nur auf Madagaskar. Ihr Ursprung liegt vermutlich auf Madagaskar. Mehrere madagassische Arten sind bedroht, Adansonia perrieri im Norden sogar vom Aussterben.
 
 ## Sonnenaufgang oder Sonnenuntergang?
 

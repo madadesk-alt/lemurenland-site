@@ -13,7 +13,7 @@ tags:
 - Nationalparks
 ---
 
-Lemuren gibt es wild nur auf Madagaskar. Die Weltnaturschutzunion IUCN zählt heute mehr als 100 Arten, vom Mausmaki, der in eine Faust passt, bis zum Indri mit seinem Ruf, den man kilometerweit hört. 98 Prozent dieser Arten gelten als bedroht, fast ein Drittel sogar als vom Aussterben bedroht.
+Lemuren gibt es wild nur auf Madagaskar. Heute kennt man mehr als 100 Arten, vom Mausmaki, der in eine Faust passt, bis zum Indri mit seinem Ruf, den man kilometerweit hört. 98 Prozent dieser Arten gelten als bedroht, fast ein Drittel sogar als vom Aussterben bedroht.
 
 Einen Park, in dem Sie alle Lemuren auf einmal sehen, gibt es nicht. Jede Region hat ihre eigenen Arten. Wer den Indri hören will, fährt in den Osten. Wer Kattas fotografieren möchte, plant den Süden ein. Und das kleinste Primat der Welt finden Sie nur im Westen, nachts, mit Glück.
 
