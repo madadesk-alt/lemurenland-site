@@ -152,6 +152,34 @@ def _bildtexte(s):
     return s
 
 
+_ALLGEMEIN = {
+    "madagaskar", "madagascar", "madagassen", "malagasy", "reise", "reisen", "trip", "tour", "tours", "hotel",
+    "hotels", "unterwegs", "insel", "island", "stadt", "town", "straße", "strasse", "road", "landschaft",
+    "landscape", "nationalpark", "national", "park", "strand", "beach", "lemurenland", "unsere", "unser",
+    "einer", "einem", "einen", "diese", "dieser", "dieses", "these", "their", "there", "where", "which",
+    "können", "werden", "sehen", "meter", "metres", "kilometer", "kilometres", "süden", "south", "norden",
+    "north", "osten", "east", "westen", "west", "nach", "after", "shortly", "kurz",
+}
+
+
+def _woerter(text):
+    return {w.lower() for w in re.findall(r"[A-ZÄÖÜ][\wäöüßÄÖÜ'’-]{4,}", text)}
+
+
+def _passende_fotos(galerie, hauptbild, text):
+    """Höchstens zwei Galeriefotos, deren Bildtext einen Ort oder ein Thema des Artikels nennt."""
+    im_text = {w.lower() for w in re.findall(r"[\wäöüßÄÖÜ'’-]{5,}", re.sub(r"<[^>]+>", " ", text))}
+    gewaehlt = []
+    for src, txt in galerie:
+        if src == hauptbild or not txt or src in text:
+            continue
+        if (_woerter(txt) - _ALLGEMEIN) & im_text:
+            gewaehlt.append((src, txt))
+        if len(gewaehlt) == 2:
+            break
+    return gewaehlt
+
+
 def _artikel(out, s, sprache, lova):
     t = T[sprache]
     titel = re.search(r'<section class="artikel-hero[^"]*">.*?<h1>([^<]+)</h1>', s, re.S)
@@ -190,7 +218,7 @@ def _artikel(out, s, sprache, lova):
             f'<aside class="reise-tipp"><img src="{reise["bild"]}" alt="" loading="lazy"><div><small>{t["tipp"]}{" · " + dauer if dauer else ""}</small>'
             f'<b>{html.escape(reise["titel"])}</b><a class="los" href="{reise["url"]}">{t["ansehen"]}</a></div></aside>')
         # zwei Fotos aus der Galerie der Reise
-        fotos = [g for g in reise["galerie"] if g[0] != reise["bild"]][:2]
+        fotos = _passende_fotos(reise["galerie"], reise["bild"], text)
         stellen = [absaetze[min(len(absaetze) - 1, 1)], absaetze[min(len(absaetze) - 1, max(2, len(absaetze) * 3 // 4))]]
         for (src, txt), pos in zip(fotos, stellen):
             if pos == mitte:
