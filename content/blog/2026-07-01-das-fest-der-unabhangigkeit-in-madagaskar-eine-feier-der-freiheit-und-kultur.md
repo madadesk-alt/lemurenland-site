@@ -13,11 +13,11 @@ tags:
 - Ravitoto
 ---
 
-Am 26. Juni 1960 wurde Madagaskar unabhängig. Seit 1896 war die Insel französische Kolonie gewesen, und bis zum Ende der Kolonialherrschaft gab es politische Bewegungen und Aufstände. Heute ist der 26. Juni einer der wichtigsten Feiertage des Landes, und die Madagassen feiern ihn nicht nur einen Tag lang.
+Am 26. Juni 1960 wurde Madagaskar unabhängig. Seit 1896 war die Insel französische Kolonie gewesen, und bis zum Ende der Kolonialherrschaft gab es politische Bewegungen und Aufstände. Heute ist der 26. Juni einer der wichtigsten Feiertage des Landes, gefeiert wird aber schon Wochen vorher.
 
 ## Die Wochen davor
 
-Schon Anfang Juni hängen in Städten und Dörfern Fahnen, Banner und Lichterketten in Rot, Weiß und Grün, an Straßen, Ämtern und an vielen Privathäusern. Einige Veranstalter bieten über Wochen Programme für Kinder an. Jung und Alt freuen sich auf den Tag, und die Vorbereitungen laufen in fast jeder Familie.
+Schon Anfang Juni hängen in Städten und Dörfern Fahnen, Banner und Lichterketten in Rot, Weiß und Grün, an Straßen, Ämtern und an vielen Privathäusern. Einige Veranstalter bieten über Wochen Programme für Kinder an. Viele bereiten sich lange vor, Kinder wie Großeltern.
 
 ## Der Vorabend: Laternen und Feuerwerk
 
@@ -42,6 +42,6 @@ Dazu gibt es immer Reis.
 
 ## Wenn Ihre Reise in diese Zeit fällt
 
-Ende Juni ist in Madagaskar Winter und Trockenzeit, eine gute Reisezeit für das Hochland und den Süden. Wer am 25. und 26. Juni in Antananarivo ist, sollte sich den Vorabend an der Avenue de l'Indépendance nicht entgehen lassen. Rechnen Sie mit vollen Straßen und planen Sie Fahrten durch die Stadt großzügig.
+Ende Juni ist in Madagaskar Winter und Trockenzeit, eine gute Reisezeit für das Hochland und den Süden. Wer am 25. und 26. Juni in Antananarivo ist, sollte am Vorabend zur Avenue de l'Indépendance gehen. Rechnen Sie mit vollen Straßen und planen Sie Fahrten durch die Stadt großzügig.
 
 Wenn Sie den Unabhängigkeitstag in Ihre Reise einbauen möchten, schreiben Sie uns. Passende Routen finden Sie unter [unseren Reisen](/reisen/), Ihre Wünsche können Sie direkt in der [Anfrage](/angebot-anfragen/) eintragen.
