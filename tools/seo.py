@@ -141,11 +141,13 @@ def _bild_fuer_teilen(s):
 
 def anwenden(out):
     cache = {}
+    import reisetitel
+    TITEL.update(reisetitel.titel())
     for datei in sorted(out.rglob("*.html")):
         rel = _rel(datei, out)
         if rel.startswith("/vorschau/"):
             continue
-        s = datei.read_text(encoding="utf-8")
+        s = reisetitel.alt_texte(datei.read_text(encoding="utf-8"))
         en = rel.startswith("/en/")
         kopf = []
 
