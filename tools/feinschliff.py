@@ -152,28 +152,33 @@ def _bildtexte(s):
     return s
 
 
-_ALLGEMEIN = {
-    "madagaskar", "madagascar", "madagassen", "malagasy", "reise", "reisen", "trip", "tour", "tours", "hotel",
-    "hotels", "unterwegs", "insel", "island", "stadt", "town", "straße", "strasse", "road", "landschaft",
-    "landscape", "nationalpark", "national", "park", "strand", "beach", "lemurenland", "unsere", "unser",
-    "einer", "einem", "einen", "diese", "dieser", "dieses", "these", "their", "there", "where", "which",
-    "können", "werden", "sehen", "meter", "metres", "kilometer", "kilometres", "süden", "south", "norden",
-    "north", "osten", "east", "westen", "west", "nach", "after", "shortly", "kurz",
-}
+# Orte und Themen, an denen sich erkennen lässt, ob ein Galeriefoto zu einem Artikel passt
+_STICHWORTE = (
+    "antananarivo tana ambohimanga ampefy itasy antsirabe tritriva ambositra zafimaniry fianarantsoa "
+    "ranomafana ambalavao anja andringitra tsaranoro isalo ilakaka toliara tuléar tulear ifaty anakao "
+    "andasibe mantadia palmarium pangalanes toamasina tamatave manakara mananjary sainte-marie nattes "
+    "morondava baobab baobabs kirindy tsiribihina manambolo bekopaka bemaraha tsingy belo makay "
+    "mahajanga majunga ankarafantsika cirque diego antsiranana ankarana ambre smaragdmeer "
+    "nosy lokobe komba tanikely iranja masoala maroantsetra mangabe berenty taolagnaro dauphin "
+    "indri indris sifaka katta kattas lemur lemuren lemurs chamäleon chamäleons chameleon "
+    "wal wale wale whale whales buckelwale zebu zebus vanille vanilla litschi litschis lychee lychees "
+    "reisfeld reisfelder antaimoro"
+).split()
 
 
-def _woerter(text):
-    return {w.lower() for w in re.findall(r"[A-ZÄÖÜ][\wäöüßÄÖÜ'’-]{4,}", text)}
+def _stichworte(text):
+    t = re.sub(r"<[^>]+>", " ", html.unescape(text)).lower()
+    return {w for w in _STICHWORTE if re.search(r"(?<![\wäöü])" + re.escape(w) + r"(?![\wäöü])", t)}
 
 
 def _passende_fotos(galerie, hauptbild, text):
     """Höchstens zwei Galeriefotos, deren Bildtext einen Ort oder ein Thema des Artikels nennt."""
-    im_text = {w.lower() for w in re.findall(r"[\wäöüßÄÖÜ'’-]{5,}", re.sub(r"<[^>]+>", " ", text))}
+    im_text = _stichworte(text)
     gewaehlt = []
     for src, txt in galerie:
         if src == hauptbild or not txt or src in text:
             continue
-        if (_woerter(txt) - _ALLGEMEIN) & im_text:
+        if _stichworte(txt) & im_text:
             gewaehlt.append((src, txt))
         if len(gewaehlt) == 2:
             break
