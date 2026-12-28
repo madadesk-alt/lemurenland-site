@@ -174,7 +174,51 @@ zurueck($ok ? $danke : strtok($formular, '?#') . '?fehler=1#anfrage');
 """.replace("EMPFAENGER", EMPFAENGER)
 
 
+import time as _zeit
+import urllib.error as _ue
+import urllib.request as _ur
+
+_urlopen_original = _ur.urlopen
+
+
+def _urlopen_mit_pause(*args, **kwargs):
+    """Wikimedia antwortet bei vielen Abrufen mit 429. Dann kurz warten und es erneut versuchen."""
+    for versuch in range(5):
+        try:
+            return _urlopen_original(*args, **kwargs)
+        except _ue.HTTPError as fehler:
+            if fehler.code != 429 or versuch == 4:
+                raise
+            _zeit.sleep(6 * (versuch + 1))
+
+
+if getattr(_ur.urlopen, "__name__", "") != "_urlopen_mit_pause":
+    _ur.urlopen = _urlopen_mit_pause
+
 FREIE_BILDER = {
+    "frei-tropikvogel-nosy-ve.jpg": ("Red-tailed tropicbird (Phaethon rubricauda rubricauda) nesting.jpg", "Charles J. Sharp", "CC BY-SA 4.0"),
+    "frei-langschwanz-erdracke.jpg": ("Long-tailed Ground-roller, Mangily, Madagascar 3.jpg", "Frank Vassen", "CC BY 2.0"),
+    "frei-stelzenrallen-ifaty.jpg": ("Subdesert Mesites (30824239726).jpg", "Gerry Zambonini", "CC BY-SA 2.0"),
+    "frei-blaukopf-erdracke.jpg": ("Atelornis pittoides, Ranomafana NP, Madagascar 1.jpg", "Frank Vassen", "CC BY 2.0"),
+    "frei-blauseidenkuckuck.jpg": ("Coua caerulea (22025246665).jpg", "Donald Hobern", "CC BY 2.0"),
+    "frei-verreaux-seidenkuckuck.jpg": ("Verreaux's coua (Coua verreauxi).jpg", "Nigel Voaden", "CC BY 4.0"),
+    "frei-oeonia-andasibe.jpg": ("Orchids (Oeonia oncidiflora) (7620903452).jpg", "Bernard Dupont", "CC BY-SA 2.0"),
+    "frei-kometen-orchidee.jpg": ("Darwin's Orchid (Angraecum sesquipedale) (44311302864).jpg", "Bernard Dupont", "CC BY-SA 2.0"),
+    "frei-gastrorchis.jpg": ("Orchid (Gastrorchis pulchra) (7621153084).jpg", "Bernard Dupont", "CC BY-SA 2.0"),
+    "frei-aerangis-perinet.jpg": ("Aerangis spec. in situ (Perinet Special Reserve, Madagascar).jpg", "Leonora Enking", "CC BY-SA 2.0"),
+    "frei-aerangis-ellisii.jpg": ("Aerangis ellisii - Thibaud Aronson - 120275659.jpeg", "Thibaud Aronson", "CC BY-SA 4.0"),
+    "frei-cynorkis-gibbosa.jpg": ("Cynorkis gibbosa by Romer Rabarijaona.jpg", "Romer Rabarijaona", "CC0"),
+    "frei-pachypodium-brevicaule.jpg": ("Pachypodium brevicaule 107837142.jpg", "Maria Vorontsova", "CC0"),
+    "frei-palmarium-kannenpflanze.jpg": ("Nepenthes Madagascarensis in Palmarium Reserve, Manambato, Madagascar.jpg", "Sitraka Andrinivo", "CC BY-SA 4.0"),
+    "frei-palmarium-orchidee.jpg": ("Orchid buds in the Palmarium Manambato reserve, Madagascar. Bright colors.jpg", "Sitraka Andrinivo", "CC BY-SA 4.0"),
+    "frei-pantherchamaeleon.jpg": ("Panther chameleon (Furcifer pardalis) male Nosy Be.jpg", "Charles J. Sharp", "CC BY-SA 4.0"),
+    "frei-parson-chamaeleon.jpg": ("Parson's chameleon (Calumma parsonii cristifer) female Andasibe.jpg", "Charles J. Sharp", "CC BY-SA 4.0"),
+    "frei-calumma-nasutum.jpg": ("Nose-horned chameleon (Calumma nasutum) female Andasibe.jpg", "Charles J. Sharp", "CC BY-SA 4.0"),
+    "frei-brookesia-tuberculata.jpg": ("Montagne d'Ambre leaf chameleon (Brookesia tuberculata) on finger.jpg", "Charles J. Sharp", "CC BY-SA 4.0"),
+    "frei-brookesia-minima.jpg": ("Minute leaf chameleon (Brookesia minima) Lokobe.jpg", "Charles J. Sharp", "CC BY-SA 4.0"),
+    "frei-henkel-gecko.jpg": ("Geco de cola plana de Henkel (Uroplatus henkeli), Parque Nacional de Lokobe, Nosy Be, Madagascar, 2025-09-21, DD 52.jpg", "Diego Delso", "CC BY-SA 4.0"),
+    "frei-goldfroeschchen.jpg": ("Golden Mantella (Mantella aurantiaca), Torotorofotsy wetlands, Madagascar (11352840145).jpg", "Frank Vassen", "CC BY 2.0"),
+    "frei-ankarana-tsingy.jpg": ("Tsingy de l' Ankarana.jpg", "Chirocca77", "CC0"),
     "frei-indri-baum.jpg": ("Indri (Indri indri).jpg", "Charles J. Sharp", "CC BY-SA 4.0"),
     "frei-indri-ruf.jpg": ("Female Indri calling, Andasibe, Madagascar (3897169125).jpg", "Frank Vassen", "CC BY 2.0"),
     "frei-indri-andasibe.jpg": ("Indiri Andasibe (15719567170).jpg", "Brian Gratwicke", "CC BY 2.0"),
