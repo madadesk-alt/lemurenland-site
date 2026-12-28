@@ -738,5 +738,335 @@
     "about 10 days of trekking"
    ]
   ]
+ },
+ "ampefy": {
+  "name": "Ampefy and Lake Itasy",
+  "region": "Highlands",
+  "bild_alt": "Lake Itasy near Ampefy",
+  "titel": "Ampefy: Lake Itasy, the Lily waterfall and geysers",
+  "description": "Ampefy on Lake Itasy west of Antananarivo: volcanic cones, the Lily waterfall and the geysers of Analavory. A day trip or a quiet night by the lake.",
+  "kurz": "Volcanic lake country west of the capital, with a waterfall and geysers.",
+  "lead": "West of Antananarivo the landscape suddenly turns hilly and green, with round volcanic cones. In the middle lies Lake Itasy, and on its shore the village of Ampefy. Many Malagasy come here at weekends; foreign travellers are rare.",
+  "abschnitte": [
+   [
+    "What you experience",
+    "Fishermen head out onto the lake in pirogues from the village, and you can go along. A few kilometres away, the Lily waterfall drops in several steps over basalt. At Analavory, water bubbles out of cones that the lime has built up over the years. People call them geysers, though the water is barely warm."
+   ],
+   [
+    "Good to know",
+    "Ampefy makes a good day trip from Antananarivo and a pleasant first or last night of a trip. When the RN7 is closed, the detour sometimes runs via Ampefy."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "Highlands, west of Antananarivo"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "1 day or 1 night"
+   ]
+  ]
+ },
+ "ambohimanga": {
+  "name": "Ambohimanga",
+  "region": "Highlands",
+  "bild_alt": "Stone gate on the royal hill of Ambohimanga",
+  "titel": "Ambohimanga: the sacred royal hill near Antananarivo",
+  "description": "Ambohimanga is the sacred hill of the Merina kings and a UNESCO World Heritage Site: a wooden palace, stone gates and views over the highlands. Tips for the visit.",
+  "kurz": "The sacred hill of the Merina kings, a UNESCO World Heritage Site.",
+  "lead": "Before Antananarivo became the capital, the Merina kings ruled from this hill. Ambohimanga means \"blue hill\", and for many Malagasy it is still a sacred place.",
+  "abschnitte": [
+   [
+    "What you see",
+    "You enter the village through an old stone gate. In the past, guards rolled a large stone disc in front of it every evening. Up in the Rova stands the wooden palace of King Andrianampoinimerina, plain and dark, with a roof beam meant to reach the stars. Next to it are later pavilions of the queens. From the wall you look far over rice fields and hills."
+   ],
+   [
+    "Good to know",
+    "The hill is a place where people still pray and make offerings. Ask your guide what is allowed here and what is not. Half a day is enough for the visit."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "Highlands, north of Antananarivo"
+   ],
+   [
+    "Best time",
+    "all year"
+   ],
+   [
+    "Time there",
+    "half a day"
+   ]
+  ]
+ },
+ "ramena": {
+  "name": "Ramena",
+  "region": "North",
+  "bild_alt": "White sand beach in northern Madagascar",
+  "titel": "Ramena: fishing village and beach on the bay of Diego",
+  "description": "Ramena is a fishing village with a beach on the bay of Diego Suarez, and the starting point for the Emerald Sea and the three bays. What to expect.",
+  "kurz": "A fishing village with a beach, the starting point for the Emerald Sea.",
+  "lead": "Ramena lies at the mouth of the great bay of Diego Suarez. A village with pirogues on the sand, small restaurants and a long beach where children play football in the evening.",
+  "abschnitte": [
+   [
+    "What you experience",
+    "Boats leave Ramena for the Emerald Sea, and the trip is shorter from the village than from town. On foot or by car you reach the three bays on the other side of the peninsula: sand, rocks and open sea. In the evening the beach restaurants serve fish that was still in the water that morning."
+   ],
+   [
+    "Good to know",
+    "From roughly May to September a strong wind blows. The bay in front of Ramena is then calmer than the open-sea side. Ramena is good for two or three quiet days in the north."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "North, bay of Diego Suarez"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "2 to 3 nights"
+   ]
+  ]
+ },
+ "joffreville": {
+  "name": "Joffreville",
+  "region": "North",
+  "bild_alt": "Waterfall in Montagne d'Ambre National Park",
+  "titel": "Joffreville: the hill village on the edge of Montagne d'Ambre",
+  "description": "Joffreville is an old hill village above Diego Suarez, cooler than the coast and the gateway to Montagne d'Ambre National Park. Lodges, forest and tips.",
+  "kurz": "An old hill village above the coast, right by the rainforest.",
+  "lead": "On the road from Diego Suarez into the mountains it gets greener and cooler, and then comes Joffreville. The French built it in the early 20th century as a retreat for their soldiers, named after Joseph Joffre, who was stationed in Diego at the time.",
+  "abschnitte": [
+   [
+    "What you experience",
+    "Some of the old colonial houses still stand; some have fallen into ruin, others are now guesthouses. Just above the village begins Montagne d'Ambre National Park, with waterfalls, crater lakes and crowned lemurs. If you sleep in Joffreville, you are first into the forest in the morning and can go on a night walk in the evening."
+   ],
+   [
+    "Good to know",
+    "Nights in Joffreville are much cooler than on the coast, and it often rains in the forest. Bring a jumper and a rain jacket."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "North, south of Diego Suarez"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "1 to 2 nights"
+   ]
+  ]
+ },
+ "ilakaka": {
+  "name": "Ilakaka",
+  "region": "South",
+  "bild_alt": "The main street of Ilakaka",
+  "titel": "Ilakaka: the sapphire town on the RN7",
+  "description": "Ilakaka on the RN7 between Isalo and Tuléar is a town built by sapphires. What you see there and what to watch out for.",
+  "kurz": "A town that grew around the sapphire mines in just a few years.",
+  "lead": "In the late 1990s people found sapphires here, and in a short time a small village grew into a town of wooden shacks, dealers' shops and mine shafts. Ilakaka lies right on the RN7, south of Isalo.",
+  "abschnitte": [
+   [
+    "What you see",
+    "Along the road, shops line up where dealers buy and sell stones. Behind the town, men dig in deep pits and wash earth in the river. It is a rough, lively scene that tells you a lot about Madagascar."
+   ],
+   [
+    "Good to know",
+    "Most travellers only stop briefly. Only buy stones if you know what you are doing, and leave valuables in the car. Your driver knows where it is fine to stop."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "South, on the RN7"
+   ],
+   [
+    "Best time",
+    "all year"
+   ],
+   [
+    "Time there",
+    "a short stop"
+   ]
+  ]
+ },
+ "tsingy-rouges": {
+  "name": "Red Tsingy",
+  "region": "North",
+  "bild_alt": "The Red Tsingy",
+  "titel": "Red Tsingy: red pinnacles south of Diego Suarez",
+  "description": "The Red Tsingy are pinnacles of sandstone and laterite south of Diego Suarez, shaped by rain and wind. Getting there, light and tips.",
+  "kurz": "Red earth pinnacles shaped by the rain, at their best in the afternoon.",
+  "lead": "The Red Tsingy look like a city of red towers. Unlike the grey limestone tsingy, they are made of sandstone and laterite, and the rain reshapes them year after year.",
+  "abschnitte": [
+   [
+    "What you see",
+    "From the edge of the gully you look down on hundreds of sharp pinnacles in red, orange and white. A short path leads down among the formations. In the late afternoon the colours glow most strongly."
+   ],
+   [
+    "Good to know",
+    "The drive from Diego Suarez is partly on track and takes a few hours. The pinnacles are fragile, so stay on the paths. Easy to combine with Ankarana."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "North, south of Diego Suarez"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "half a day"
+   ]
+  ]
+ },
+ "ankarana": {
+  "name": "Ankarana",
+  "region": "North",
+  "bild_alt": "The tsingy of Ankarana",
+  "titel": "Ankarana: tsingy, caves and crowned lemurs in the north",
+  "description": "The Ankarana massif in northern Madagascar: grey tsingy, rope bridges, caves, underground rivers and crowned lemurs. Hikes and best time.",
+  "kurz": "Limestone pinnacles, caves and crowned lemurs on the road south.",
+  "lead": "Ankarana is a limestone massif between Diego Suarez and Ambanja. From outside you only see forest and cliffs. Inside lie tsingy, deep gorges and caves through which rivers flow underground.",
+  "abschnitte": [
+   [
+    "What you experience",
+    "The trails take you through dry forest, over rope bridges between grey pinnacles and to viewpoints above the massif. Crowned lemurs and Sanford's brown lemurs live in the trees. Bats live in some of the caves, and for local people some caves are sacred."
+   ],
+   [
+    "Good to know",
+    "Ankarana lies on the RN6 on the way from Diego to Nosy Be and fits well as a stage. It gets hot by day, so start early. In the rainy season many trails are closed."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "North, on the RN6"
+   ],
+   [
+    "Best time",
+    "May to November"
+   ],
+   [
+    "Time there",
+    "1 to 2 nights"
+   ]
+  ]
+ },
+ "nosy-iranja": {
+  "name": "Nosy Iranja",
+  "region": "North",
+  "bild_alt": "The sandbank of Nosy Iranja",
+  "titel": "Nosy Iranja: two islands and a sandbank off Nosy Be",
+  "description": "Nosy Iranja is two small islands southwest of Nosy Be, joined by a white sandbank at low tide. Turtles, snorkelling and tips.",
+  "kurz": "Two islands joined by a sandbank that appears at low tide.",
+  "lead": "Nosy Iranja is made up of two islands, a large one and a small one. At low tide a narrow white sandbank emerges from the sea between them, and you can walk from one island to the other.",
+  "abschnitte": [
+   [
+    "What you experience",
+    "On the small island stands an old lighthouse with a view over the water. The large one has a fishing village. Sea turtles lay their eggs on the beaches, so some stretches are protected. In the clear water around the islands you snorkel over coral."
+   ],
+   [
+    "Good to know",
+    "The boat ride from Nosy Be takes a while and needs a calm sea. Ask about the tides when planning, so you see the sandbank at the right time."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "North, southwest of Nosy Be"
+   ],
+   [
+    "Best time",
+    "May to October"
+   ],
+   [
+    "Time there",
+    "1 day or 1 night"
+   ]
+  ]
+ },
+ "belo-sur-mer": {
+  "name": "Belo-sur-Mer",
+  "region": "West",
+  "bild_alt": "Fishermen in Belo-sur-Mer",
+  "titel": "Belo-sur-Mer: boatbuilders and lagoons on the west coast",
+  "description": "Belo-sur-Mer is a Vezo village south of Morondava where large wooden boats are still built by hand. Lagoon, salt pans and Kirindy-Mitea National Park.",
+  "kurz": "A Vezo village where large wooden ships are still built by hand.",
+  "lead": "Belo-sur-Mer lies on a lagoon south of Morondava, reached on sandy tracks or by boat. Half-built wooden ships stand on the beach, and men work on them with axes and hand drills.",
+  "abschnitte": [
+   [
+    "What you experience",
+    "The Vezo build wooden sailing ships here to designs they have known for generations. A ship takes months, sometimes years. Behind the village lie salt pans that glitter in the sun, and mangroves. Close by begins Kirindy-Mitea National Park, with baobabs and dry forest."
+   ],
+   [
+    "Good to know",
+    "Belo-sur-Mer is off the beaten track, and the lodgings are simple. It fits well into a trip along the coast between Morondava and Ifaty. In the rainy season the tracks are difficult."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "west coast, south of Morondava"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "1 to 2 nights"
+   ]
+  ]
+ },
+ "cap-sainte-marie": {
+  "name": "Cap Sainte-Marie",
+  "region": "South",
+  "bild_alt": "Cliffs at Cap Sainte-Marie",
+  "titel": "Cap Sainte-Marie: the southernmost point of Madagascar",
+  "description": "At Cap Sainte-Marie, Madagascar ends: cliffs above the sea, radiated tortoises in the thornbush and whales in winter. Getting there on tracks and tips.",
+  "kurz": "Cliffs at the end of the island, with radiated tortoises in the thornbush.",
+  "lead": "At Cap Sainte-Marie, Madagascar comes to an end. High cliffs drop into the sea, the wind never stops, and radiated tortoises with their yellow-patterned shells walk between the thorn bushes.",
+  "abschnitte": [
+   [
+    "What you experience",
+    "The cape is a reserve, mainly because of the tortoises, which live here in greater numbers than almost anywhere else. A path leads to a lighthouse and to the edge of the cliffs. In the southern winter you can sometimes see whales passing from the shore."
+   ],
+   [
+    "Good to know",
+    "Getting there means long sandy tracks through the deep south. The area is dry and remote, with few places to stay. Plan the cape as part of a longer trip through the south."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "southern tip"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "half a day to a full day"
+   ]
+  ]
  }
 }
