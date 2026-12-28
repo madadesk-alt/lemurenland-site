@@ -75,6 +75,11 @@ CSS = """<style>
 .rf-orte ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .rf-orte a{display:inline-block;padding:8px 14px;background:#fff;border:1px solid #E4E7EB;border-radius:999px;color:#1F2933;text-decoration:none;font-weight:600}
 .rf-orte a:hover{border-color:#E47B02;color:#E47B02}
+.rf-pillen{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px;padding:4px 0 10px}
+@media(max-width:700px){.rf-pillen{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;margin-right:-20px;padding-right:20px}}
+.rf-pillen a{flex:0 0 auto;padding:8px 14px;border:1px solid #CBD2D9;border-radius:999px;background:#fff;color:#1F2933;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.rf-pillen a:hover{border-color:#E47B02;color:#E47B02}.rf-pillen a.aktiv{background:#1F2933;border-color:#1F2933;color:#fff}.rf-pillen a.extra{border-style:dashed}
+.rf-gruppe{scroll-margin-top:24px}
 .rz-mehr{margin:18px 0 0}.rz-mehr a{font-weight:700;color:#E47B02}
 main.w>h1:first-child{margin-top:56px}
 </style>
@@ -145,6 +150,38 @@ def _ort_text(o, daten, sp):
     return x
 
 
+EXTRA = {"de": [("Praktische Infos", "/praktische-infos/"), ("FAQ", "/praktische-infos/faq/")],
+         "en": [("Practical info", "/praktische-infos/"), ("FAQ", "/praktische-infos/faq/")]}
+
+
+def _anker(k):
+    k = k.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    return re.sub(r"[^a-z0-9]+", "-", k).strip("-")
+
+
+def _pillen(eintraege, sp, label, extras=None):
+    teile = [f'<a href="{z}"{" class=\"aktiv\"" if akt else ""}>{_e(n)}</a>' for n, z, akt in eintraege]
+    teile += [f'<a class="extra" href="{z}">{_e(n)}</a>' for n, z in (EXTRA[sp] if extras is None else extras)]
+    return f'<nav class="rf-pillen" aria-label="{_e(label)}">{"".join(teile)}</nav>'
+
+
+def _region_pillen(daten, sp, aktiv=None, auf_index=False):
+    vorhanden = {o["region"] for o in daten["orte"]}
+    e = [(r, (f"#{_anker(r)}" if auf_index else f"{ORT}#{_anker(r)}"), r_de == aktiv)
+         for r_de, r in zip(REGIONEN["de"], REGIONEN[sp]) if r_de in vorhanden]
+    e.append((T[sp]["reisezeit"], MONAT, False))
+    return _pillen(e, sp, T[sp]["fuehrer"])
+
+
+def _monat_pillen(daten, sp, aktiv=None):
+    m = daten["monate"]
+    namen = [k["name"] for k in daten["klima"]["monate"]] if sp == "de" else m["name_en"]
+    e = [(n[:3] if sp == "en" else k["kurz"], f'{MONAT}{slug}/', i == aktiv)
+         for i, (n, slug, k) in enumerate(zip(namen, m["slugs"], daten["klima"]["monate"]))]
+    e.append((T[sp]["fuehrer"], ORT, False))
+    return _pillen(e, sp, T[sp]["reisezeit"], EXTRA[sp][:1])
+
+
 def _ort_karte(o, sp):
     b = _b()
     return (f'<li><a href="{ORT}{o["slug"]}/"><img src="{b.web_bild(o["bild"], 600, 400)}" alt="{_e(o["bild_alt"])}" loading="lazy">'
@@ -166,7 +203,8 @@ def _ort_seiten(seite, daten, sp):
         weitere = "".join(_ort_karte(x, sp) for x in (gleiche + andere)[:3])
         vor = (CSS + f'<section class="artikel-hero"><img src="{b.web_bild(o["bild"], 1800)}" alt="{_e(o["bild_alt"])}">'
                f'<div class="w"><p><a href="{ORT}">{t["fuehrer"]}</a> · {_e(o["region"])}</p><h1>{_e(o["titel"])}</h1></div></section>')
-        inhalt = (f'<article class="artikel text"><p class="rf-lead">{_e(o["lead"])}</p>{abschnitte}'
+        roh = next(x for x in daten["orte"] if x["slug"] == o["slug"])
+        inhalt = (_region_pillen(daten, sp, roh["region"]) + f'<article class="artikel text"><p class="rf-lead">{_e(o["lead"])}</p>{abschnitte}'
                   f'<ul class="rf-fakten">{fakten}</ul>{_nachweis(o["bild"], sp)}</article>{passend}'
                   f'<section class="rf-weitere"><h2>{t["weitere"]}</h2><ul class="rf-raster">{weitere}</ul></section>'
                   f'<p class="rz-mehr"><a href="{MONAT}">{t["zur_reisezeit"]}</a></p>{_cta(sp)}')
@@ -176,9 +214,9 @@ def _ort_seiten(seite, daten, sp):
     for de_region, region in zip(REGIONEN["de"], REGIONEN[sp]):
         teil = [x for x, roh in zip(orte, daten["orte"]) if roh["region"] == de_region]
         if teil:
-            gruppen += (f'<section class="rf-gruppe"><h2>{_e(region)}</h2>'
+            gruppen += (f'<section class="rf-gruppe" id="{_anker(region)}"><h2>{_e(region)}</h2>'
                         f'<ul class="rf-raster">{"".join(_ort_karte(x, sp) for x in teil)}</ul></section>')
-    inhalt = (CSS + f'<h1 style="margin-top:56px">{t["h1_idx"]}</h1><p class="rf-intro">{t["lead_idx"]}</p>{gruppen}'
+    inhalt = (CSS + f'<h1 style="margin-top:56px">{t["h1_idx"]}</h1><p class="rf-intro">{t["lead_idx"]}</p>{_region_pillen(daten, sp, auf_index=True)}{gruppen}'
               f'<p class="rz-mehr"><a href="{MONAT}">{t["zur_reisezeit"]}</a></p>{_cta(sp)}')
     out[ORT] = _mit_beschreibung(seite(t["titel_idx"], inhalt), t["desc_idx"])
     return out
@@ -211,7 +249,7 @@ def _monat_seiten(seite, daten, sp):
                f'<a href="{MONAT}{m["slugs"][nachher]}/">{namen[nachher]} →</a></nav>')
         vor = (CSS + f'<section class="artikel-hero ohne"><div class="w"><p><a href="{MONAT}">{t["reisezeit"]}</a> · {_e(saison)}</p>'
                f'<h1>{_e(x["titel"])}</h1></div></section>')
-        inhalt = (f'<article class="artikel text"><p class="rf-lead">{_e(text[0])}</p>'
+        inhalt = (_monat_pillen(daten, sp, i) + f'<article class="artikel text"><p class="rf-lead">{_e(text[0])}</p>'
                   f'<h2>{t["wetter"]} {_e(name)}</h2><p>{_e(text[1])}</p>{tabelle}'
                   f'<h2>{t["wohin"]} {_e(name)}?</h2><table class="rf-tabelle"><thead><tr><th>{t["region"]}</th><th>{t["einschaetzung"]}</th></tr></thead>'
                   f'<tbody>{wertung}</tbody></table>'
@@ -224,7 +262,7 @@ def _monat_seiten(seite, daten, sp):
         f'<li><a href="{MONAT}{slug}/"><small>{_e(k["saison"] if sp == "de" else m["saison_en"].get(k["saison"], k["saison"]))}</small>'
         f'<b>{_e(namen[i])}</b><span>{_e(k["gut"] if sp == "de" else extra["en"]["gut"])}</span></a></li>'
         for i, (slug, k, extra) in enumerate(zip(m["slugs"], klima["monate"], m["monate"])))
-    inhalt = (CSS + f'<h1 style="margin-top:56px">{t["monat_h1_idx"]}</h1><p class="rf-intro">{t["monat_lead_idx"]}</p>'
+    inhalt = (CSS + f'<h1 style="margin-top:56px">{t["monat_h1_idx"]}</h1><p class="rf-intro">{t["monat_lead_idx"]}</p>{_monat_pillen(daten, sp)}'
               f'<ul class="rf-raster" style="margin-top:34px">{karten}</ul>'
               f'<p class="rz-mehr"><a href="{ORT}">{t["zum_fuehrer"]}</a></p>{_cta(sp)}')
     out[MONAT] = _mit_beschreibung(seite(t["monat_h1_idx"], inhalt), t["monat_desc_idx"])
