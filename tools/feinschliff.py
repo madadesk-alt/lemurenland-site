@@ -121,7 +121,7 @@ def _breite(out, src):
 def _fuss(out, sprache, reihenfolge):
     t = T[sprache]
     reisen = []
-    for slug in reihenfolge[:6]:
+    for slug in (list(reihenfolge) + [x for x in ("nord-madagaskar", "grosse-rundreise") if x not in reihenfolge])[:8]:
         r = _reise(out, t["tours"] + slug + "/")
         if r and r["titel"]:
             reisen.append(f'<li><a href="{r["url"]}">{html.escape(r["titel"])}</a></li>')
