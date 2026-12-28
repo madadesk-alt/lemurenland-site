@@ -222,6 +222,55 @@ def _ort_seiten(seite, daten, sp):
     return out
 
 
+ORTE_WETTER = [("Antananarivo", -18.91, 47.54), ("Toamasina", -18.15, 49.40), ("Morondava", -20.28, 44.28),
+               ("Nosy Be", -13.33, 48.26), ("Tuléar", -23.35, 43.67), ("Diego Suarez", -12.28, 49.29)]
+WETTER_T = {
+    "de": dict(titel="Jetzt in Madagaskar", zeit="Ortszeit", laden="Aktuelle Werte werden geladen …",
+               fehler="Die aktuellen Werte konnten gerade nicht geladen werden.", quelle="Aktuelle Werte, alle 15 Minuten neu. Wetterdaten: Open-Meteo.com (CC BY 4.0)",
+               codes=["Klar", "Überwiegend klar", "Teilweise bewölkt", "Bewölkt", "Nebel", "Nieselregen", "Regen", "Regenschauer", "Gewitter"]),
+    "en": dict(titel="Right now in Madagascar", zeit="Local time", laden="Loading current conditions …",
+               fehler="Current conditions could not be loaded right now.", quelle="Current values, refreshed every 15 minutes. Weather data: Open-Meteo.com (CC BY 4.0)",
+               codes=["Clear", "Mostly clear", "Partly cloudy", "Cloudy", "Fog", "Drizzle", "Rain", "Showers", "Thunderstorm"]),
+}
+WETTER_CSS = """<style>
+.rf-wetter{margin:30px 0 10px;padding:22px 24px;background:#1F2933;color:#F3F4F7;border-radius:3px}
+.rf-wetter-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin:0 0 16px}
+.rf-wetter h2{margin:0;color:#fff;font-size:22px}.rf-wetter-zeit{color:#CBD2D9;font-size:15px}
+.rf-wetter ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rf-wetter li{background:rgba(255,255,255,.06);border-radius:3px;padding:12px 14px}
+.rf-wetter b{display:block;font-size:15px;font-weight:600;color:#CBD2D9}
+.rf-wetter strong{display:block;font-size:30px;line-height:1.2;color:#fff;font-weight:700}
+.rf-wetter span{font-size:14px;color:#CBD2D9}
+.rf-wetter small{display:block;margin-top:12px;font-size:12px;color:#9AA5B1}
+</style>"""
+
+
+def _wetter(sp):
+    w = WETTER_T[sp]
+    orte = json.dumps([o[0] for o in ORTE_WETTER], ensure_ascii=False)
+    lat = ",".join(str(o[1]) for o in ORTE_WETTER)
+    lon = ",".join(str(o[2]) for o in ORTE_WETTER)
+    url = ("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon
+           + "&current=temperature_2m,weather_code&timezone=Indian%2FAntananarivo")
+    codes = json.dumps(w["codes"], ensure_ascii=False)
+    loc = "de-DE" if sp == "de" else "en-GB"
+    return (WETTER_CSS + f'<section class="rf-wetter" aria-live="polite"><div class="rf-wetter-kopf"><h2>{w["titel"]}</h2>'
+            f'<span class="rf-wetter-zeit"></span></div><ul><li><span>{w["laden"]}</span></li></ul><small>{w["quelle"]}</small></section>'
+            "<script>(function(){var box=document.querySelector('.rf-wetter');if(!box)return;"
+            f"var orte={orte},codes={codes};"
+            "function art(c){if(c===0)return codes[0];if(c===1)return codes[1];if(c===2)return codes[2];if(c===3)return codes[3];"
+            "if(c===45||c===48)return codes[4];if(c>=51&&c<=57)return codes[5];if(c>=61&&c<=67)return codes[6];"
+            "if(c>=80&&c<=82)return codes[7];if(c>=95)return codes[8];return codes[3];}"
+            "function uhr(){try{box.querySelector('.rf-wetter-zeit').textContent="
+            f"'{w['zeit']}: '+new Date().toLocaleTimeString('{loc}',{{timeZone:'Indian/Antananarivo',hour:'2-digit',minute:'2-digit'}});}}catch(e){{}}}}"
+            "uhr();setInterval(uhr,30000);"
+            f"fetch('{url}').then(function(r){{if(!r.ok)throw 0;return r.json();}}).then(function(d){{"
+            "if(!Array.isArray(d))d=[d];var h='';d.forEach(function(x,i){var c=x.current||{};"
+            "h+='<li><b>'+orte[i]+'</b><strong>'+Math.round(c.temperature_2m)+' °C</strong><span>'+art(c.weather_code)+'</span></li>';});"
+            "box.querySelector('ul').innerHTML=h;})"
+            f".catch(function(){{box.querySelector('ul').innerHTML='<li><span>{w['fehler']}</span></li>';}});}})();</script>")
+
+
 def _monat_seiten(seite, daten, sp):
     t = T[sp]
     m = daten["monate"]
@@ -249,7 +298,7 @@ def _monat_seiten(seite, daten, sp):
                f'<a href="{MONAT}{m["slugs"][nachher]}/">{namen[nachher]} →</a></nav>')
         vor = (CSS + f'<section class="artikel-hero ohne"><div class="w"><p><a href="{MONAT}">{t["reisezeit"]}</a> · {_e(saison)}</p>'
                f'<h1>{_e(x["titel"])}</h1></div></section>')
-        inhalt = (_monat_pillen(daten, sp, i) + f'<article class="artikel text"><p class="rf-lead">{_e(text[0])}</p>'
+        inhalt = (f'<article class="artikel text"><p class="rf-lead">{_e(text[0])}</p>'
                   f'<h2>{t["wetter"]} {_e(name)}</h2><p>{_e(text[1])}</p>{tabelle}'
                   f'<h2>{t["wohin"]} {_e(name)}?</h2><table class="rf-tabelle"><thead><tr><th>{t["region"]}</th><th>{t["einschaetzung"]}</th></tr></thead>'
                   f'<tbody>{wertung}</tbody></table>'
@@ -262,7 +311,7 @@ def _monat_seiten(seite, daten, sp):
         f'<li><a href="{MONAT}{slug}/"><small>{_e(k["saison"] if sp == "de" else m["saison_en"].get(k["saison"], k["saison"]))}</small>'
         f'<b>{_e(namen[i])}</b><span>{_e(k["gut"] if sp == "de" else extra["en"]["gut"])}</span></a></li>'
         for i, (slug, k, extra) in enumerate(zip(m["slugs"], klima["monate"], m["monate"])))
-    inhalt = (CSS + f'<h1 style="margin-top:56px">{t["monat_h1_idx"]}</h1><p class="rf-intro">{t["monat_lead_idx"]}</p>{_monat_pillen(daten, sp)}'
+    inhalt = (CSS + f'<h1 style="margin-top:56px">{t["monat_h1_idx"]}</h1><p class="rf-intro">{t["monat_lead_idx"]}</p>{_wetter(sp)}'
               f'<ul class="rf-raster" style="margin-top:34px">{karten}</ul>'
               f'<p class="rz-mehr"><a href="{ORT}">{t["zum_fuehrer"]}</a></p>{_cta(sp)}')
     out[MONAT] = _mit_beschreibung(seite(t["monat_h1_idx"], inhalt), t["monat_desc_idx"])
