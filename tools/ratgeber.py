@@ -103,4 +103,6 @@ def seiten(content, seite, md, front_matter, en=False):
     out[PFAD] = s
     import faq
     out[PFAD + "faq/"] = faq.seite_html(seite, en)
+    import reisefuehrer
+    out.update(reisefuehrer.seiten(content, seite, en))
     return out

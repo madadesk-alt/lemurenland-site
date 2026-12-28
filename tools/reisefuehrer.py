@@ -1,0 +1,283 @@
+"""Reiseführer (eine Seite pro Ort) und Reisezeit (eine Seite pro Monat), auf Deutsch und Englisch.
+
+Texte: content/reisefuehrer/orte-de.json, orte-en.json, monate.json; Klimawerte aus content/reisezeit.json.
+Wird aus ratgeber.seiten() aufgerufen; verlinken() läuft am Ende von feinschliff.anwenden().
+"""
+import html
+import json
+import re
+
+ORT = "/reisefuehrer/"
+MONAT = "/reisezeit/"
+EN = [(ORT, "/en/travel-guide/"), (MONAT, "/en/when-to-go/")]
+REGIONEN = {"de": ["Hochland", "Osten", "Westen", "Süden", "Norden"],
+            "en": ["Highlands", "East", "West", "South", "North"]}
+
+T = {
+    "de": dict(fuehrer="Reiseführer", reisezeit="Reisezeit", lead_idx="Die Orte, die wir auf unseren Reisen besuchen, mit dem, was Sie dort erleben, wie lange Sie bleiben sollten und wann die beste Zeit ist.",
+               titel_idx="Reiseführer Madagaskar: Orte, Nationalparks und Regionen",
+               desc_idx="Reiseführer Madagaskar: Andasibe, Isalo, Morondava, Tsingy, Nosy Be und weitere Orte. Was Sie erleben, wie lange Sie bleiben und wann Sie reisen.",
+               h1_idx="Reiseführer Madagaskar", reisen_hier="Reisen, die hierher führen", weitere="Weitere Orte",
+               mehr="Mehr lesen", foto="Foto", via="über Wikimedia Commons",
+               cta_t="Diesen Ort in Ihre Reise einbauen?", cta="Erzählen Sie uns, was Sie sehen möchten. Wir planen die Route mit Ihnen.", cta_b="Reise anfragen",
+               monat_h1_idx="Reisezeit Madagaskar: jeder Monat im Überblick",
+               monat_desc_idx="Reisezeit Madagaskar Monat für Monat: Wetter, Regen, Wale, Lemuren und welche Regionen sich wann lohnen.",
+               monat_lead_idx="Madagaskar ist groß, und das Wetter unterscheidet sich stark zwischen Hochland, Ostküste, Westen und Süden. Hier finden Sie für jeden Monat, was Sie erwartet und wohin es sich lohnt.",
+               wetter="Das Wetter im", wohin="Wohin im", besonders="Was den {m} besonders macht", passend="Reisen, die im {m} gut passen",
+               klima="Mittelwerte", tag="Tag", nacht="Nacht", regen="Regen im Monat", ort="Ort",
+               wertung={"g": "gut", "e": "mit Einschränkungen", "s": "schwierig"}, region="Region", einschaetzung="Unsere Einschätzung",
+               empfehlung="Gut geeignet für", alle_monate="Alle Monate", zum_fuehrer="Zum Reiseführer", zur_reisezeit="Reisezeit Monat für Monat",
+               orte_reise="Orte auf dieser Reise", cta_monat="Sie möchten im {m} reisen?", monate_link="Jeden Monat im Detail ansehen"),
+    "en": dict(fuehrer="Travel guide", reisezeit="When to go", lead_idx="The places we visit on our tours: what you experience there, how long to stay and the best time to go.",
+               titel_idx="Madagascar travel guide: places, national parks and regions",
+               desc_idx="Madagascar travel guide: Andasibe, Isalo, Morondava, the Tsingy, Nosy Be and more. What to experience, how long to stay and when to go.",
+               h1_idx="Madagascar travel guide", reisen_hier="Tours that come here", weitere="More places",
+               mehr="Read more", foto="Photo", via="via Wikimedia Commons",
+               cta_t="Want this place in your trip?", cta="Tell us what you would like to see. We plan the route with you.", cta_b="Plan your trip",
+               monat_h1_idx="When to go to Madagascar: month by month",
+               monat_desc_idx="When to visit Madagascar, month by month: weather, rain, whales, lemurs and which regions are worth it when.",
+               monat_lead_idx="Madagascar is big, and the weather differs a lot between the highlands, the east coast, the west and the south. For every month you will find what to expect and where it is worth going.",
+               wetter="The weather in", wohin="Where to go in", besonders="What makes {m} special", passend="Tours that suit {m}",
+               klima="Averages", tag="Day", nacht="Night", regen="Rain in the month", ort="Place",
+               wertung={"g": "good", "e": "with limits", "s": "difficult"}, region="Region", einschaetzung="Our assessment",
+               empfehlung="Well suited for", alle_monate="All months", zum_fuehrer="Travel guide", zur_reisezeit="When to go, month by month",
+               orte_reise="Places on this tour", cta_monat="Travelling in {m}?", monate_link="See every month in detail"),
+}
+
+CSS = """<style>
+.rf-lead{font-size:19px;line-height:1.6;color:#1F2933;margin:0 0 28px}
+.rf-fakten{list-style:none;margin:34px 0 0;padding:20px 22px;background:#F3F4F7;border-left:3px solid #E47B02;display:grid;gap:10px}
+.rf-fakten li{display:flex;flex-wrap:wrap;gap:4px 14px}.rf-fakten span{min-width:9em;color:#52606D;font-size:15px}.rf-fakten b{font-weight:600}
+.rf-nachweis{font-size:13px;color:#52606D;margin-top:30px}
+.rf-raster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.rf-raster a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #E4E7EB;border-radius:3px;overflow:hidden;color:#1F2933;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.rf-raster a:hover{border-color:#E47B02;box-shadow:0 6px 18px rgba(31,41,51,.08)}
+.rf-raster img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.rf-raster b{display:block;font-size:19px;line-height:1.3;padding:16px 18px 6px}
+.rf-raster span{display:block;color:#52606D;font-size:15px;line-height:1.5;padding:0 18px 18px}
+.rf-raster small{display:block;padding:16px 18px 0;color:#E47B02;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.rf-raster small+b{padding-top:6px}
+.rf-gruppe{margin:44px 0 0}.rf-gruppe>h2{font-size:24px;margin:0 0 18px;padding-bottom:8px;border-bottom:2px solid #E47B02;display:inline-block}
+.rf-intro{max-width:46em;font-size:18px;color:#3E4C59;margin:0 0 10px}
+.rf-tabelle{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:16px}
+.rf-tabelle th,.rf-tabelle td{text-align:left;padding:10px 12px;border-bottom:1px solid #E4E7EB}
+.rf-tabelle th{font-size:14px;color:#52606D;font-weight:600}
+.rf-w{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:600}
+.rf-w-g{background:#E3F1E6;color:#1E5B2B}.rf-w-e{background:#FDF0DC;color:#7A4A00}.rf-w-s{background:#F6E1DE;color:#7B2318}
+.rf-klein{font-size:13px;color:#52606D;margin:4px 0 0}
+.rf-nav{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;margin:44px 0 0;padding-top:18px;border-top:1px solid #E4E7EB}
+.rf-nav a{color:#1F2933;font-weight:700;text-decoration:none}.rf-nav a:hover{color:#E47B02}
+.rf-cta{margin:46px 0 60px;padding:26px 28px;background:#1F2933;color:#F3F4F7;border-radius:3px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.rf-cta h2{margin:0 0 6px;color:#fff;font-size:22px}.rf-cta p{margin:0;max-width:34em}
+.rf-cta a{background:#E47B02;color:#1F2933;padding:14px 24px;border-radius:3px;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.rf-weitere{margin:46px 0 0}.rf-weitere h2{font-size:22px}
+.rf-orte{padding:34px 0 40px;background:#F3F4F7}.rf-orte h2{font-size:22px;margin:0 0 14px}
+.rf-orte ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.rf-orte a{display:inline-block;padding:8px 14px;background:#fff;border:1px solid #E4E7EB;border-radius:999px;color:#1F2933;text-decoration:none;font-weight:600}
+.rf-orte a:hover{border-color:#E47B02;color:#E47B02}
+.rz-mehr{margin:18px 0 0}.rz-mehr a{font-weight:700;color:#E47B02}
+main.w>h1:first-child{margin-top:56px}
+</style>
+"""
+
+
+def _b():
+    import __main__
+    return __main__
+
+
+def pfade_registrieren():
+    b = _b()
+    pfade = getattr(b, "EN_PFADE", None)
+    if pfade is None:
+        return
+    for p in EN:
+        if p not in pfade:
+            pfade.insert(0, p)
+
+
+def _laden(content):
+    ordner = content / "reisefuehrer"
+    if not ordner.exists():
+        return None
+    lies = lambda n: json.loads((ordner / n).read_text(encoding="utf-8"))
+    return dict(orte=lies("orte-de.json"), orte_en=lies("orte-en.json"), monate=lies("monate.json"),
+                klima=json.loads((content / "reisezeit.json").read_text(encoding="utf-8")))
+
+
+def _e(x):
+    return html.escape(x, quote=True)
+
+
+def _karten(slugs):
+    b = _b()
+    karten = [b.reise_karte(s) for s in slugs if s in getattr(b, "REISE_INFO", {})]
+    return "".join(karten)
+
+
+def _nachweis(bild, sp):
+    name = bild.rsplit("/", 1)[-1]
+    if not name.startswith("frei-"):
+        return ""
+    try:
+        import daten
+        titel, autor, lizenz = daten.FREIE_BILDER[name]
+    except Exception:
+        return ""
+    return f'<p class="rf-nachweis">{T[sp]["foto"]}: {_e(autor)} ({_e(lizenz)}), {T[sp]["via"]}.</p>'
+
+
+def _cta(sp, titel=None):
+    t = T[sp]
+    return (f'<aside class="rf-cta"><div><h2>{titel or t["cta_t"]}</h2><p>{t["cta"]}</p></div>'
+            f'<a href="/angebot-anfragen/">{t["cta_b"]}</a></aside>')
+
+
+def _mit_beschreibung(s, text):
+    return s.replace("</title>", f'</title>\n<meta name="description" content="{_e(text)}">', 1)
+
+
+def _ort_text(o, daten, sp):
+    if sp == "de":
+        return o
+    x = dict(o)
+    x.update(daten["orte_en"][o["slug"]])
+    return x
+
+
+def _ort_karte(o, sp):
+    b = _b()
+    return (f'<li><a href="{ORT}{o["slug"]}/"><img src="{b.web_bild(o["bild"], 600, 400)}" alt="{_e(o["bild_alt"])}" loading="lazy">'
+            f'<b>{_e(o["name"])}</b><span>{_e(o["kurz"])}</span></a></li>')
+
+
+def _ort_seiten(seite, daten, sp):
+    b = _b()
+    t = T[sp]
+    out = {}
+    orte = [_ort_text(o, daten, sp) for o in daten["orte"]]
+    for o in orte:
+        abschnitte = "".join(f"<h2>{_e(h)}</h2>" + "".join(f"<p>{_e(p)}</p>" for p in tx.split("\n\n")) for h, tx in o["abschnitte"])
+        fakten = "".join(f"<li><span>{_e(k)}</span><b>{_e(v)}</b></li>" for k, v in o["fakten"])
+        reisen = _karten(o["reisen"])
+        passend = f'<aside class="passend"><h2>{t["reisen_hier"]}</h2><div>{reisen}</div></aside>' if reisen else ""
+        gleiche = [x for x in orte if x is not o and x["region"] == o["region"]]
+        andere = [x for x in orte if x is not o and x not in gleiche]
+        weitere = "".join(_ort_karte(x, sp) for x in (gleiche + andere)[:3])
+        vor = (CSS + f'<section class="artikel-hero"><img src="{b.web_bild(o["bild"], 1800)}" alt="{_e(o["bild_alt"])}">'
+               f'<div class="w"><p><a href="{ORT}">{t["fuehrer"]}</a> · {_e(o["region"])}</p><h1>{_e(o["titel"])}</h1></div></section>')
+        inhalt = (f'<article class="artikel text"><p class="rf-lead">{_e(o["lead"])}</p>{abschnitte}'
+                  f'<ul class="rf-fakten">{fakten}</ul>{_nachweis(o["bild"], sp)}</article>{passend}'
+                  f'<section class="rf-weitere"><h2>{t["weitere"]}</h2><ul class="rf-raster">{weitere}</ul></section>'
+                  f'<p class="rz-mehr"><a href="{MONAT}">{t["zur_reisezeit"]}</a></p>{_cta(sp)}')
+        out[f'{ORT}{o["slug"]}/'] = _mit_beschreibung(seite(o["titel"], inhalt, vor=vor), o["description"])
+
+    gruppen = ""
+    for de_region, region in zip(REGIONEN["de"], REGIONEN[sp]):
+        teil = [x for x, roh in zip(orte, daten["orte"]) if roh["region"] == de_region]
+        if teil:
+            gruppen += (f'<section class="rf-gruppe"><h2>{_e(region)}</h2>'
+                        f'<ul class="rf-raster">{"".join(_ort_karte(x, sp) for x in teil)}</ul></section>')
+    inhalt = (CSS + f'<h1 style="margin-top:56px">{t["h1_idx"]}</h1><p class="rf-intro">{t["lead_idx"]}</p>{gruppen}'
+              f'<p class="rz-mehr"><a href="{MONAT}">{t["zur_reisezeit"]}</a></p>{_cta(sp)}')
+    out[ORT] = _mit_beschreibung(seite(t["titel_idx"], inhalt), t["desc_idx"])
+    return out
+
+
+def _monat_seiten(seite, daten, sp):
+    t = T[sp]
+    m = daten["monate"]
+    klima = daten["klima"]
+    out = {}
+    namen = [k["name"] for k in klima["monate"]] if sp == "de" else m["name_en"]
+    for i, (slug, extra, k) in enumerate(zip(m["slugs"], m["monate"], klima["monate"])):
+        x = extra[sp]
+        name = namen[i]
+        saison = k["saison"] if sp == "de" else m["saison_en"].get(k["saison"], k["saison"])
+        text = k["text"] if sp == "de" else x["text"]
+        gut = k["gut"] if sp == "de" else x["gut"]
+        zeilen = "".join(f'<tr><td>{_e(o)}</td><td>{w[0]} °C</td><td>{w[1]} °C</td><td>{w[2]} mm</td></tr>'
+                         for o, w in zip(klima["orte_klein"], k["werte"]))
+        tabelle = (f'<table class="rf-tabelle"><thead><tr><th>{t["ort"]}</th><th>{t["tag"]}</th><th>{t["nacht"]}</th>'
+                   f'<th>{t["regen"]}</th></tr></thead><tbody>{zeilen}</tbody></table>'
+                   f'<p class="rf-klein">{t["klima"]} 1991–2020</p>')
+        wertung = "".join(f'<tr><td>{_e(r)}</td><td><span class="rf-w rf-w-{c}">{t["wertung"][c]}</span></td></tr>'
+                          for r, c in zip(m["regionen"][sp], extra["wertung"]))
+        reisen = _karten(extra["reisen"])
+        passend = f'<aside class="passend"><h2>{t["passend"].format(m=name)}</h2><div>{reisen}</div></aside>' if reisen else ""
+        vorher, nachher = (i - 1) % 12, (i + 1) % 12
+        nav = (f'<nav class="rf-nav"><a href="{MONAT}{m["slugs"][vorher]}/">← {namen[vorher]}</a>'
+               f'<a href="{MONAT}">{t["alle_monate"]}</a><a href="{ORT}">{t["zum_fuehrer"]}</a>'
+               f'<a href="{MONAT}{m["slugs"][nachher]}/">{namen[nachher]} →</a></nav>')
+        vor = (CSS + f'<section class="artikel-hero ohne"><div class="w"><p><a href="{MONAT}">{t["reisezeit"]}</a> · {_e(saison)}</p>'
+               f'<h1>{_e(x["titel"])}</h1></div></section>')
+        inhalt = (f'<article class="artikel text"><p class="rf-lead">{_e(text[0])}</p>'
+                  f'<h2>{t["wetter"]} {_e(name)}</h2><p>{_e(text[1])}</p>{tabelle}'
+                  f'<h2>{t["wohin"]} {_e(name)}?</h2><table class="rf-tabelle"><thead><tr><th>{t["region"]}</th><th>{t["einschaetzung"]}</th></tr></thead>'
+                  f'<tbody>{wertung}</tbody></table>'
+                  f'<h2>{_e(t["besonders"].format(m=name))}</h2><p>{_e(x["besonders"])}</p>'
+                  f'<ul class="rf-fakten"><li><span>{t["empfehlung"]}</span><b>{_e(gut)}</b></li></ul></article>'
+                  f'{passend}{nav}{_cta(sp, t["cta_monat"].format(m=name))}')
+        out[f"{MONAT}{slug}/"] = _mit_beschreibung(seite(x["titel"], inhalt, vor=vor), x["description"])
+
+    karten = "".join(
+        f'<li><a href="{MONAT}{slug}/"><small>{_e(k["saison"] if sp == "de" else m["saison_en"].get(k["saison"], k["saison"]))}</small>'
+        f'<b>{_e(namen[i])}</b><span>{_e(k["gut"] if sp == "de" else extra["en"]["gut"])}</span></a></li>'
+        for i, (slug, k, extra) in enumerate(zip(m["slugs"], klima["monate"], m["monate"])))
+    inhalt = (CSS + f'<h1 style="margin-top:56px">{t["monat_h1_idx"]}</h1><p class="rf-intro">{t["monat_lead_idx"]}</p>'
+              f'<ul class="rf-raster" style="margin-top:34px">{karten}</ul>'
+              f'<p class="rz-mehr"><a href="{ORT}">{t["zum_fuehrer"]}</a></p>{_cta(sp)}')
+    out[MONAT] = _mit_beschreibung(seite(t["monat_h1_idx"], inhalt), t["monat_desc_idx"])
+    return out
+
+
+def seiten(content, seite, en=False):
+    pfade_registrieren()
+    daten = _laden(content)
+    if not daten:
+        return {}
+    sp = "en" if en else "de"
+    out = _ort_seiten(seite, daten, sp)
+    out.update(_monat_seiten(seite, daten, sp))
+    return out
+
+
+def verlinken(out):
+    """Orte auf den Reiseseiten verlinken, Reisezeit-Link auf der Startseite und im Menü."""
+    content = out.parent / "content"
+    daten = _laden(content)
+    if not daten:
+        return
+    namen_en = daten["orte_en"]
+    pro_reise = {}
+    for o in daten["orte"]:
+        for r in o["reisen"]:
+            pro_reise.setdefault(r, []).append(o)
+    for sp, tours, ort, monat, start in (("de", "/reisen/", ORT, MONAT, "/"),
+                                         ("en", "/en/tours/", EN[0][1], EN[1][1], "/en/")):
+        t = T[sp]
+        for slug, orte in pro_reise.items():
+            datei = out / tours.strip("/") / slug / "index.html"
+            if not datei.exists():
+                continue
+            s = datei.read_text(encoding="utf-8")
+            if "rf-orte" in s:
+                continue
+            links = "".join(f'<li><a href="{ort}{o["slug"]}/">{_e(o["name"] if sp == "de" else namen_en[o["slug"]]["name"])}</a></li>' for o in orte)
+            block = f'<section class="rf-orte"><div class="w"><h2>{t["orte_reise"]}</h2><ul>{links}</ul></div></section>'
+            s = s.replace("<footer", block + "<footer", 1).replace("</head>", CSS + "</head>", 1)
+            datei.write_text(s, encoding="utf-8")
+        datei = out / start.strip("/") / "index.html" if start != "/" else out / "index.html"
+        if datei.exists():
+            s = datei.read_text(encoding="utf-8")
+            if "rz-mehr" not in s:
+                s2 = re.sub(r'(<section id="reisezeit"[^>]*>\s*<h2[^>]*>.*?</h2>)',
+                            lambda m_: m_.group(1) + f'<p class="rz-mehr"><a href="{monat}">{t["monate_link"]}</a></p>', s, count=1, flags=re.S)
+                if s2 != s:
+                    datei.write_text(s2.replace("</head>", CSS + "</head>", 1), encoding="utf-8")
+    # Menüpunkt Reisezeit auf die eigene Seite zeigen lassen
+    for datei in out.rglob("*.html"):
+        s = datei.read_text(encoding="utf-8")
+        neu = s.replace('href="/#reisezeit"', f'href="{MONAT}"').replace('href="/en/#reisezeit"', f'href="{EN[1][1]}"')
+        if neu != s:
+            datei.write_text(neu, encoding="utf-8")

@@ -71,7 +71,7 @@ T = {
     "de": dict(tours="/reisen/", blog="/blog/", anfrage="/angebot-anfragen/", ueber="/uber-uns/", arten="/reisearten/",
                slogan="Reisevermittlung für Madagaskar, seit 2013. Individuell geplante Reisen mit unserem Team vor Ort.",
                kontakt="Kontakt", reisen="Beliebte Reisen", entdecken="Entdecken",
-               links=[("Alle Reisen", "/reisen/"), ("Wie möchten Sie reisen?", "/reisearten/"), ("Beste Reisezeit", "/#reisezeit"),
+               links=[("Alle Reisen", "/reisen/"), ("Wie möchten Sie reisen?", "/reisearten/"), ("Beste Reisezeit", "/reisezeit/"), ("Reiseführer", "/reisefuehrer/"),
                       ("Über uns", "/uber-uns/"), ("Blog", "/blog/"), ("FAQ", "/praktische-infos/faq/"), ("Reise anfragen", "/angebot-anfragen/")],
                recht=[("Impressum", "/impressum/"), ("Datenschutz", "/datenschutzerklarung/"), ("AGB", "/agb/")],
                land="Deutschland", tipp="Selbst erleben", ansehen="Reise ansehen", gzw="Gut zu wissen: mit Lemurenland nach",
@@ -79,7 +79,7 @@ T = {
     "en": dict(tours="/en/tours/", blog="/en/blog/", anfrage="/en/enquiry/", ueber="/en/about/", arten="/en/ways-to-travel/",
                slogan="Travel agency for Madagascar since 2013. Individually planned trips with our team on the ground.",
                kontakt="Contact", reisen="Popular tours", entdecken="Explore",
-               links=[("All tours", "/en/tours/"), ("How would you like to travel?", "/en/ways-to-travel/"), ("When to go", "/en/#reisezeit"),
+               links=[("All tours", "/en/tours/"), ("How would you like to travel?", "/en/ways-to-travel/"), ("When to go", "/en/when-to-go/"), ("Travel guide", "/en/travel-guide/"),
                       ("About us", "/en/about/"), ("Blog", "/en/blog/"), ("FAQ", "/en/practical-info/faq/"), ("Plan your trip", "/en/enquiry/")],
                recht=[("Legal notice (German)", "/impressum/"), ("Privacy (German)", "/datenschutzerklarung/"), ("Terms (German)", "/agb/")],
                land="Germany", tipp="See it for yourself", ansehen="View tour", gzw="Good to know: travelling with Lemurenland to",
@@ -287,3 +287,5 @@ def anwenden(out, reihenfolge):
             datei.write_text(s, encoding="utf-8")
     import polaroid
     polaroid.anwenden(out)
+    import reisefuehrer
+    reisefuehrer.verlinken(out)
