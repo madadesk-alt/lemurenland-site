@@ -887,5 +887,394 @@
   "reisen": [
    "makay-sued-nach-nord"
   ]
+ },
+ {
+  "slug": "ampefy",
+  "name": "Ampefy und der Itasy-See",
+  "region": "Hochland",
+  "bild": "/bilder/frei-ampefy-see.jpg",
+  "bild_alt": "Der Itasy-See bei Ampefy",
+  "titel": "Ampefy: Itasy-See, Lily-Wasserfall und Geysire",
+  "description": "Ampefy am Itasy-See westlich von Antananarivo: Vulkankegel, der Lily-Wasserfall und die Geysire von Analavory. Ein Tagesausflug oder eine ruhige Nacht am See.",
+  "kurz": "Ein Kratersee-Land westlich der Hauptstadt, mit Wasserfall und Geysiren.",
+  "lead": "Westlich von Antananarivo wird die Landschaft plötzlich hügelig und grün, mit runden Vulkankegeln. Mittendrin liegt der Itasy-See, und an seinem Ufer das Dorf Ampefy. Viele Madagassen fahren am Wochenende hierher, ausländische Reisende sieht man selten.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Vom Dorf aus fahren Fischer mit Pirogen auf den See, Sie können mitfahren. Ein paar Kilometer entfernt stürzt der Lily-Wasserfall in mehreren Stufen über Basalt. Bei Analavory sprudelt Wasser aus Kegeln, die der Kalk über die Jahre aufgebaut hat. Man nennt sie Geysire, das Wasser ist aber kaum warm."
+   ],
+   [
+    "Gut zu wissen",
+    "Ampefy ist ein guter Tagesausflug von Antananarivo und eine angenehme erste oder letzte Nacht einer Reise. Wenn die RN7 gesperrt ist, führt die Umleitung manchmal über Ampefy."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Hochland, westlich von Antananarivo"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 Tag oder 1 Nacht"
+   ]
+  ],
+  "reisen": [
+   "ampefy-itasy"
+  ]
+ },
+ {
+  "slug": "ambohimanga",
+  "name": "Ambohimanga",
+  "region": "Hochland",
+  "bild": "/bilder/frei-ambohimanga.jpg",
+  "bild_alt": "Steintor am Königshügel Ambohimanga",
+  "titel": "Ambohimanga: der heilige Königshügel bei Antananarivo",
+  "description": "Ambohimanga ist der heilige Hügel der Merina-Könige und UNESCO-Welterbe: Holzpalast, Steintore und Blick über das Hochland. Tipps für den Ausflug.",
+  "kurz": "Der heilige Hügel der Merina-Könige, UNESCO-Welterbe.",
+  "lead": "Bevor Antananarivo Hauptstadt wurde, regierten die Merina-Könige von diesem Hügel aus. Ambohimanga heißt „blauer Hügel“, und für viele Madagassen ist er bis heute ein heiliger Ort.",
+  "abschnitte": [
+   [
+    "Was Sie dort sehen",
+    "Durch ein altes Steintor betreten Sie das Dorf. Früher rollten Wächter jeden Abend eine große Steinscheibe davor. Oben im Rova steht der Holzpalast von König Andrianampoinimerina, schlicht und dunkel, mit einem Dachbalken, der bis zu den Sternen reichen sollte. Daneben liegen spätere Pavillons der Königinnen. Von der Mauer aus sehen Sie weit über Reisfelder und Hügel."
+   ],
+   [
+    "Gut zu wissen",
+    "Der Hügel ist ein Ort, an dem noch gebetet und geopfert wird. Fragen Sie den Guide, was hier erlaubt ist und was nicht. Für den Besuch reicht ein halber Tag."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Hochland, nördlich von Antananarivo"
+   ],
+   [
+    "Beste Zeit",
+    "ganzjährig"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein halber Tag"
+   ]
+  ],
+  "reisen": [
+   "ambohimanga",
+   "antananarivo-stadttag"
+  ]
+ },
+ {
+  "slug": "ramena",
+  "name": "Ramena",
+  "region": "Norden",
+  "bild": "/bilder/01-138.jpg",
+  "bild_alt": "Weißer Sandstrand im Norden Madagaskars",
+  "titel": "Ramena: Fischerdorf und Strand an der Bucht von Diego",
+  "description": "Ramena ist ein Fischerdorf mit Strand an der Bucht von Diego Suarez. Ausgangspunkt für das Smaragdmeer und die drei Buchten. Was Sie dort erwartet.",
+  "kurz": "Ein Fischerdorf mit Strand, Ausgangspunkt zum Smaragdmeer.",
+  "lead": "Ramena liegt am Ausgang der großen Bucht von Diego Suarez. Ein Dorf mit Pirogen auf dem Sand, kleinen Restaurants und einem langen Strand, an dem abends die Kinder Fußball spielen.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Von Ramena fahren die Boote zum Smaragdmeer, die Fahrt ist vom Dorf aus kürzer als von der Stadt. Zu Fuß oder mit dem Wagen erreichen Sie die drei Buchten auf der anderen Seite der Halbinsel: Sand, Felsen und offenes Meer. Abends gibt es in den Strandlokalen Fisch, der am Morgen noch im Wasser war."
+   ],
+   [
+    "Gut zu wissen",
+    "Von etwa Mai bis September weht ein starker Wind. Dann ist die Bucht vor Ramena ruhiger als die Seite zum offenen Meer. Ramena eignet sich gut für zwei, drei ruhige Tage im Norden."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, Bucht von Diego Suarez"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "2 bis 3 Nächte"
+   ]
+  ],
+  "reisen": [
+   "smaragdmeer",
+   "nord-madagaskar"
+  ]
+ },
+ {
+  "slug": "joffreville",
+  "name": "Joffreville",
+  "region": "Norden",
+  "bild": "/bilder/frei-montagne-d-ambre.jpg",
+  "bild_alt": "Wasserfall im Nationalpark Montagne d’Ambre",
+  "titel": "Joffreville: das Bergdorf am Rand der Montagne d’Ambre",
+  "description": "Joffreville ist ein altes Bergdorf über Diego Suarez, kühler als die Küste und das Tor zum Nationalpark Montagne d’Ambre. Unterkünfte, Wald und Tipps.",
+  "kurz": "Ein altes Bergdorf über der Küste, direkt am Regenwald.",
+  "lead": "Auf der Straße von Diego Suarez in die Berge wird es grüner und kühler, und dann kommt Joffreville. Die Franzosen bauten den Ort Anfang des 20. Jahrhunderts als Erholungsort für ihre Soldaten, benannt nach Joseph Joffre, der damals in Diego stationiert war.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Von den alten Kolonialhäusern stehen noch einige, manche sind verfallen, andere sind heute Gästehäuser. Gleich oberhalb beginnt der Nationalpark Montagne d’Ambre mit Wasserfällen, Kraterseen und Kronenmakis. Wer in Joffreville übernachtet, ist morgens als Erster im Wald und kann abends auf eine Nachtwanderung."
+   ],
+   [
+    "Gut zu wissen",
+    "In Joffreville ist es nachts deutlich kühler als an der Küste, und im Wald regnet es oft. Nehmen Sie einen Pullover und eine Regenjacke mit."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, südlich von Diego Suarez"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 bis 2 Nächte"
+   ]
+  ],
+  "reisen": [
+   "montagne-d-ambre",
+   "nord-madagaskar"
+  ]
+ },
+ {
+  "slug": "ilakaka",
+  "name": "Ilakaka",
+  "region": "Süden",
+  "bild": "/bilder/frei-ilakaka.jpg",
+  "bild_alt": "Die Hauptstraße von Ilakaka",
+  "titel": "Ilakaka: die Saphirstadt an der RN7",
+  "description": "Ilakaka an der RN7 zwischen Isalo und Tuléar ist eine Stadt, die der Saphir gebaut hat. Was Sie dort sehen und worauf Sie achten sollten.",
+  "kurz": "Eine Stadt, die in wenigen Jahren um die Saphirminen gewachsen ist.",
+  "lead": "Ende der 1990er Jahre fanden Leute hier Saphire, und innerhalb kurzer Zeit wuchs aus einem kleinen Dorf eine Stadt aus Holzbuden, Händlerläden und Minenschächten. Ilakaka liegt direkt an der RN7, südlich von Isalo.",
+  "abschnitte": [
+   [
+    "Was Sie dort sehen",
+    "Entlang der Straße reihen sich Läden, in denen Händler Steine ankaufen und verkaufen. Hinter der Stadt graben Männer in tiefen Löchern und waschen Erde im Fluss. Es ist ein raues, lebendiges Bild, das viel über Madagaskar erzählt."
+   ],
+   [
+    "Gut zu wissen",
+    "Die meisten Reisenden halten hier nur kurz. Kaufen Sie Steine nur, wenn Sie sich auskennen, und lassen Sie Wertsachen im Wagen. Ihr Fahrer weiß, wo man anhalten kann."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Süden, an der RN7"
+   ],
+   [
+    "Beste Zeit",
+    "ganzjährig"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein kurzer Halt"
+   ]
+  ],
+  "reisen": [
+   "sued-madagaskar",
+   "rn7-und-anakao"
+  ]
+ },
+ {
+  "slug": "tsingy-rouges",
+  "name": "Tsingy Rouges",
+  "region": "Norden",
+  "bild": "/bilder/01-15.jpg",
+  "bild_alt": "Die Tsingy Rouges",
+  "titel": "Tsingy Rouges: rote Nadeln südlich von Diego Suarez",
+  "description": "Die Tsingy Rouges sind rote Nadeln aus Sandstein und Laterit südlich von Diego Suarez, geformt von Regen und Wind. Anfahrt, Licht und Tipps.",
+  "kurz": "Rote Erdnadeln, geformt vom Regen, am schönsten am Nachmittag.",
+  "lead": "Die Tsingy Rouges sehen aus wie eine Stadt aus roten Türmen. Anders als die grauen Tsingy aus Kalk bestehen sie aus Sandstein und Laterit, und der Regen formt sie Jahr für Jahr neu.",
+  "abschnitte": [
+   [
+    "Was Sie dort sehen",
+    "Vom Rand der Schlucht blicken Sie hinunter auf Hunderte spitze Nadeln in Rot, Orange und Weiß. Ein kurzer Weg führt hinab zwischen die Formationen. Am späten Nachmittag leuchten die Farben am stärksten."
+   ],
+   [
+    "Gut zu wissen",
+    "Die Anfahrt von Diego Suarez führt zum Teil über Piste und dauert einige Stunden. Die Nadeln sind empfindlich, bleiben Sie auf den Wegen. Gut kombinierbar mit Ankarana."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, südlich von Diego Suarez"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein halber Tag"
+   ]
+  ],
+  "reisen": [
+   "tsingy-rouges",
+   "nord-madagaskar"
+  ]
+ },
+ {
+  "slug": "ankarana",
+  "name": "Ankarana",
+  "region": "Norden",
+  "bild": "/bilder/01-109.jpg",
+  "bild_alt": "Die Tsingy von Ankarana",
+  "titel": "Ankarana: Tsingy, Höhlen und Kronenmakis im Norden",
+  "description": "Das Ankarana-Massiv im Norden Madagaskars: graue Tsingy, Hängebrücken, Höhlen, Flüsse unter der Erde und Kronenmakis. Wanderungen und beste Zeit.",
+  "kurz": "Kalknadeln, Höhlen und Kronenmakis an der Straße nach Süden.",
+  "lead": "Ankarana ist ein Kalkmassiv zwischen Diego Suarez und Ambanja. Von außen sieht man nur Wald und Felswände. Innen liegen Tsingy, tiefe Schluchten und Höhlen, durch die Flüsse unter der Erde fließen.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Auf den Wegen gehen Sie durch Trockenwald, über Hängebrücken zwischen grauen Nadeln und zu Aussichtspunkten über dem Massiv. In den Bäumen leben Kronenmakis und Sanford-Makis. In einigen Höhlen wohnen Fledermäuse, und für die Menschen der Gegend sind manche Höhlen heilig."
+   ],
+   [
+    "Gut zu wissen",
+    "Ankarana liegt an der RN6 auf dem Weg von Diego nach Nosy Be und lässt sich gut als Etappe einplanen. Es wird tagsüber heiß, starten Sie früh. In der Regenzeit sind viele Wege gesperrt."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, an der RN6"
+   ],
+   [
+    "Beste Zeit",
+    "Mai bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 bis 2 Nächte"
+   ]
+  ],
+  "reisen": [
+   "nord-madagaskar",
+   "tsingy-rouges",
+   "grosse-rundreise"
+  ]
+ },
+ {
+  "slug": "nosy-iranja",
+  "name": "Nosy Iranja",
+  "region": "Norden",
+  "bild": "/bilder/frei-nosy-iranja.jpg",
+  "bild_alt": "Die Sandbank von Nosy Iranja",
+  "titel": "Nosy Iranja: zwei Inseln und eine Sandbank vor Nosy Be",
+  "description": "Nosy Iranja sind zwei kleine Inseln südwestlich von Nosy Be, bei Ebbe durch eine weiße Sandbank verbunden. Schildkröten, Schnorcheln und Tipps.",
+  "kurz": "Zwei Inseln, verbunden durch eine Sandbank, die bei Ebbe auftaucht.",
+  "lead": "Nosy Iranja besteht aus zwei Inseln, einer großen und einer kleinen. Bei Ebbe taucht zwischen ihnen eine schmale weiße Sandbank aus dem Meer auf, und Sie können von einer Insel zur anderen laufen.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Auf der kleinen Insel steht ein alter Leuchtturm, von dem aus Sie über das Wasser sehen. Auf der großen liegt ein Fischerdorf. An den Stränden legen Meeresschildkröten ihre Eier ab, deshalb sind manche Abschnitte geschützt. Im klaren Wasser rund um die Inseln schnorcheln Sie über Korallen."
+   ],
+   [
+    "Gut zu wissen",
+    "Die Bootsfahrt von Nosy Be dauert eine Weile und braucht ruhiges Meer. Fragen Sie bei der Planung nach den Gezeiten, damit Sie die Sandbank zur richtigen Zeit erleben."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, südwestlich von Nosy Be"
+   ],
+   [
+    "Beste Zeit",
+    "Mai bis Oktober"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 Tag oder 1 Nacht"
+   ]
+  ],
+  "reisen": [
+   "nosy-iranja",
+   "nosy-be"
+  ]
+ },
+ {
+  "slug": "belo-sur-mer",
+  "name": "Belo-sur-Mer",
+  "region": "Westen",
+  "bild": "/bilder/frei-belo-sur-mer.jpg",
+  "bild_alt": "Fischer in Belo-sur-Mer",
+  "titel": "Belo-sur-Mer: Bootsbauer und Lagunen an der Westküste",
+  "description": "Belo-sur-Mer ist ein Dorf der Vezo südlich von Morondava. Hier werden noch große Holzboote von Hand gebaut. Lagune, Salzfelder und der Kirindy-Mitea-Park.",
+  "kurz": "Ein Vezo-Dorf, in dem noch große Holzschiffe von Hand gebaut werden.",
+  "lead": "Belo-sur-Mer liegt an einer Lagune südlich von Morondava, erreichbar über Sandpisten oder mit dem Boot. Am Strand stehen halbfertige Holzschiffe, an denen die Männer mit Beilen und Handbohrern arbeiten.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Die Vezo bauen hier Segelschiffe aus Holz, nach Mustern, die sie seit Generationen kennen. Ein Schiff entsteht über Monate, manchmal Jahre. Hinter dem Dorf liegen Salzfelder, die in der Sonne glitzern, und Mangroven. In der Nähe beginnt der Nationalpark Kirindy-Mitea mit Baobabs und Trockenwald."
+   ],
+   [
+    "Gut zu wissen",
+    "Belo-sur-Mer liegt abseits, die Unterkünfte sind einfach. Der Ort passt gut in eine Reise entlang der Küste zwischen Morondava und Ifaty. In der Regenzeit sind die Pisten schwierig."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Westküste, südlich von Morondava"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 bis 2 Nächte"
+   ]
+  ],
+  "reisen": [
+   "madaschleife",
+   "west-madagaskar"
+  ]
+ },
+ {
+  "slug": "cap-sainte-marie",
+  "name": "Cap Sainte-Marie",
+  "region": "Süden",
+  "bild": "/bilder/frei-cap-sainte-marie.jpg",
+  "bild_alt": "Klippen am Cap Sainte-Marie",
+  "titel": "Cap Sainte-Marie: der südlichste Punkt Madagaskars",
+  "description": "Am Cap Sainte-Marie endet Madagaskar: Klippen über dem Meer, Strahlenschildkröten im Dornbusch und Wale im Winter. Anreise über Pisten und Tipps.",
+  "kurz": "Klippen am Ende der Insel, mit Strahlenschildkröten im Dornbusch.",
+  "lead": "Am Cap Sainte-Marie hört Madagaskar auf. Hohe Klippen fallen ins Meer, der Wind ist ständig da, und zwischen den Dornbüschen laufen Strahlenschildkröten mit ihren gelb gemusterten Panzern.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Das Kap ist ein Schutzgebiet, vor allem wegen der Schildkröten, die hier in größerer Zahl leben als fast überall sonst. Ein Pfad führt zu einem Leuchtturm und an den Rand der Klippen. Im Südwinter sehen Sie vom Ufer aus manchmal Wale vorbeiziehen."
+   ],
+   [
+    "Gut zu wissen",
+    "Der Weg dorthin führt über lange Sandpisten durch den tiefen Süden. Die Gegend ist trocken und abgelegen, Unterkünfte gibt es wenige. Planen Sie das Kap als Teil einer längeren Reise durch den Süden."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Südspitze"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein halber bis ganzer Tag"
+   ]
+  ],
+  "reisen": [
+   "tiefer-sueden"
+  ]
  }
 ]
