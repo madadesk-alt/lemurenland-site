@@ -87,7 +87,10 @@
    "osten-und-sainte-marie",
    "ost-und-sued-madagaskar",
    "hochzeitsreise",
-   "grosse-rundreise"
+   "grosse-rundreise",
+   "vogelreise",
+   "orchideenreise",
+   "chamaeleon-reise"
   ]
  },
  {
@@ -133,7 +136,8 @@
    "sued-madagaskar",
    "rn7-und-anakao",
    "wandern-im-hochland",
-   "zug-nach-manakara"
+   "zug-nach-manakara",
+   "orchideenreise"
   ]
  },
  {
@@ -223,7 +227,9 @@
    "sued-madagaskar",
    "lemuren-naturreise",
    "ost-und-sued-madagaskar",
-   "zug-nach-manakara"
+   "zug-nach-manakara",
+   "vogelreise",
+   "orchideenreise"
   ]
  },
  {
@@ -403,7 +409,8 @@
    "sued-madagaskar",
    "rn7-und-anakao",
    "wandern-im-hochland",
-   "lemuren-naturreise"
+   "lemuren-naturreise",
+   "vogelreise"
   ]
  },
  {
@@ -449,7 +456,8 @@
    "rn7-und-anakao",
    "tiefer-sueden",
    "madaschleife",
-   "sued-madagaskar"
+   "sued-madagaskar",
+   "vogelreise"
   ]
  },
  {
@@ -670,7 +678,8 @@
    "nosy-komba-tanikely",
    "nosy-iranja",
    "hochzeitsreise",
-   "nord-madagaskar"
+   "nord-madagaskar",
+   "chamaeleon-reise"
   ]
  },
  {
@@ -1040,7 +1049,8 @@
   ],
   "reisen": [
    "montagne-d-ambre",
-   "nord-madagaskar"
+   "nord-madagaskar",
+   "chamaeleon-reise"
   ]
  },
  {
@@ -1158,7 +1168,8 @@
   "reisen": [
    "nord-madagaskar",
    "tsingy-rouges",
-   "grosse-rundreise"
+   "grosse-rundreise",
+   "chamaeleon-reise"
   ]
  },
  {
