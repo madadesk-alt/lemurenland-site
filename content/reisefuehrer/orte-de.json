@@ -1,0 +1,891 @@
+[
+ {
+  "slug": "antananarivo",
+  "name": "Antananarivo",
+  "region": "Hochland",
+  "bild": "/bilder/12-west-1.jpg",
+  "bild_alt": "Blick über die Hügel von Antananarivo",
+  "titel": "Antananarivo: Reiseführer für die Hauptstadt Madagaskars",
+  "description": "Antananarivo, kurz Tana: Königspalast, Märkte, Jacarandas am Anosy-See und Ausflüge nach Ambohimanga. Was sich lohnt und wie viel Zeit Sie einplanen.",
+  "kurz": "Die Hauptstadt auf zwölf Hügeln. Hier landen Sie, und hier lohnt sich mehr als eine Nacht.",
+  "lead": "Fast jede Madagaskar-Reise beginnt und endet in Antananarivo. Die meisten Reisenden sehen die Stadt nur auf dem Weg vom Flughafen ins Hotel. Das ist schade, denn Tana, wie hier alle sagen, hat mehr zu bieten als Verkehr.",
+  "abschnitte": [
+   [
+    "Eine Stadt auf Hügeln",
+    "Antananarivo liegt auf rund 1.300 Metern im Hochland. Die Altstadt klettert über Treppen und schmale Gassen einen Hügel hinauf, ganz oben steht der Rova, der Palast der Merina-Königinnen. Von dort sehen Sie über die ganze Stadt, über Reisfelder mitten zwischen den Vierteln und an klaren Tagen bis zu den Bergen am Horizont."
+   ],
+   [
+    "Was Sie sehen sollten",
+    "Unten in Analakely ist Markt, jeden Tag, laut und voll. Im Oktober und November blühen am Anosy-See die Jacarandas lila, dann sieht die Stadt aus wie frisch gestrichen. Eine Stunde nördlich liegt Ambohimanga, der heilige Hügel der Könige und UNESCO-Welterbe. Und wenn Sie einen ganzen Tag haben, fahren Sie nach Westen an den Itasy-See bei Ampefy, mit Vulkankegeln, Geysiren und einem Wasserfall."
+   ],
+   [
+    "Wie viel Zeit",
+    "Rechnen Sie am Anfang mit einer Nacht, um anzukommen, und am Ende mit einer Nacht vor dem Rückflug. Inlandsflüge haben oft Verspätung, und mit dem Puffer verpassen Sie Ihren Flug nach Europa nicht. Einen dieser Tage können Sie gut für einen Stadtrundgang nutzen."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Hochland, rund 1.300 Meter"
+   ],
+   [
+    "Beste Zeit",
+    "ganzjährig, am angenehmsten von April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 bis 2 Tage"
+   ]
+  ],
+  "reisen": [
+   "antananarivo-stadttag",
+   "ambohimanga",
+   "ampefy-itasy"
+  ]
+ },
+ {
+  "slug": "andasibe",
+  "name": "Andasibe",
+  "region": "Osten",
+  "bild": "/bilder/18-ost-u-st-marie-2.jpg",
+  "bild_alt": "Regenwald bei Andasibe",
+  "titel": "Andasibe: Indris, Regenwald und Nachtwanderungen",
+  "description": "Andasibe-Mantadia ist der Regenwald, der Antananarivo am nächsten liegt. Indris, Sifakas und Chamäleons, die beste Reisezeit und wie viele Nächte sich lohnen.",
+  "kurz": "Der Regenwald der Indris, nur wenige Stunden östlich der Hauptstadt.",
+  "lead": "Wenn morgens im Wald von Andasibe die Indris rufen, bleibt jeder stehen. Es klingt wie eine Mischung aus Walgesang und Sirene, und es hallt weit über das Tal. Für viele ist das der Moment, an dem Madagaskar wirklich anfängt.",
+  "abschnitte": [
+   [
+    "Der Wald",
+    "Andasibe liegt an der Straße von Antananarivo zur Ostküste. Der Nationalpark besteht aus zwei Teilen: dem kleineren Analamazaotra, wo die Indri-Familien an Menschen gewöhnt sind, und dem wilderen Mantadia mit steileren Pfaden. Dazu kommen mehrere Gemeindereservate am Rand, die von Leuten aus den Dörfern geführt werden."
+   ],
+   [
+    "Was Sie sehen",
+    "Die Indris sind die größten Lemuren, die es heute noch gibt. Sie leben in Familien und singen vor allem am Vormittag. In Mantadia leben Diademsifakas mit ihrem orange-goldenen Fell. Nach Einbruch der Dunkelheit gehen Sie mit dem Guide an den Waldrand: Dann leuchten Chamäleons im Licht der Lampe, Frösche sitzen auf den Blättern, und mit etwas Glück sehen Sie einen Mausmaki."
+   ],
+   [
+    "Gut zu wissen",
+    "Im Regenwald regnet es auch in der Trockenzeit. Nehmen Sie eine Regenjacke und Schuhe mit gutem Profil mit, die Pfade sind oft rutschig. Die Nächte sind kühl. Zwei Nächte reichen für Analamazaotra, Mantadia und eine Nachtwanderung."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Osten, an der Straße zur Küste"
+   ],
+   [
+    "Beste Zeit",
+    "ganzjährig, am trockensten zwischen September und Dezember"
+   ],
+   [
+    "Zeit vor Ort",
+    "2 Nächte"
+   ]
+  ],
+  "reisen": [
+   "andasibe-kurzreise",
+   "lemuren-naturreise",
+   "osten-und-sainte-marie",
+   "ost-und-sued-madagaskar",
+   "hochzeitsreise",
+   "grosse-rundreise"
+  ]
+ },
+ {
+  "slug": "antsirabe",
+  "name": "Antsirabe",
+  "region": "Hochland",
+  "bild": "/bilder/11-ost-und-sued-1.jpg",
+  "bild_alt": "Der Kratersee Tritriva bei Antsirabe",
+  "titel": "Antsirabe: Rikschas, Handwerk und der Tritriva-See",
+  "description": "Antsirabe im Hochland: Kurstadt, Pousse-pousse, Werkstätten und der Kratersee Tritriva. Was Sie dort erleben und warum es die erste Etappe auf der RN7 ist.",
+  "kurz": "Die kühle Kurstadt im Hochland, erste Etappe auf der RN7 nach Süden.",
+  "lead": "Antsirabe ist die Stadt der Pousse-pousse. Hunderte dieser Rikschas warten an den Straßenecken, gezogen von Männern, die zu Fuß laufen. Eine Fahrt durch die breiten Alleen gehört für viele Reisende zum ersten Tag auf der RN7.",
+  "abschnitte": [
+   [
+    "Eine Stadt aus Wasser",
+    "Norwegische Missionare gründeten Antsirabe im 19. Jahrhundert wegen der heißen Quellen. Der Name bedeutet ungefähr „der Ort, an dem es viel Salz gibt“. Das alte Thermalhotel und die breiten Straßen erinnern noch an diese Zeit. Die Stadt liegt höher als Antananarivo, und im Juli und August wird es nachts richtig kalt."
+   ],
+   [
+    "Werkstätten",
+    "In Antsirabe wird viel von Hand gemacht. Sie können zusehen, wie aus Zebuhorn Schalen und Löffel entstehen oder wie aus alten Dosen und Draht kleine Fahrräder und Rikschas werden. Die Werkstätten sind klein, man redet gern mit Ihnen, und der Kauf ist freiwillig."
+   ],
+   [
+    "Der Tritriva-See",
+    "Westlich der Stadt liegt der Tritriva-See in einem alten Vulkankrater. Das Wasser ist tiefgrün, die Wände fallen steil ab. Ein Pfad führt einmal um den Kraterrand, dafür brauchen Sie etwa eine Stunde. Die Leute aus der Gegend erzählen zum See eine Liebesgeschichte, lassen Sie sie sich vom Guide erzählen."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Hochland, südlich von Antananarivo"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November, nachts warm anziehen"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 bis 2 Nächte"
+   ]
+  ],
+  "reisen": [
+   "antsirabe-tritriva",
+   "sued-madagaskar",
+   "rn7-und-anakao",
+   "wandern-im-hochland",
+   "zug-nach-manakara"
+  ]
+ },
+ {
+  "slug": "ambositra",
+  "name": "Ambositra und die Zafimaniry",
+  "region": "Hochland",
+  "bild": "/bilder/2-ost-und-sued-2.jpg",
+  "bild_alt": "Holzschnitzerei in Ambositra",
+  "titel": "Ambositra: Holzschnitzer und die Dörfer der Zafimaniry",
+  "description": "Ambositra ist die Stadt der Holzschnitzer im Hochland Madagaskars. Von hier wandern Sie zu den Zafimaniry-Dörfern, deren Holzkunst UNESCO-Kulturerbe ist.",
+  "kurz": "Die Stadt der Holzschnitzer und Ausgangspunkt zu den Zafimaniry.",
+  "lead": "In Ambositra riecht es nach frisch geschnittenem Holz. Entlang der Hauptstraße arbeiten Schnitzer an Figuren, Kästchen und Intarsienbildern. Viele halten hier nur für eine Stunde an. Wer länger bleibt, kann in die Berge zu den Zafimaniry wandern.",
+  "abschnitte": [
+   [
+    "Die Stadt",
+    "Ambositra liegt an der RN7 zwischen Antsirabe und Fianarantsoa, mitten im Land der Betsileo. In den Werkstätten sehen Sie, wie Intarsien aus verschiedenfarbigen Hölzern zusammengesetzt werden. Ein guter Ort, um ein Andenken zu kaufen, das wirklich hier entstanden ist."
+   ],
+   [
+    "Die Zafimaniry",
+    "Östlich der Stadt leben die Zafimaniry in Dörfern, die man nur zu Fuß erreicht. Ihre Häuser bestehen ganz aus Holz, ohne Nägel, und jede Tür, jedes Fenster und jeder Balken ist mit geometrischen Mustern beschnitzt. Die UNESCO hat dieses Wissen als immaterielles Kulturerbe anerkannt. Die Wege führen über Hügel und durch Täler, und Sie übernachten in einfachen Unterkünften im Dorf."
+   ],
+   [
+    "Gut zu wissen",
+    "Für die Zafimaniry brauchen Sie gute Schuhe und Lust, ein paar Tage einfach zu leben. Es gibt keinen Strom im üblichen Sinn und keine Duschen wie im Hotel. Dafür erleben Sie den Alltag in einem Bergdorf, wie ihn kaum ein Reisender sieht."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Hochland, an der RN7"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "Stopp von einigen Stunden, für die Zafimaniry 3 bis 4 Tage"
+   ]
+  ],
+  "reisen": [
+   "zafimaniry",
+   "sued-madagaskar",
+   "rn7-und-anakao",
+   "wandern-im-hochland"
+  ]
+ },
+ {
+  "slug": "ranomafana",
+  "name": "Ranomafana",
+  "region": "Hochland",
+  "bild": "/bilder/frei-ranomafana-nebel.jpg",
+  "bild_alt": "Nebel über dem Regenwald von Ranomafana",
+  "titel": "Ranomafana: Bambuslemuren, Geckos und heiße Quellen",
+  "description": "Ranomafana ist ein Bergregenwald an der RN7: Goldene Bambuslemuren, Blattschwanzgeckos, Nachtwanderungen und Thermalbad. Tipps zu Pfaden, Wetter und Dauer.",
+  "kurz": "Bergregenwald an der RN7, bekannt für Bambuslemuren und Blattschwanzgeckos.",
+  "lead": "Ranomafana heißt „heißes Wasser“. Das Dorf hat tatsächlich ein Thermalbad, aber kommen Sie wegen des Waldes. Er wächst an steilen Hängen über dem Fluss Namorona und ist fast immer in Wolken gehüllt.",
+  "abschnitte": [
+   [
+    "Ein Park wegen eines Lemuren",
+    "Der Nationalpark entstand Anfang der 1990er Jahre, nachdem Forscher hier den Goldenen Bambuslemuren entdeckt hatten, eine Art, die bis dahin niemand kannte. Heute leben im Park mehrere Arten von Bambuslemuren, dazu Milne-Edwards-Sifakas und Rotbauchmakis."
+   ],
+   [
+    "Unterwegs im Wald",
+    "Die Pfade sind steil, mit vielen Stufen aus Erde und Wurzeln. Die Guides wissen meist, wo die Lemurengruppen sich gerade aufhalten, und die Spotter im Wald geben sich gegenseitig Bescheid. Abends lohnt sich ein Gang mit der Lampe: Blattschwanzgeckos sitzen so gut getarnt auf der Rinde, dass Sie direkt davorstehen und sie trotzdem nicht sehen."
+   ],
+   [
+    "Gut zu wissen",
+    "Hier regnet es oft, auch außerhalb der Regenzeit. Lange Hosen und Socken über der Hose schützen in der nassen Zeit vor Blutegeln. Nach einem langen Tag im Wald tut das warme Becken im Dorf gut."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "östlicher Rand des Hochlands, an der RN7"
+   ],
+   [
+    "Beste Zeit",
+    "September bis Dezember, ganzjährig möglich"
+   ],
+   [
+    "Zeit vor Ort",
+    "2 Nächte"
+   ]
+  ],
+  "reisen": [
+   "sued-madagaskar",
+   "lemuren-naturreise",
+   "ost-und-sued-madagaskar",
+   "zug-nach-manakara"
+  ]
+ },
+ {
+  "slug": "fianarantsoa",
+  "name": "Fianarantsoa",
+  "region": "Hochland",
+  "bild": "/bilder/frei-fianarantsoa-oberstadt.jpg",
+  "bild_alt": "Die Oberstadt von Fianarantsoa",
+  "titel": "Fianarantsoa: Oberstadt, Weinberge und der Zug zur Küste",
+  "description": "Fianarantsoa ist die Hauptstadt der Betsileo: alte Oberstadt, Reisterrassen, Wein und der Bahnhof der Linie nach Manakara. Was sich lohnt und wie lange.",
+  "kurz": "Die Stadt der Betsileo, mit Oberstadt, Weinbergen und dem Zug nach Manakara.",
+  "lead": "Viele fahren durch Fianarantsoa durch. Dabei hat die Stadt eine der schönsten Altstädte des Landes, und hier beginnt die Bahnlinie hinunter an den Indischen Ozean.",
+  "abschnitte": [
+   [
+    "Die Oberstadt",
+    "Die Haute-Ville liegt auf einem Hügel über der modernen Stadt. Kopfsteinpflaster, Backsteinhäuser mit Holzbalkonen und mehrere Kirchen stehen dicht beieinander. Gehen Sie am späten Nachmittag hinauf, wenn das Licht über die Reisfelder im Tal fällt."
+   ],
+   [
+    "Wein und Reis",
+    "Rund um Fianarantsoa wird Wein angebaut, was viele überrascht. Einige Kellereien empfangen Besucher. Auf der Fahrt nach Süden sehen Sie die Reisterrassen der Betsileo, die sich über ganze Hänge ziehen."
+   ],
+   [
+    "Der Zug nach Manakara",
+    "Vom Bahnhof in Fianarantsoa fährt die Bahn FCE hinunter nach Manakara an die Ostküste. Die Strecke führt durch Tunnel, über Viadukte und vorbei an Dörfern, die keine Straße haben. Der Zug fährt nicht täglich und hat oft Verspätung. Die Fahrt dauert mindestens einen ganzen Tag, und genau das macht sie zu einem Erlebnis."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "südliches Hochland, an der RN7"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 Nacht"
+   ]
+  ],
+  "reisen": [
+   "zug-nach-manakara",
+   "anja-ambalavao",
+   "andringitra-trekking",
+   "grosse-rundreise"
+  ]
+ },
+ {
+  "slug": "ambalavao-anja",
+  "name": "Ambalavao und Anja",
+  "region": "Süden",
+  "bild": "/bilder/2.jpg",
+  "bild_alt": "Kattas im Anja-Reservat",
+  "titel": "Ambalavao und Anja: Kattas, Zebumarkt und Antaimoro-Papier",
+  "description": "Im Anja-Reservat sitzen Kattas auf Granitfelsen, in Ambalavao ist Zebumarkt und Papier wird von Hand geschöpft. Tipps für den Besuch an der RN7.",
+  "kurz": "Kattas auf Granitfelsen, ein großer Zebumarkt und Papier mit Blüten.",
+  "lead": "Südlich von Ambalavao wird die Landschaft trockener, und riesige Granitkuppen stehen in der Ebene. Am Fuß einer davon liegt Anja, einer der Orte, an denen Sie Kattas am sichersten sehen.",
+  "abschnitte": [
+   [
+    "Anja",
+    "Das Reservat wird von einer Gemeinschaft aus den umliegenden Dörfern geführt. Die Eintrittsgelder bleiben im Ort und bezahlen die Guides und die Pflege des Waldes. Die Kattas sind an Besucher gewöhnt. Sie sonnen sich morgens auf den Felsen und springen zwischen den Bäumen. Im September tragen die Weibchen ihre Jungen auf dem Rücken."
+   ],
+   [
+    "Ambalavao",
+    "Die Stadt ist bekannt für das Antaimoro-Papier: Es wird aus Rinde geschöpft, und in das feuchte Blatt drücken die Frauen getrocknete Blüten. In der Werkstatt sehen Sie jeden Schritt. Am Rand der Stadt findet einer der größten Zebumärkte des Landes statt. Hirten kommen mit ihren Herden oft tagelang zu Fuß hierher."
+   ],
+   [
+    "Gut zu wissen",
+    "Für Anja reichen zwei bis drei Stunden. Der Pfad führt über Felsen, feste Schuhe sind hilfreich. Fragen Sie bei der Planung, an welchem Tag der Zebumarkt stattfindet, dann legen wir Ihre Etappe passend."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "zwischen Hochland und Süden, an der RN7"
+   ],
+   [
+    "Beste Zeit",
+    "ganzjährig, Jungtiere im September"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein halber bis ganzer Tag"
+   ]
+  ],
+  "reisen": [
+   "anja-ambalavao",
+   "sued-madagaskar",
+   "andringitra-trekking",
+   "rn7-und-anakao"
+  ]
+ },
+ {
+  "slug": "andringitra",
+  "name": "Andringitra und Tsaranoro",
+  "region": "Süden",
+  "bild": "/bilder/frei-andringitra.jpg",
+  "bild_alt": "Das Granitmassiv von Andringitra",
+  "titel": "Andringitra: Trekking auf den Pic Boby und im Tsaranoro-Tal",
+  "description": "Andringitra ist das Wandergebiet im Süden des Hochlands: Pic Boby auf 2.658 Metern, Granitwände im Tsaranoro-Tal, kalte Nächte. Was Sie für das Trekking wissen müssen.",
+  "kurz": "Granitberge, der Pic Boby auf 2.658 Metern und das Tsaranoro-Tal.",
+  "lead": "Andringitra ist der Ort für alle, die Madagaskar zu Fuß erleben wollen. Granitwände ragen Hunderte Meter aus dem Tal, und oben auf dem Plateau fühlt man sich weit weg von allem.",
+  "abschnitte": [
+   [
+    "Der Pic Boby",
+    "Der Gipfel heißt auf Madagassisch Imarivolanitra und ist mit 2.658 Metern der zweithöchste Berg der Insel. Die meisten brechen nachts vom Zeltlager auf, um zum Sonnenaufgang oben zu sein. Der Weg ist lang, aber technisch nicht schwierig. Sie gehen mit Guide und Trägern."
+   ],
+   [
+    "Das Tsaranoro-Tal",
+    "Auf der anderen Seite des Massivs liegt das Tsaranoro-Tal. Die Felswand des Tsaranoro ist unter Kletterern bekannt. Sie können dort aber auch einfach wandern, durch Reisfelder und Dörfer, mit den Wänden immer im Blick. Die Unterkünfte im Tal sind einfach und liegen schön."
+   ],
+   [
+    "Gut zu wissen",
+    "Auf dem Plateau kann es im Juli und August nachts unter null Grad werden. Ein warmer Schlafsack gehört ins Gepäck. In der Regenzeit sind manche Wege rutschig und die Flüsse führen viel Wasser. Für den Pic Boby und Tsaranoro brauchen Sie mindestens vier bis fünf Tage."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "südliches Hochland, westlich der RN7"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "4 bis 5 Tage"
+   ]
+  ],
+  "reisen": [
+   "andringitra-trekking",
+   "wandern-im-hochland",
+   "makay-sued-nach-nord"
+  ]
+ },
+ {
+  "slug": "isalo",
+  "name": "Isalo",
+  "region": "Süden",
+  "bild": "/bilder/15-ost-und-sued-1.jpg",
+  "bild_alt": "Das Sandsteinmassiv von Isalo",
+  "titel": "Isalo Nationalpark: Schluchten, Naturbecken und Kattas",
+  "description": "Der Isalo Nationalpark im Süden Madagaskars: Sandsteinmassiv, Palmenschluchten, Naturbecken, Kattas und Sonnenuntergang am Fenster. Wanderungen, beste Zeit und Dauer.",
+  "kurz": "Ein Sandsteinmassiv in der Savanne, mit Palmenschluchten und Naturbecken.",
+  "lead": "Nach Tagen im grünen Hochland öffnet sich plötzlich eine Graslandschaft, und dahinter stehen rote und graue Felsen wie eine Burg. Das ist Isalo, für viele der schönste Abschnitt der RN7.",
+  "abschnitte": [
+   [
+    "Wandern im Park",
+    "Der Ort am Parkeingang heißt Ranohira. Von dort führen Wege in Schluchten, in denen Schraubenpalmen und Farne wachsen, obwohl draußen alles trocken ist. Am Ende wartet die Piscine Naturelle, ein Becken mit klarem Wasser unter einem kleinen Wasserfall. Nehmen Sie Badesachen mit. Im Canyon des Singes und im Canyon des Rats leben Kattas und Sifakas."
+   ],
+   [
+    "Abends am Fenster",
+    "Etwas außerhalb steht ein Felsen mit einem Loch, das alle La Fenêtre nennen. Zum Sonnenuntergang fällt das Licht durch die Öffnung, und die Felsen glühen rot. Viele Reisende fahren an ihrem ersten Abend dorthin."
+   ],
+   [
+    "Gut zu wissen",
+    "Tagsüber wird es heiß, starten Sie früh. In der Regenzeit können Gewitter in den Schluchten schnell gefährliche Sturzfluten auslösen. Gehen Sie dann nur mit Guide hinein. Zwei Nächte sind das Minimum, mit drei Nächten haben Sie Zeit für eine längere Wanderung."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Süden, an der RN7"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "2 bis 3 Nächte"
+   ]
+  ],
+  "reisen": [
+   "isalo-kurzreise",
+   "sued-madagaskar",
+   "rn7-und-anakao",
+   "wandern-im-hochland",
+   "lemuren-naturreise"
+  ]
+ },
+ {
+  "slug": "tulear-ifaty-anakao",
+  "name": "Tuléar, Ifaty und Anakao",
+  "region": "Süden",
+  "bild": "/bilder/1-sued-2.jpg",
+  "bild_alt": "Strand bei Ifaty im Südwesten",
+  "titel": "Tuléar, Ifaty und Anakao: Strände im Südwesten Madagaskars",
+  "description": "Am Ende der RN7: Ifaty mit Riff und Dornenwald, Anakao nur per Boot erreichbar, die Vezo-Fischer und Nosy Ve. Tipps für die Küste bei Tuléar.",
+  "kurz": "Das Ende der RN7: Riff, Dornenwald und Fischerdörfer der Vezo.",
+  "lead": "Nach Isalo wird es heiß und trocken, und plötzlich ist da das Meer. Tuléar selbst ist eine staubige Hafenstadt. Die schönen Orte liegen nördlich und südlich davon an der Küste.",
+  "abschnitte": [
+   [
+    "Ifaty und Mangily",
+    "Nördlich von Tuléar reihen sich Fischerdörfer an einer Lagune hinter dem Riff. Die Vezo fahren jeden Morgen mit ihren Auslegerpirogen hinaus. Sie können mitfahren, zum Schnorcheln am Riff oder einfach zum Zusehen. Im Hinterland wächst Dornenwald mit Flaschenbaobabs und Pflanzen, die aussehen wie aus einer anderen Welt."
+   ],
+   [
+    "Anakao",
+    "Südlich der Stadt liegt Anakao, ein Fischerdorf mit weißem Strand. Eine Straße gibt es nicht, Sie kommen mit dem Boot von Tuléar. Vor der Küste liegt die kleine Insel Nosy Ve, auf der Rotschwanz-Tropikvögel brüten."
+   ],
+   [
+    "Gut zu wissen",
+    "Die Küste ist ein guter Ort, um am Ende einer langen Rundreise ein paar Tage zu bleiben. Im Südwinter ziehen auch hier Buckelwale vorbei. Von Tuléar fliegen Sie in etwa einer Stunde zurück nach Antananarivo, sofern der Flug pünktlich ist."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Südwestküste, Kanal von Mosambik"
+   ],
+   [
+    "Beste Zeit",
+    "ganzjährig trocken, am angenehmsten von April bis Oktober"
+   ],
+   [
+    "Zeit vor Ort",
+    "3 bis 5 Nächte"
+   ]
+  ],
+  "reisen": [
+   "ifaty-riff",
+   "rn7-und-anakao",
+   "tiefer-sueden",
+   "madaschleife",
+   "sued-madagaskar"
+  ]
+ },
+ {
+  "slug": "morondava",
+  "name": "Morondava und Kirindy",
+  "region": "Westen",
+  "bild": "/bilder/2-west-1.jpeg",
+  "bild_alt": "Die Allee der Baobabs bei Morondava",
+  "titel": "Morondava: Allee der Baobabs und der Kirindy-Wald",
+  "description": "Morondava an der Westküste: Allee der Baobabs bei Sonnenuntergang, Baobabs der Liebe und der Kirindy-Wald mit Sifakas und Fossa. Anreise, Zeit und Tipps.",
+  "kurz": "Die Allee der Baobabs, die Baobabs der Liebe und der Trockenwald von Kirindy.",
+  "lead": "Morondava ist eine kleine Stadt am Kanal von Mosambik. Berühmt ist sie wegen einer Sandpiste ein paar Kilometer nördlich, an der riesige Baobabs stehen wie Säulen.",
+  "abschnitte": [
+   [
+    "Die Allee der Baobabs",
+    "Die Bäume sind Grandidier-Baobabs, die größten der sechs Arten, die nur auf Madagaskar wachsen. Zum Sonnenuntergang füllt sich die Allee mit Fotografen, Kindern aus den Dörfern und Zebukarren. Bleiben Sie nach Sonnenuntergang noch, wenn die meisten weg sind: Dann wird der Himmel hinter den Stämmen rot und violett. Ganz in der Nähe stehen die Baobabs der Liebe, zwei Stämme, die sich umeinander gewunden haben."
+   ],
+   [
+    "Kirindy",
+    "Nördlich von Morondava liegt der Kirindy-Wald, ein Trockenwald, der im Winter fast alle Blätter verliert. Hier leben Larvensifakas und Rotstirnmakis. Kirindy ist einer der besten Orte, um die Fossa zu sehen, das größte Raubtier der Insel. Nachts suchen Sie mit der Lampe nach Mausmakis, darunter der kleinste Primat der Welt."
+   ],
+   [
+    "Gut zu wissen",
+    "Von Antananarivo fliegen Sie nach Morondava oder fahren mindestens einen langen Tag. Die Pisten in den Westen sind in der Regenzeit oft unpassierbar. Morondava ist auch der Ausgangspunkt für die Tsingy de Bemaraha."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Westküste"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "2 bis 3 Nächte, mit Kirindy"
+   ]
+  ],
+  "reisen": [
+   "allee-der-baobabs",
+   "kirindy",
+   "west-madagaskar",
+   "madaschleife",
+   "lemuren-naturreise"
+  ]
+ },
+ {
+  "slug": "tsingy-de-bemaraha",
+  "name": "Tsingy de Bemaraha",
+  "region": "Westen",
+  "bild": "/bilder/frei-bemaraha.jpg",
+  "bild_alt": "Die Kalknadeln der Tsingy de Bemaraha",
+  "titel": "Tsingy de Bemaraha: Steinnadeln, Hängebrücken und der Manambolo",
+  "description": "Die Tsingy de Bemaraha sind UNESCO-Welterbe: Kalknadeln, Hängebrücken und Klettersteige, die Manambolo-Schlucht und die Flussfahrt auf dem Tsiribihina. Saison und Anreise.",
+  "kurz": "Ein Wald aus Kalknadeln im Westen, nur in der Trockenzeit erreichbar.",
+  "lead": "Die Tsingy sehen aus, als hätte jemand Tausende Messer in den Boden gesteckt. Das Wort heißt ungefähr „wo man nicht barfuß gehen kann“. Zwischen den Nadeln führen Pfade, Leitern und Hängebrücken hindurch.",
+  "abschnitte": [
+   [
+    "Grand und Petit Tsingy",
+    "Der Nationalpark ist UNESCO-Welterbe und liegt bei dem Dorf Bekopaka. Die Petit Tsingy sind leichter zu erreichen und schon sehr eindrucksvoll. Für die Grand Tsingy legen Sie einen Klettergurt an und hängen sich an Stahlseile, über Leitern geht es nach oben und über schwankende Brücken zwischen den Spitzen. Schwindelfrei sollten Sie sein, klettern müssen Sie nicht können."
+   ],
+   [
+    "Der Fluss",
+    "Bei Bekopaka schneidet der Manambolo eine Schlucht in den Kalk. Mit der Piroge fahren Sie zu Höhlen und alten Gräbern in der Felswand. Viele Reisende kommen auf dem Wasserweg: drei Tage auf dem Tsiribihina flussabwärts, mit Nächten auf Sandbänken unter dem Sternenhimmel, und dann weiter über die Piste nach Norden."
+   ],
+   [
+    "Gut zu wissen",
+    "Die Pisten nach Bekopaka sind in der Regenzeit unpassierbar. Der Park ist ungefähr von Mitte April bis Mitte November geöffnet, die Grand Tsingy meist ab Juni. Von Morondava aus brauchen Sie einen vollen Tag über die Piste, mit Fähren über zwei Flüsse."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Westen, nördlich von Morondava"
+   ],
+   [
+    "Beste Zeit",
+    "Juni bis Oktober"
+   ],
+   [
+    "Zeit vor Ort",
+    "2 Nächte, mit Anfahrt 4 bis 6 Tage"
+   ]
+  ],
+  "reisen": [
+   "tsingy-und-fluss",
+   "tsiribihina",
+   "west-madagaskar"
+  ]
+ },
+ {
+  "slug": "sainte-marie",
+  "name": "Sainte-Marie",
+  "region": "Osten",
+  "bild": "/bilder/7.jpg",
+  "bild_alt": "Palmenstrand auf Sainte-Marie",
+  "titel": "Sainte-Marie: Buckelwale, Piratenfriedhof und Île aux Nattes",
+  "description": "Sainte-Marie vor der Ostküste Madagaskars: Buckelwale von Juli bis September, Palmenstrände, der Piratenfriedhof und die Île aux Nattes. Anreise und beste Zeit.",
+  "kurz": "Die Insel der Buckelwale vor der Ostküste, mit Palmenstränden und Piratengeschichte.",
+  "lead": "Sainte-Marie ist lang und schmal und liegt vor der Ostküste im Indischen Ozean. Im Südwinter kommen die Buckelwale in den Kanal zwischen Insel und Festland, um ihre Jungen zur Welt zu bringen.",
+  "abschnitte": [
+   [
+    "Die Wale",
+    "Von Juli bis September sind die Chancen am besten, oft kommen die ersten schon im Juni. Kleine Boote fahren morgens hinaus, und die Wale sind manchmal so nah, dass Sie sie atmen hören. Die Bootsführer halten Abstand, das ist hier Regel. Mit etwas Glück sehen Sie eine Mutter mit ihrem Kalb oder einen Wal, der aus dem Wasser springt."
+   ],
+   [
+    "Die Insel",
+    "Im 17. und 18. Jahrhundert war Sainte-Marie ein Versteck für Piraten. Bei Ambodifotatra liegt der Piratenfriedhof auf einem Hügel über der Bucht. Ganz im Süden setzen Sie mit der Piroge auf die Île aux Nattes über, eine kleine Insel ohne Autos, mit Pfaden durch Palmen und Dörfer."
+   ],
+   [
+    "Gut zu wissen",
+    "An der Ostküste regnet es zu jeder Jahreszeit, rechnen Sie auch im Winter mit Schauern. Sie fliegen von Antananarivo nach Sainte-Marie oder kommen mit dem Boot vom Festland, die Überfahrt kann bei Wind rau sein."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Ostküste, Indischer Ozean"
+   ],
+   [
+    "Beste Zeit",
+    "Juli bis September für Wale, September bis November am trockensten"
+   ],
+   [
+    "Zeit vor Ort",
+    "3 bis 4 Nächte"
+   ]
+  ],
+  "reisen": [
+   "sainte-marie-wale",
+   "osten-und-sainte-marie"
+  ]
+ },
+ {
+  "slug": "manakara",
+  "name": "Manakara",
+  "region": "Osten",
+  "bild": "/bilder/frei-manakara-fluss.jpg",
+  "bild_alt": "Der Fluss bei Manakara",
+  "titel": "Manakara: der Zug von Fianarantsoa und der Pangalanes-Kanal",
+  "description": "Manakara an der Ostküste: Endstation der Bahnlinie aus Fianarantsoa, Pangalanes-Kanal, Pirogenfahrten und die Wellen des Indischen Ozeans. Was Sie wissen sollten.",
+  "kurz": "Endstation der Bahn aus dem Hochland, zwischen Kanal und Ozean.",
+  "lead": "Wer in Manakara ankommt, hat meist eine lange Zugfahrt hinter sich. Die Stadt liegt dort, wo der Pangalanes-Kanal und der Indische Ozean nur durch einen schmalen Streifen Land getrennt sind.",
+  "abschnitte": [
+   [
+    "Die Bahn",
+    "Die Strecke von Fianarantsoa nach Manakara wurde in der Kolonialzeit gebaut. Der Zug hält an kleinen Bahnhöfen, an denen Frauen Bananen, Krabben und Gebäck ans Fenster reichen. Für viele Dörfer an der Strecke ist er die einzige Verbindung zur Welt. Verspätungen von Stunden sind normal, nehmen Sie Geduld mit."
+   ],
+   [
+    "Kanal und Küste",
+    "Der Pangalanes-Kanal zieht sich über Hunderte Kilometer an der Ostküste entlang. Bei Manakara fahren Sie mit der Piroge an Fischern, Mangroven und Dörfern vorbei. Das Meer ist wild, mit hohen Wellen und starker Strömung. Zum Baden ist es nicht geeignet, zum Zuschauen umso mehr."
+   ],
+   [
+    "Gut zu wissen",
+    "Die Gegend ist feucht und grün, in der Regenzeit regnet es viel. Von November bis Januar ist Litschi-Zeit, dann liegen die Früchte bündelweise am Straßenrand."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Südostküste"
+   ],
+   [
+    "Beste Zeit",
+    "September bis Dezember"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 bis 2 Nächte"
+   ]
+  ],
+  "reisen": [
+   "zug-nach-manakara"
+  ]
+ },
+ {
+  "slug": "nosy-be",
+  "name": "Nosy Be",
+  "region": "Norden",
+  "bild": "/bilder/slider2-3.jpg",
+  "bild_alt": "Strand auf Nosy Be",
+  "titel": "Nosy Be: Inseln, Lokobe und Schnorcheln im Nordwesten",
+  "description": "Nosy Be im Nordwesten Madagaskars: Lokobe-Wald, Ylang-Ylang, Nosy Komba, Tanikely und die Sandbank von Nosy Iranja. Beste Reisezeit und Ausflüge.",
+  "kurz": "Die Insel der Düfte im Nordwesten, mit Lokobe, Nosy Komba und Nosy Iranja.",
+  "lead": "Nosy Be ist die bekannteste Badeinsel Madagaskars. Wer nur zum Liegen kommt, verpasst viel: Rundherum liegen kleinere Inseln, Riffe und ein letzter Rest Urwald.",
+  "abschnitte": [
+   [
+    "Die Insel",
+    "Auf Nosy Be wächst Ylang-Ylang, aus dessen Blüten ein Öl für Parfüm gewonnen wird. In den Destillerien riecht es süß und schwer. Im Süden liegt Lokobe, der letzte ursprüngliche Wald der Insel. Sie erreichen ihn mit der Piroge und sehen dort Mohrenmakis, Pantherchamäleons und kleine Boas."
+   ],
+   [
+    "Die Inseln rundherum",
+    "Auf Nosy Komba kommen die Mohrenmakis bis ins Dorf, und die Frauen verkaufen bestickte Tischdecken. Tanikely ist ein Meeresschutzgebiet, beim Schnorcheln schwimmen Sie mit Schildkröten. Nosy Iranja besteht aus zwei Inseln, die bei Ebbe durch eine weiße Sandbank verbunden sind."
+   ],
+   [
+    "Gut zu wissen",
+    "Nosy Be ist am schönsten zwischen Mai und Oktober. Sie fliegen von Antananarivo oder direkt aus Europa mit Umstieg. Für die Ausflüge brauchen Sie ruhiges Meer, planen Sie einen Tag Reserve ein."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Nordwesten"
+   ],
+   [
+    "Beste Zeit",
+    "Mai bis Oktober"
+   ],
+   [
+    "Zeit vor Ort",
+    "4 bis 7 Nächte"
+   ]
+  ],
+  "reisen": [
+   "nosy-be",
+   "nosy-komba-tanikely",
+   "nosy-iranja",
+   "hochzeitsreise",
+   "nord-madagaskar"
+  ]
+ },
+ {
+  "slug": "diego-suarez",
+  "name": "Diego Suarez",
+  "region": "Norden",
+  "bild": "/bilder/01-133.jpg",
+  "bild_alt": "Das Smaragdmeer bei Diego Suarez",
+  "titel": "Diego Suarez: Smaragdmeer, Tsingy Rouges und Montagne d’Ambre",
+  "description": "Diego Suarez (Antsiranana) im Norden Madagaskars: Smaragdmeer, Tsingy Rouges, Bergwald der Montagne d’Ambre und das Ankarana-Massiv. Ausflüge und beste Zeit.",
+  "kurz": "Eine große Bucht im Norden, von der aus Sie Wald, Tsingy und Lagunen erreichen.",
+  "lead": "Diego Suarez, auf Madagassisch Antsiranana, liegt an einer der größten Buchten der Welt. Die Stadt selbst ist ruhig, mit alten Kolonialhäusern. Interessant ist sie wegen der Orte, die Sie von hier an einem Tag erreichen.",
+  "abschnitte": [
+   [
+    "Meer und Lagunen",
+    "Hinter der Bucht liegt das Smaragdmeer, eine flache Lagune in allen Grüntönen mit kleinen weißen Inseln. Sie fahren mit dem Boot hinaus und essen mittags am Strand. An der Küste östlich der Stadt liegen drei Buchten nebeneinander, gut für einen Nachmittag."
+   ],
+   [
+    "Wald und Stein",
+    "Südlich der Stadt erhebt sich die Montagne d’Ambre, ein Bergwald mit Wasserfällen und Kraterseen. Dort leben Kronenmakis und einige der kleinsten Chamäleons der Welt. Die Tsingy Rouges sind rote Nadeln aus Sandstein und Laterit, geformt von Regen. Weiter südlich liegt das Kalkmassiv Ankarana mit Tsingy, Höhlen und Kronenmakis."
+   ],
+   [
+    "Gut zu wissen",
+    "Von etwa Mai bis September weht hier ein starker Wind, der Varatraza. Für die Bootstour ist der Vormittag ruhiger. Der Norden ist von April bis November gut zu bereisen. Viele kombinieren Diego mit einigen Tagen auf Nosy Be."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Nordspitze"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "3 bis 4 Nächte"
+   ]
+  ],
+  "reisen": [
+   "nord-madagaskar",
+   "montagne-d-ambre",
+   "tsingy-rouges",
+   "smaragdmeer",
+   "grosse-rundreise"
+  ]
+ },
+ {
+  "slug": "fort-dauphin",
+  "name": "Fort-Dauphin und Berenty",
+  "region": "Süden",
+  "bild": "/bilder/frei-berenty-kattas.jpg",
+  "bild_alt": "Kattas im Reservat Berenty",
+  "titel": "Fort-Dauphin und Berenty: tanzende Sifakas und Buchten",
+  "description": "Fort-Dauphin (Taolagnaro) im Südosten: Berge, Buchten und das Reservat Berenty mit tanzenden Sifakas, Kattas und Dornenwald. Anreise und Tipps.",
+  "kurz": "Berge, Buchten und das Reservat mit den tanzenden Sifakas.",
+  "lead": "In Fort-Dauphin treffen grüne Berge auf das Meer. Ein paar Stunden westlich ist alles trocken und voller Dornenwald. Einen solchen Wechsel auf so kurzer Strecke gibt es sonst kaum in Madagaskar.",
+  "abschnitte": [
+   [
+    "Berenty",
+    "Das private Reservat liegt im Tal des Mandrare, umgeben von Sisalfeldern. Der Galeriewald am Fluss ist ein Zuhause für Kattas, Braune Makis und Larvensifakas. Wenn die Sifakas über offenen Boden müssen, hüpfen sie seitwärts auf den Hinterbeinen, es sieht aus wie ein Tanz. Direkt daneben beginnt der Dornenwald mit seinen bizarren Pflanzen."
+   ],
+   [
+    "Die Küste",
+    "Rund um Fort-Dauphin liegen Buchten zwischen Bergen, Strände wie Libanona und weiter nördlich Lokaro, das Sie mit dem Boot oder zu Fuß erreichen. Das Meer ist hier oft rau."
+   ],
+   [
+    "Gut zu wissen",
+    "Fort-Dauphin erreichen Sie praktisch nur mit dem Flugzeug. Die Fahrt nach Berenty dauert einige Stunden über eine schlechte Straße. Planen Sie dort mindestens eine Nacht, damit Sie morgens und abends in den Wald können."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Südostspitze"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "3 bis 4 Nächte"
+   ]
+  ],
+  "reisen": [
+   "fort-dauphin-berenty",
+   "tiefer-sueden"
+  ]
+ },
+ {
+  "slug": "mahajanga",
+  "name": "Mahajanga und Ankarafantsika",
+  "region": "Norden",
+  "bild": "/bilder/frei-cirque-rouge.jpg",
+  "bild_alt": "Der Cirque Rouge bei Mahajanga",
+  "titel": "Mahajanga: Cirque Rouge und der Ankarafantsika-Nationalpark",
+  "description": "Mahajanga im Nordwesten: Strandpromenade, Sonnenuntergänge, der rote Cirque und der Trockenwald von Ankarafantsika mit Sifakas und vielen Vögeln.",
+  "kurz": "Eine Hafenstadt am Kanal von Mosambik und ein Trockenwald voller Vögel.",
+  "lead": "Mahajanga ist die Stadt, in die Madagassen selbst gern in die Ferien fahren. Am Abend füllt sich die Promenade, und die Sonne geht über dem Wasser unter.",
+  "abschnitte": [
+   [
+    "Die Stadt",
+    "Mahajanga war lange ein Handelshafen, Händler aus Arabien, Indien und von den Komoren haben ihre Spuren hinterlassen. Mitten in der Stadt steht ein riesiger Baobab auf einem Platz. Etwas außerhalb liegt der Cirque Rouge, ein Kessel aus roten, weißen und violetten Erdnadeln, am schönsten am späten Nachmittag."
+   ],
+   [
+    "Ankarafantsika",
+    "Ein paar Stunden landeinwärts liegt der Nationalpark Ankarafantsika, ein Trockenwald um den See Ravelobe. Hier leben Coquerel-Sifakas, Mausmakis und eine große Zahl von Vögeln, darunter mehrere Vangas, die es nur auf Madagaskar gibt. Im See leben Krokodile."
+   ],
+   [
+    "Gut zu wissen",
+    "Mahajanga ist das ganze Jahr warm, in der Regenzeit auch schwül. Sie fliegen von Antananarivo oder fahren einen langen Tag über die RN4. Für Ankarafantsika lohnt sich eine Nacht im Park, wegen der Nachtwanderung."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Nordwestküste"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "3 bis 4 Nächte"
+   ]
+  ],
+  "reisen": [
+   "mahajanga-ankarafantsika"
+  ]
+ },
+ {
+  "slug": "masoala",
+  "name": "Masoala",
+  "region": "Osten",
+  "bild": "/bilder/frei-masoala-strand.jpg",
+  "bild_alt": "Strand am Regenwald von Masoala",
+  "titel": "Masoala: Regenwald am Meer, rote Varis und Nosy Mangabe",
+  "description": "Die Halbinsel Masoala im Nordosten: Regenwald bis an den Strand, rote Varis, Blattschwanzgeckos und die Insel Nosy Mangabe. Anreise, Regen und beste Zeit.",
+  "kurz": "Wo der Regenwald bis an den Strand reicht, im abgelegenen Nordosten.",
+  "lead": "Masoala ist einer der abgelegensten Orte, die wir anbieten. Es gibt keine Straße. Sie kommen mit dem Flugzeug nach Maroantsetra und von dort mit dem Boot über die Bucht.",
+  "abschnitte": [
+   [
+    "Wald und Meer",
+    "Auf der Halbinsel wächst Regenwald bis an den Sand, und vor der Küste liegen Korallen. Morgens gehen Sie mit dem Guide in den Wald, nachmittags schnorcheln Sie. Masoala ist der einzige Ort, an dem der Rote Vari lebt, ein großer Lemur mit rotem Fell und schwarzem Gesicht."
+   ],
+   [
+    "Nosy Mangabe",
+    "In der Bucht von Antongil liegt die Insel Nosy Mangabe, ein Schutzgebiet aus Regenwald. Dort sehen Sie Blattschwanzgeckos, Weißkopfmakis und, mit viel Glück in der Nacht, das Fingertier. Zwischen Juli und September kommen auch hier Buckelwale in die Bucht."
+   ],
+   [
+    "Gut zu wissen",
+    "Masoala ist einer der regenreichsten Orte Madagaskars. Am besten reisen Sie zwischen September und Dezember. Die Lodges sind einfach, liegen aber direkt am Wald. Die Bootsfahrt kann bei Wellengang ruppig sein."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Nordosten, Bucht von Antongil"
+   ],
+   [
+    "Beste Zeit",
+    "September bis Dezember"
+   ],
+   [
+    "Zeit vor Ort",
+    "4 bis 5 Nächte"
+   ]
+  ],
+  "reisen": [
+   "masoala"
+  ]
+ },
+ {
+  "slug": "makay",
+  "name": "Makay",
+  "region": "Westen",
+  "bild": "/bilder/9-scaled.jpg",
+  "bild_alt": "Canyons im Makay-Massiv",
+  "titel": "Makay: Trekking durch ein Labyrinth aus Canyons",
+  "description": "Das Makay-Massiv im Westen Madagaskars ist nur zu Fuß erreichbar: Canyons, Flüsse, Zeltlager und kaum andere Menschen. Was Sie für die Expedition wissen müssen.",
+  "kurz": "Ein Labyrinth aus Canyons, nur zu Fuß und mit Zelt erreichbar.",
+  "lead": "Das Makay ist für Madagaskar, was weiße Flecken früher auf Landkarten waren. Ein Massiv aus Sandstein, durchzogen von Schluchten, in die kaum jemand kommt. Forscher finden dort bis heute Arten, die vorher niemand beschrieben hatte.",
+  "abschnitte": [
+   [
+    "Unterwegs",
+    "Sie gehen jeden Tag mehrere Stunden, oft im Flussbett, manchmal bis zu den Knien im Wasser. Träger und Köche begleiten Sie, abends wird das Lager auf einer Sandbank aufgebaut. In den Canyons wachsen Palmen und Farne, und an den Wänden finden sich alte Felsmalereien."
+   ],
+   [
+    "Für wen",
+    "Für eine Makay-Expedition sollten Sie gut zu Fuß sein und Freude daran haben, zehn Tage ohne Strom, Dusche und Netz zu leben. Dafür sind Sie an einem Ort, den sehr wenige Menschen je gesehen haben."
+   ],
+   [
+    "Gut zu wissen",
+    "Das Makay ist nur in der Trockenzeit begehbar, in der Regenzeit steigen die Flüsse schnell. Die Anfahrt über Pisten dauert allein mehrere Tage. Wir planen diese Reise immer individuell."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Westen, zwischen Isalo und Morondava"
+   ],
+   [
+    "Beste Zeit",
+    "Mai bis Oktober"
+   ],
+   [
+    "Zeit vor Ort",
+    "etwa 10 Tage Trekking"
+   ]
+  ],
+  "reisen": [
+   "makay-sued-nach-nord"
+  ]
+ }
+]
