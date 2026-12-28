@@ -1029,5 +1029,179 @@
   ],
   "lead": "Ein paar Tage Regenwald mit dem Gesang der Indris, dann Zeit für zwei auf einer kleinen Insel im Mitsio-Archipel.",
   "region": "Osten und Nosy Be"
+ },
+ "vogelreise": {
+  "titel": "Vogelreise",
+  "dauer": "16 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-tropikvogel-nosy-ve.jpg",
+  "galerie": [
+   [
+    "frei-tropikvogel-nosy-ve.jpg",
+    "Rotschwanz-Tropikvogel am Nest auf Nosy Ve."
+   ],
+   [
+    "frei-langschwanz-erdracke.jpg",
+    "Langschwanz-Erdracke im Dornenwald bei Mangily."
+   ],
+   [
+    "frei-stelzenrallen-ifaty.jpg",
+    "Stelzenrallen im Dornenwald bei Ifaty."
+   ],
+   [
+    "frei-blaukopf-erdracke.jpg",
+    "Blaukopf-Erdracke in Ranomafana."
+   ],
+   [
+    "frei-blauseidenkuckuck.jpg",
+    "Blauseidenkuckuck in Andasibe."
+   ],
+   [
+    "frei-verreaux-seidenkuckuck.jpg",
+    "Verreaux-Seidenkuckuck im Südwesten."
+   ],
+   [
+    "frei-dornenwald-ifaty.jpg",
+    "Dornenwald bei Ifaty."
+   ],
+   [
+    "frei-isalo-massiv.jpg",
+    "Das Isalo-Massiv."
+   ],
+   [
+    "frei-anakao.jpg",
+    "Anakao."
+   ]
+  ],
+  "woerter": [
+   "vogel",
+   "vögel",
+   "vogelbeobachtung",
+   "erdracke",
+   "vanga",
+   "seidenkuckuck"
+  ],
+  "lead": "Erdracken im Regenwald und Tropikvögel auf Nosy Ve: eine Reise, auf der jeder Tag früh beginnt.",
+  "region": "Osten, Hochland und Süden"
+ },
+ "orchideenreise": {
+  "titel": "Orchideenreise",
+  "dauer": "14 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-oeonia-andasibe.jpg",
+  "galerie": [
+   [
+    "frei-oeonia-andasibe.jpg",
+    "Oeonia oncidiflora in Andasibe-Mantadia."
+   ],
+   [
+    "frei-kometen-orchidee.jpg",
+    "Kometen-Orchidee im Arboretum von Analamazaotra."
+   ],
+   [
+    "frei-gastrorchis.jpg",
+    "Gastrorchis pulchra in Andasibe-Mantadia."
+   ],
+   [
+    "frei-aerangis-perinet.jpg",
+    "Eine Aerangis im Reservat Analamazaotra."
+   ],
+   [
+    "frei-aerangis-ellisii.jpg",
+    "Aerangis ellisii im Hochland."
+   ],
+   [
+    "frei-cynorkis-gibbosa.jpg",
+    "Cynorkis gibbosa, eine Erdorchidee des Hochlands."
+   ],
+   [
+    "frei-pachypodium-brevicaule.jpg",
+    "Pachypodium brevicaule."
+   ],
+   [
+    "frei-palmarium-kannenpflanze.jpg",
+    "Kannenpflanze im Palmarium."
+   ],
+   [
+    "frei-palmarium-orchidee.jpg",
+    "Orchideenknospen im Palmarium."
+   ],
+   [
+    "frei-mantadia.jpg",
+    "Regenwald in Mantadia."
+   ],
+   [
+    "frei-ranomafana-nebel.jpg",
+    "Nebel über Ranomafana."
+   ]
+  ],
+  "woerter": [
+   "orchidee",
+   "orchideen",
+   "botanik",
+   "pflanzenwelt"
+  ],
+  "lead": "Zwei Wochen im Regenwald und im Hochland, genau dann, wenn die meisten Orchideen Madagaskars blühen.",
+  "region": "Osten und Hochland"
+ },
+ "chamaeleon-reise": {
+  "titel": "Chamäleon-Reise",
+  "dauer": "13 Tage",
+  "art": "rund",
+  "bild": "/bilder/frei-pantherchamaeleon.jpg",
+  "galerie": [
+   [
+    "frei-pantherchamaeleon.jpg",
+    "Pantherchamäleon im Lokobe-Wald."
+   ],
+   [
+    "frei-parson-chamaeleon.jpg",
+    "Parson-Chamäleon, Weibchen, in Andasibe."
+   ],
+   [
+    "frei-calumma-nasutum.jpg",
+    "Calumma nasutum in Andasibe."
+   ],
+   [
+    "frei-brookesia-tuberculata.jpg",
+    "Brookesia tuberculata auf einem Finger, Montagne d’Ambre."
+   ],
+   [
+    "frei-brookesia-minima.jpg",
+    "Brookesia minima im Lokobe-Wald."
+   ],
+   [
+    "frei-henkel-gecko.jpg",
+    "Henkels Blattschwanzgecko, Lokobe."
+   ],
+   [
+    "frei-goldfroeschchen.jpg",
+    "Goldfröschchen in Torotorofotsy."
+   ],
+   [
+    "frei-ankarana-tsingy.jpg",
+    "Tsingy von Ankarana."
+   ],
+   [
+    "frei-montagne-d-ambre.jpg",
+    "Wasserfall an der Montagne d’Ambre."
+   ],
+   [
+    "frei-ranomafana-gecko.jpg",
+    "Blattschwanzgecko der Art Uroplatus phantasticus."
+   ]
+  ],
+  "woerter": [
+   "chamäleon",
+   "chamäleons",
+   "reptil",
+   "reptilien",
+   "gecko",
+   "frosch",
+   "frösche",
+   "nachtwanderung"
+  ],
+  "lead": "Vom großen Parson-Chamäleon in Andasibe bis zum Zwergchamäleon auf Nosy Be: eine Reise für alle, die abends mit der Stirnlampe in den Wald wollen.",
+  "region": "Osten und Norden"
  }
 }

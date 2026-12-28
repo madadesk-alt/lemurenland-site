@@ -4,6 +4,9 @@ import re
 
 # Pfad-Kürzel: (deutscher Titel, englischer Titel)
 REISEN = {
+    "chamaeleon-reise": ("Chamäleon-Reise Madagaskar: 13 Tage Reptilien und Frösche", "Madagascar chameleon tour: 13 days of reptiles and frogs"),
+    "orchideenreise": ("Orchideenreise Madagaskar: 14 Tage Regenwald und Hochland", "Madagascar orchid tour: 14 days of rainforest and highlands"),
+    "vogelreise": ("Vogelreise Madagaskar: 16 Tage Vogelbeobachtung", "Madagascar birding tour: 16 days of birdwatching"),
     "allee-der-baobabs": ("Allee der Baobabs: Tagesausflug ab Morondava", "Avenue of the Baobabs: day trip from Morondava"),
     "ambohimanga": ("Ambohimanga: Tagesausflug zum Königshügel", "Ambohimanga: day trip to the royal hill"),
     "ampefy-itasy": ("Ampefy und Itasy-See: Tagesausflug ab Tana", "Ampefy and Lake Itasy: day trip from Tana"),
