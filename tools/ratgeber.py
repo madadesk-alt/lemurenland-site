@@ -42,6 +42,13 @@ CSS = """<style>
 .rg-cta a{background:#E47B02;color:#1F2933;padding:14px 24px;border-radius:3px;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
 .rg-weitere{margin:40px 0 72px}.rg-weitere h2{font-size:22px}
 main.w>h1:first-child{margin-top:56px}
+.rg-pillen{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px;padding:4px 0 10px}
+@media(max-width:700px){.rg-pillen{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;margin-right:-20px;padding-right:20px}}
+.rg-pillen a{flex:0 0 auto;padding:8px 14px;border:1px solid #CBD2D9;border-radius:999px;background:#fff;color:#1F2933;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.rg-pillen a:hover{border-color:#E47B02;color:#E47B02}
+.rg-pillen a.aktiv{background:#1F2933;border-color:#1F2933;color:#fff}
+.rg-pillen a.extra{border-style:dashed}
+.rg-gruppe{scroll-margin-top:24px}
 </style>
 """
 
@@ -59,6 +66,25 @@ def _laden(content, front_matter, en):
 def _karte(a):
     return (f'<li><a href="{PFAD}{a["slug"]}/"><b>{html.escape(a["title"])}</b>'
             f'<span>{html.escape(a.get("summary", ""))}</span><em>{{lesen}}</em></a></li>')
+
+
+def _anker(k):
+    k = k.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    return re.sub(r"[^a-z0-9]+", "-", k).strip("-")
+
+
+EXTRA = {"de": [("FAQ", PFAD + "faq/"), ("Reiseführer", "/reisefuehrer/"), ("Reisezeit", "/reisezeit/")],
+         "en": [("FAQ", PFAD + "faq/"), ("Travel guide", "/reisefuehrer/"), ("When to go", "/reisezeit/")]}
+
+
+def _pillen(t, sp, aktiv=None, auf_index=False):
+    teile = []
+    for k in t["reihenfolge"]:
+        ziel = f"#{_anker(k)}" if auf_index else f"{PFAD}#{_anker(k)}"
+        teile.append(f'<a href="{ziel}"{" class=\"aktiv\"" if k == aktiv else ""}>{html.escape(k)}</a>')
+    for name, ziel in EXTRA[sp]:
+        teile.append(f'<a class="extra" href="{ziel}">{html.escape(name)}</a>')
+    return f'<nav class="rg-pillen" aria-label="{t["titel"]}">{"".join(teile)}</nav>'
 
 
 def seiten(content, seite, md, front_matter, en=False):
@@ -85,7 +111,7 @@ def seiten(content, seite, md, front_matter, en=False):
         weitere = (gleiche + andere)[:3]
         vor = (f'<section class="artikel-hero ohne"><div class="w"><p><a href="{PFAD}">{t["titel"]}</a> · '
                f'{html.escape(a.get("kategorie", ""))} · {STAND[sp]}</p><h1>{html.escape(a["title"])}</h1></div></section>')
-        inhalt = (CSS + f'<article class="artikel text"><p class="rg-lead">{html.escape(a.get("summary", ""))}</p>'
+        inhalt = (CSS + _pillen(t, sp, a.get("kategorie")) + f'<article class="artikel text"><p class="rg-lead">{html.escape(a.get("summary", ""))}</p>'
                   f'{md(haupt)}{quellen_html}</article>{cta}'
                   f'<section class="rg-weitere"><h2>{t["weitere"]}</h2><ul class="rg-liste">{"".join(karte(x) for x in weitere)}</ul></section>')
         s = seite(a["title"], inhalt, vor=vor)
@@ -97,8 +123,8 @@ def seiten(content, seite, md, front_matter, en=False):
     for k in t["reihenfolge"]:
         teil = [a for a in artikel if a.get("kategorie") == k]
         if teil:
-            gruppen += f'<section class="rg-gruppe"><h2>{html.escape(k)}</h2><ul class="rg-liste">{"".join(karte(a) for a in teil)}</ul></section>'
-    s = seite(t["titel"], CSS + f'<h1 style="margin-top:56px">{t["titel"]}</h1><p class="rg-intro">{t["intro"]}</p>{gruppen}{cta}')
+            gruppen += f'<section class="rg-gruppe" id="{_anker(k)}"><h2>{html.escape(k)}</h2><ul class="rg-liste">{"".join(karte(a) for a in teil)}</ul></section>'
+    s = seite(t["titel"], CSS + f'<h1 style="margin-top:56px">{t["titel"]}</h1><p class="rg-intro">{t["intro"]}</p>{_pillen(t, sp, auf_index=True)}{gruppen}{cta}')
     s = s.replace("</title>", f'</title>\n<meta name="description" content="{html.escape(t["intro"][:150], quote=True)}">', 1)
     out[PFAD] = s
     import faq
