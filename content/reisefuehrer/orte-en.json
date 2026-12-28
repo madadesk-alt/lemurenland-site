@@ -1,0 +1,742 @@
+{
+ "antananarivo": {
+  "name": "Antananarivo",
+  "region": "Highlands",
+  "bild_alt": "View over the hills of Antananarivo",
+  "titel": "Antananarivo: a travel guide to Madagascar's capital",
+  "description": "Antananarivo, or Tana: the royal palace, markets, jacarandas by Lake Anosy and day trips to Ambohimanga. What is worth seeing and how much time to allow.",
+  "kurz": "The capital on twelve hills. You land here, and it deserves more than one night.",
+  "lead": "Almost every trip to Madagascar starts and ends in Antananarivo. Most visitors only see the city on the way from the airport to the hotel. That is a pity, because Tana, as everyone here calls it, has more to offer than traffic.",
+  "abschnitte": [
+   [
+    "A city on hills",
+    "Antananarivo sits at around 1,300 metres in the highlands. The old town climbs a hill by stairways and narrow lanes, and at the very top stands the Rova, the palace of the Merina queens. From there you look over the whole city, over rice fields between the districts and, on clear days, to the mountains on the horizon."
+   ],
+   [
+    "What to see",
+    "Down in Analakely there is a market every day, loud and crowded. In October and November the jacarandas around Lake Anosy turn purple, and the city looks freshly painted. An hour north lies Ambohimanga, the sacred hill of the kings and a UNESCO World Heritage Site. With a full day, drive west to Lake Itasy near Ampefy, with volcanic cones, geysers and a waterfall."
+   ],
+   [
+    "How much time",
+    "Allow one night at the start to arrive and one night at the end before your flight home. Domestic flights are often late, and the buffer means you won't miss your flight to Europe. One of those days works well for a walk through the city."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "Highlands, around 1,300 metres"
+   ],
+   [
+    "Best time",
+    "all year, most pleasant from April to November"
+   ],
+   [
+    "Time there",
+    "1 to 2 days"
+   ]
+  ]
+ },
+ "andasibe": {
+  "name": "Andasibe",
+  "region": "East",
+  "bild_alt": "Rainforest near Andasibe",
+  "titel": "Andasibe: indris, rainforest and night walks",
+  "description": "Andasibe-Mantadia is the rainforest closest to Antananarivo. Indris, sifakas and chameleons, the best time to go and how many nights are worth it.",
+  "kurz": "The rainforest of the indris, a few hours east of the capital.",
+  "lead": "When the indris call in the forest at Andasibe in the morning, everyone stops. It sounds like a mix of whale song and a siren, and it carries far across the valley. For many people this is the moment Madagascar really begins.",
+  "abschnitte": [
+   [
+    "The forest",
+    "Andasibe lies on the road from Antananarivo to the east coast. The national park has two parts: the smaller Analamazaotra, where indri families are used to people, and the wilder Mantadia with steeper trails. Around the edge there are several community reserves run by people from the villages."
+   ],
+   [
+    "What you see",
+    "Indris are the largest lemurs alive today. They live in families and sing mostly in the morning. In Mantadia you find diademed sifakas with their orange and gold fur. After dark you walk the forest edge with your guide: chameleons glow in the torchlight, frogs sit on the leaves, and with some luck you spot a mouse lemur."
+   ],
+   [
+    "Good to know",
+    "It rains in the rainforest even in the dry season. Bring a rain jacket and shoes with good grip, the trails are often slippery. Nights are cool. Two nights are enough for Analamazaotra, Mantadia and a night walk."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "East, on the road to the coast"
+   ],
+   [
+    "Best time",
+    "all year, driest from September to December"
+   ],
+   [
+    "Time there",
+    "2 nights"
+   ]
+  ]
+ },
+ "antsirabe": {
+  "name": "Antsirabe",
+  "region": "Highlands",
+  "bild_alt": "Lake Tritriva crater near Antsirabe",
+  "titel": "Antsirabe: rickshaws, craft workshops and Lake Tritriva",
+  "description": "Antsirabe in the highlands: spa town, pousse-pousse rickshaws, workshops and the crater lake Tritriva. What to do there and why it is the first stop on the RN7.",
+  "kurz": "The cool spa town in the highlands, first stop on the RN7 heading south.",
+  "lead": "Antsirabe is the city of the pousse-pousse. Hundreds of these rickshaws wait on street corners, pulled by men on foot. A ride down the wide avenues is part of the first day on the RN7 for many travellers.",
+  "abschnitte": [
+   [
+    "A town built on water",
+    "Norwegian missionaries founded Antsirabe in the 19th century because of its hot springs. The name roughly means \"the place with much salt\". The old thermal hotel and the broad streets still recall that time. The town sits higher than Antananarivo, and in July and August the nights get properly cold."
+   ],
+   [
+    "Workshops",
+    "A lot is made by hand in Antsirabe. You can watch bowls and spoons being made from zebu horn, or small bicycles and rickshaws taking shape from old tins and wire. The workshops are small, people are happy to chat, and buying is up to you."
+   ],
+   [
+    "Lake Tritriva",
+    "West of town, Lake Tritriva lies in an old volcanic crater. The water is deep green and the walls drop steeply. A path runs once around the rim, which takes about an hour. Locals tell a love story about the lake; ask your guide to tell it."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "Highlands, south of Antananarivo"
+   ],
+   [
+    "Best time",
+    "April to November, dress warmly at night"
+   ],
+   [
+    "Time there",
+    "1 to 2 nights"
+   ]
+  ]
+ },
+ "ambositra": {
+  "name": "Ambositra and the Zafimaniry",
+  "region": "Highlands",
+  "bild_alt": "Woodcarving in Ambositra",
+  "titel": "Ambositra: woodcarvers and the Zafimaniry villages",
+  "description": "Ambositra is the woodcarvers' town of Madagascar's highlands. From here you hike to the Zafimaniry villages, whose woodcraft is recognised by UNESCO.",
+  "kurz": "The woodcarvers' town and the starting point for the Zafimaniry.",
+  "lead": "Ambositra smells of freshly cut wood. Along the main street, carvers work on figures, boxes and marquetry pictures. Many people stop here for an hour. If you stay longer, you can hike into the mountains to the Zafimaniry.",
+  "abschnitte": [
+   [
+    "The town",
+    "Ambositra lies on the RN7 between Antsirabe and Fianarantsoa, in the heart of Betsileo country. In the workshops you see how marquetry is pieced together from woods of different colours. A good place to buy a souvenir that was really made here."
+   ],
+   [
+    "The Zafimaniry",
+    "East of town, the Zafimaniry live in villages you can only reach on foot. Their houses are built entirely of wood, without nails, and every door, window and beam is carved with geometric patterns. UNESCO has recognised this knowledge as intangible cultural heritage. The paths cross hills and valleys, and you sleep in simple lodgings in the village."
+   ],
+   [
+    "Good to know",
+    "For the Zafimaniry you need good shoes and a willingness to live simply for a few days. There is no electricity in the usual sense and no hotel showers. In return you see daily life in a mountain village that very few travellers ever experience."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "Highlands, on the RN7"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "a stop of a few hours, 3 to 4 days for the Zafimaniry"
+   ]
+  ]
+ },
+ "ranomafana": {
+  "name": "Ranomafana",
+  "region": "Highlands",
+  "bild_alt": "Mist over the rainforest of Ranomafana",
+  "titel": "Ranomafana: bamboo lemurs, geckos and hot springs",
+  "description": "Ranomafana is a mountain rainforest on the RN7: golden bamboo lemurs, leaf-tailed geckos, night walks and a thermal pool. Tips on trails, weather and length of stay.",
+  "kurz": "Mountain rainforest on the RN7, known for bamboo lemurs and leaf-tailed geckos.",
+  "lead": "Ranomafana means \"hot water\". The village really does have a thermal pool, but come for the forest. It grows on steep slopes above the Namorona river and is almost always wrapped in cloud.",
+  "abschnitte": [
+   [
+    "A park because of a lemur",
+    "The national park was created in the early 1990s after researchers found the golden bamboo lemur here, a species nobody had known before. Today the park is home to several kinds of bamboo lemur, as well as Milne-Edwards' sifakas and red-bellied lemurs."
+   ],
+   [
+    "In the forest",
+    "The trails are steep, with many steps of earth and roots. Guides usually know where the lemur groups are, and spotters in the forest keep each other informed. In the evening a walk with a torch is worth it: leaf-tailed geckos sit on the bark so well camouflaged that you can stand right in front of one and still not see it."
+   ],
+   [
+    "Good to know",
+    "It rains often here, even outside the rainy season. Long trousers with socks pulled over them keep leeches off in the wet months. After a long day in the forest, the warm pool in the village feels good."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "eastern edge of the highlands, on the RN7"
+   ],
+   [
+    "Best time",
+    "September to December, possible all year"
+   ],
+   [
+    "Time there",
+    "2 nights"
+   ]
+  ]
+ },
+ "fianarantsoa": {
+  "name": "Fianarantsoa",
+  "region": "Highlands",
+  "bild_alt": "The upper town of Fianarantsoa",
+  "titel": "Fianarantsoa: old town, vineyards and the train to the coast",
+  "description": "Fianarantsoa is the capital of the Betsileo: an old upper town, rice terraces, wine and the station for the railway to Manakara. What is worth it and for how long.",
+  "kurz": "The Betsileo city, with its old upper town, vineyards and the train to Manakara.",
+  "lead": "Many people just drive through Fianarantsoa. Yet the city has one of the finest old towns in the country, and the railway down to the Indian Ocean starts here.",
+  "abschnitte": [
+   [
+    "The upper town",
+    "The Haute-Ville sits on a hill above the modern city. Cobblestones, brick houses with wooden balconies and several churches stand close together. Walk up in the late afternoon, when the light falls across the rice fields in the valley."
+   ],
+   [
+    "Wine and rice",
+    "Wine is grown around Fianarantsoa, which surprises many visitors. Some wineries welcome guests. On the drive south you see the Betsileo rice terraces stretching across entire hillsides."
+   ],
+   [
+    "The train to Manakara",
+    "From the station in Fianarantsoa, the FCE railway runs down to Manakara on the east coast. The line passes through tunnels, over viaducts and past villages that have no road. The train does not run daily and is often late. The journey takes at least a full day, and that is exactly what makes it an experience."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "southern highlands, on the RN7"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "1 night"
+   ]
+  ]
+ },
+ "ambalavao-anja": {
+  "name": "Ambalavao and Anja",
+  "region": "South",
+  "bild_alt": "Ring-tailed lemurs in the Anja reserve",
+  "titel": "Ambalavao and Anja: ring-tailed lemurs, zebu market and paper",
+  "description": "In the Anja reserve ring-tailed lemurs sit on granite boulders, Ambalavao has a zebu market and handmade Antaimoro paper. Tips for a visit on the RN7.",
+  "kurz": "Ring-tailed lemurs on granite boulders, a big zebu market and paper with flowers.",
+  "lead": "South of Ambalavao the landscape turns drier, and huge granite domes rise from the plain. At the foot of one of them lies Anja, one of the most reliable places to see ring-tailed lemurs.",
+  "abschnitte": [
+   [
+    "Anja",
+    "The reserve is run by a community from the surrounding villages. Entrance fees stay in the area and pay for the guides and the care of the forest. The lemurs are used to visitors. In the morning they sun themselves on the rocks and leap between the trees. In September the females carry their young on their backs."
+   ],
+   [
+    "Ambalavao",
+    "The town is known for Antaimoro paper: it is made from bark, and while the sheet is still wet the women press dried flowers into it. In the workshop you can watch every step. On the edge of town one of the largest zebu markets in the country takes place. Herders often walk for days with their cattle to get here."
+   ],
+   [
+    "Good to know",
+    "Two to three hours are enough for Anja. The path crosses rocks, so sturdy shoes help. Ask us which day the zebu market is held when you plan, and we will time your stage to match."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "between the highlands and the south, on the RN7"
+   ],
+   [
+    "Best time",
+    "all year, young lemurs in September"
+   ],
+   [
+    "Time there",
+    "half a day to a full day"
+   ]
+  ]
+ },
+ "andringitra": {
+  "name": "Andringitra and Tsaranoro",
+  "region": "South",
+  "bild_alt": "The granite massif of Andringitra",
+  "titel": "Andringitra: trekking to Pic Boby and in the Tsaranoro valley",
+  "description": "Andringitra is the trekking area of the southern highlands: Pic Boby at 2,658 metres, granite walls in the Tsaranoro valley and cold nights. What you need to know.",
+  "kurz": "Granite mountains, Pic Boby at 2,658 metres and the Tsaranoro valley.",
+  "lead": "Andringitra is the place for anyone who wants to experience Madagascar on foot. Granite walls rise hundreds of metres from the valley, and up on the plateau you feel far away from everything.",
+  "abschnitte": [
+   [
+    "Pic Boby",
+    "The summit is called Imarivolanitra in Malagasy and, at 2,658 metres, is the second highest peak on the island. Most hikers leave camp at night to reach the top for sunrise. The route is long but not technically difficult. You walk with a guide and porters."
+   ],
+   [
+    "The Tsaranoro valley",
+    "On the other side of the massif lies the Tsaranoro valley. The Tsaranoro rock face is well known among climbers. You can also simply hike there, through rice fields and villages, with the walls always in view. The lodges in the valley are simple and beautifully placed."
+   ],
+   [
+    "Good to know",
+    "On the plateau, nights in July and August can drop below freezing. Pack a warm sleeping bag. In the rainy season some paths are slippery and the rivers run high. For Pic Boby and Tsaranoro you need at least four to five days."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "southern highlands, west of the RN7"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "4 to 5 days"
+   ]
+  ]
+ },
+ "isalo": {
+  "name": "Isalo",
+  "region": "South",
+  "bild_alt": "The sandstone massif of Isalo",
+  "titel": "Isalo National Park: canyons, natural pools and lemurs",
+  "description": "Isalo National Park in southern Madagascar: a sandstone massif, palm-filled canyons, natural pools, ring-tailed lemurs and sunset at the Window. Hikes, best time and length of stay.",
+  "kurz": "A sandstone massif in the savannah, with palm canyons and natural pools.",
+  "lead": "After days in the green highlands, a grassland suddenly opens up, and beyond it red and grey rocks stand like a fortress. This is Isalo, for many people the most beautiful stretch of the RN7.",
+  "abschnitte": [
+   [
+    "Hiking in the park",
+    "The village at the park entrance is called Ranohira. From there, trails lead into canyons where screw pines and ferns grow even though everything outside is dry. At the end you reach the Piscine Naturelle, a clear pool below a small waterfall. Bring your swimwear. Ring-tailed lemurs and sifakas live in the Canyon des Singes and the Canyon des Rats."
+   ],
+   [
+    "Evening at the Window",
+    "A little outside the park stands a rock with a hole in it that everyone calls La Fenêtre. At sunset the light falls through the opening and the rocks glow red. Many travellers go there on their first evening."
+   ],
+   [
+    "Good to know",
+    "It gets hot during the day, so start early. In the rainy season, storms can quickly cause dangerous flash floods in the canyons. Only go in with a guide then. Two nights is the minimum, and with three you have time for a longer hike."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "South, on the RN7"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "2 to 3 nights"
+   ]
+  ]
+ },
+ "tulear-ifaty-anakao": {
+  "name": "Tuléar, Ifaty and Anakao",
+  "region": "South",
+  "bild_alt": "Beach near Ifaty in the southwest",
+  "titel": "Tuléar, Ifaty and Anakao: beaches of southwest Madagascar",
+  "description": "At the end of the RN7: Ifaty with its reef and spiny forest, Anakao reachable only by boat, the Vezo fishermen and Nosy Ve. Tips for the coast around Tuléar.",
+  "kurz": "The end of the RN7: reef, spiny forest and Vezo fishing villages.",
+  "lead": "After Isalo it gets hot and dry, and suddenly there is the sea. Tuléar itself is a dusty port town. The beautiful places lie to the north and south along the coast.",
+  "abschnitte": [
+   [
+    "Ifaty and Mangily",
+    "North of Tuléar, fishing villages line a lagoon behind the reef. Every morning the Vezo head out in their outrigger pirogues. You can go along, to snorkel on the reef or just to watch. Inland grows spiny forest with bottle baobabs and plants that look as if they came from another world."
+   ],
+   [
+    "Anakao",
+    "South of the city lies Anakao, a fishing village with a white beach. There is no road; you arrive by boat from Tuléar. Off the coast lies the small island of Nosy Ve, where red-tailed tropicbirds nest."
+   ],
+   [
+    "Good to know",
+    "The coast is a good place to stay a few days at the end of a long tour. In the southern winter humpback whales pass by here too. From Tuléar the flight back to Antananarivo takes about an hour, provided it leaves on time."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "southwest coast, Mozambique Channel"
+   ],
+   [
+    "Best time",
+    "dry all year, most pleasant from April to October"
+   ],
+   [
+    "Time there",
+    "3 to 5 nights"
+   ]
+  ]
+ },
+ "morondava": {
+  "name": "Morondava and Kirindy",
+  "region": "West",
+  "bild_alt": "The Avenue of the Baobabs near Morondava",
+  "titel": "Morondava: the Avenue of the Baobabs and Kirindy forest",
+  "description": "Morondava on the west coast: the Avenue of the Baobabs at sunset, the Baobabs in Love and Kirindy forest with sifakas and fossa. Getting there, time and tips.",
+  "kurz": "The Avenue of the Baobabs, the Baobabs in Love and the dry forest of Kirindy.",
+  "lead": "Morondava is a small town on the Mozambique Channel. It is famous because of a sandy track a few kilometres north, lined with giant baobabs that stand like columns.",
+  "abschnitte": [
+   [
+    "The Avenue of the Baobabs",
+    "The trees are Grandidier's baobabs, the largest of the six species found only in Madagascar. At sunset the avenue fills with photographers, children from the villages and zebu carts. Stay on after the sun has gone, when most people have left: then the sky behind the trunks turns red and violet. Close by stand the Baobabs in Love, two trunks that have twisted around each other."
+   ],
+   [
+    "Kirindy",
+    "North of Morondava lies Kirindy forest, a dry forest that loses almost all its leaves in winter. Verreaux's sifakas and red-fronted lemurs live here. Kirindy is one of the best places to see the fossa, the island's largest predator. At night you search with a torch for mouse lemurs, among them the smallest primate in the world."
+   ],
+   [
+    "Good to know",
+    "From Antananarivo you fly to Morondava or drive for at least one long day. The tracks in the west are often impassable in the rainy season. Morondava is also the starting point for the Tsingy de Bemaraha."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "west coast"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "2 to 3 nights, with Kirindy"
+   ]
+  ]
+ },
+ "tsingy-de-bemaraha": {
+  "name": "Tsingy de Bemaraha",
+  "region": "West",
+  "bild_alt": "The limestone pinnacles of the Tsingy de Bemaraha",
+  "titel": "Tsingy de Bemaraha: stone pinnacles, rope bridges and the Manambolo",
+  "description": "The Tsingy de Bemaraha are a UNESCO World Heritage Site: limestone pinnacles, rope bridges and via ferratas, the Manambolo gorge and the Tsiribihina river trip. Season and access.",
+  "kurz": "A forest of limestone pinnacles in the west, reachable only in the dry season.",
+  "lead": "The Tsingy look as if someone had stuck thousands of knives into the ground. The word roughly means \"where you cannot walk barefoot\". Trails, ladders and rope bridges lead between the pinnacles.",
+  "abschnitte": [
+   [
+    "Grand and Petit Tsingy",
+    "The national park is a UNESCO World Heritage Site near the village of Bekopaka. The Petit Tsingy are easier to reach and already very impressive. For the Grand Tsingy you put on a climbing harness and clip onto steel cables; ladders take you up and swaying bridges carry you between the peaks. You should have a head for heights, but you do not need to be a climber."
+   ],
+   [
+    "The river",
+    "Near Bekopaka the Manambolo cuts a gorge through the limestone. By pirogue you visit caves and old tombs in the cliff. Many travellers arrive by water: three days drifting down the Tsiribihina, with nights on sandbanks under the stars, then on along the track to the north."
+   ],
+   [
+    "Good to know",
+    "The tracks to Bekopaka are impassable in the rainy season. The park is open roughly from mid-April to mid-November, the Grand Tsingy usually from June. From Morondava it takes a full day on the track, with ferries across two rivers."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "West, north of Morondava"
+   ],
+   [
+    "Best time",
+    "June to October"
+   ],
+   [
+    "Time there",
+    "2 nights, 4 to 6 days including the journey"
+   ]
+  ]
+ },
+ "sainte-marie": {
+  "name": "Sainte-Marie",
+  "region": "East",
+  "bild_alt": "Palm beach on Sainte-Marie",
+  "titel": "Sainte-Marie: humpback whales, the pirate cemetery and Île aux Nattes",
+  "description": "Sainte-Marie off Madagascar's east coast: humpback whales from July to September, palm beaches, the pirate cemetery and Île aux Nattes. Getting there and best time.",
+  "kurz": "The whale island off the east coast, with palm beaches and pirate history.",
+  "lead": "Sainte-Marie is long and narrow and lies off the east coast in the Indian Ocean. In the southern winter, humpback whales come into the channel between the island and the mainland to give birth.",
+  "abschnitte": [
+   [
+    "The whales",
+    "Your chances are best from July to September, and the first whales often arrive in June. Small boats head out in the morning, and the whales are sometimes so close you can hear them breathe. The boat crews keep their distance; that is the rule here. With some luck you see a mother with her calf or a whale leaping out of the water."
+   ],
+   [
+    "The island",
+    "In the 17th and 18th centuries Sainte-Marie was a hideout for pirates. Near Ambodifotatra the pirate cemetery lies on a hill above the bay. At the southern tip you cross by pirogue to Île aux Nattes, a small island without cars, with paths through palms and villages."
+   ],
+   [
+    "Good to know",
+    "It rains on the east coast in every season, so expect showers in winter too. You fly from Antananarivo to Sainte-Marie or come by boat from the mainland; the crossing can be rough when it is windy."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "east coast, Indian Ocean"
+   ],
+   [
+    "Best time",
+    "July to September for whales, September to November is driest"
+   ],
+   [
+    "Time there",
+    "3 to 4 nights"
+   ]
+  ]
+ },
+ "manakara": {
+  "name": "Manakara",
+  "region": "East",
+  "bild_alt": "The river at Manakara",
+  "titel": "Manakara: the train from Fianarantsoa and the Pangalanes canal",
+  "description": "Manakara on the east coast: end of the railway from Fianarantsoa, the Pangalanes canal, pirogue trips and the waves of the Indian Ocean. What you should know.",
+  "kurz": "The end of the line from the highlands, between canal and ocean.",
+  "lead": "Anyone arriving in Manakara usually has a long train ride behind them. The town lies where the Pangalanes canal and the Indian Ocean are separated by only a narrow strip of land.",
+  "abschnitte": [
+   [
+    "The railway",
+    "The line from Fianarantsoa to Manakara was built in colonial times. The train stops at small stations where women hand bananas, crabs and pastries up to the windows. For many villages along the line it is the only link to the outside world. Delays of several hours are normal, so bring patience."
+   ],
+   [
+    "Canal and coast",
+    "The Pangalanes canal runs for hundreds of kilometres along the east coast. Near Manakara you travel by pirogue past fishermen, mangroves and villages. The sea is wild, with high waves and strong currents. It is no place for swimming, but well worth watching."
+   ],
+   [
+    "Good to know",
+    "The area is humid and green, and it rains a lot in the rainy season. From November to January it is lychee season, and the fruit is sold by the bunch at the roadside."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "southeast coast"
+   ],
+   [
+    "Best time",
+    "September to December"
+   ],
+   [
+    "Time there",
+    "1 to 2 nights"
+   ]
+  ]
+ },
+ "nosy-be": {
+  "name": "Nosy Be",
+  "region": "North",
+  "bild_alt": "Beach on Nosy Be",
+  "titel": "Nosy Be: islands, Lokobe and snorkelling in the northwest",
+  "description": "Nosy Be in northwest Madagascar: Lokobe forest, ylang-ylang, Nosy Komba, Tanikely and the sandbank of Nosy Iranja. Best time to visit and excursions.",
+  "kurz": "The island of scents in the northwest, with Lokobe, Nosy Komba and Nosy Iranja.",
+  "lead": "Nosy Be is Madagascar's best-known beach island. If you only come to lie on the sand, you miss a lot: smaller islands, reefs and a last patch of original forest lie all around.",
+  "abschnitte": [
+   [
+    "The island",
+    "Ylang-ylang grows on Nosy Be, and its flowers give an oil used in perfume. The distilleries smell sweet and heavy. In the south lies Lokobe, the island's last original forest. You reach it by pirogue and see black lemurs, panther chameleons and small boas."
+   ],
+   [
+    "The islands around it",
+    "On Nosy Komba the black lemurs come right into the village, and women sell embroidered tablecloths. Tanikely is a marine reserve where you snorkel with turtles. Nosy Iranja is two islands joined by a white sandbank at low tide."
+   ],
+   [
+    "Good to know",
+    "Nosy Be is at its best between May and October. You fly from Antananarivo or from Europe with a connection. The excursions need a calm sea, so plan a spare day."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "northwest"
+   ],
+   [
+    "Best time",
+    "May to October"
+   ],
+   [
+    "Time there",
+    "4 to 7 nights"
+   ]
+  ]
+ },
+ "diego-suarez": {
+  "name": "Diego Suarez",
+  "region": "North",
+  "bild_alt": "The Emerald Sea near Diego Suarez",
+  "titel": "Diego Suarez: Emerald Sea, Red Tsingy and Montagne d'Ambre",
+  "description": "Diego Suarez (Antsiranana) in northern Madagascar: the Emerald Sea, the Red Tsingy, the mountain forest of Montagne d'Ambre and the Ankarana massif. Excursions and best time.",
+  "kurz": "A great bay in the north, a base for forest, tsingy and lagoons.",
+  "lead": "Diego Suarez, Antsiranana in Malagasy, lies on one of the largest bays in the world. The town itself is quiet, with old colonial houses. What makes it interesting are the places you can reach from here in a day.",
+  "abschnitte": [
+   [
+    "Sea and lagoons",
+    "Beyond the bay lies the Emerald Sea, a shallow lagoon in every shade of green with small white islands. You go out by boat and have lunch on the beach. On the coast east of town, three bays lie side by side, good for an afternoon."
+   ],
+   [
+    "Forest and stone",
+    "South of town rises Montagne d'Ambre, a mountain forest with waterfalls and crater lakes. Crowned lemurs live there, along with some of the smallest chameleons in the world. The Red Tsingy are pinnacles of red sandstone and laterite shaped by the rain. Further south lies the limestone massif of Ankarana, with tsingy, caves and crowned lemurs."
+   ],
+   [
+    "Good to know",
+    "From roughly May to September a strong wind blows here, the varatraza. Mornings are calmer for the boat trip. The north is good to visit from April to November. Many people combine Diego with a few days on Nosy Be."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "northern tip"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "3 to 4 nights"
+   ]
+  ]
+ },
+ "fort-dauphin": {
+  "name": "Fort-Dauphin and Berenty",
+  "region": "South",
+  "bild_alt": "Ring-tailed lemurs in the Berenty reserve",
+  "titel": "Fort-Dauphin and Berenty: dancing sifakas and bays",
+  "description": "Fort-Dauphin (Taolagnaro) in the southeast: mountains, bays and the Berenty reserve with dancing sifakas, ring-tailed lemurs and spiny forest. Getting there and tips.",
+  "kurz": "Mountains, bays and the reserve of the dancing sifakas.",
+  "lead": "In Fort-Dauphin green mountains meet the sea. A few hours to the west everything is dry and full of spiny forest. You rarely see such a change over such a short distance anywhere else in Madagascar.",
+  "abschnitte": [
+   [
+    "Berenty",
+    "The private reserve lies in the Mandrare valley, surrounded by sisal fields. The gallery forest along the river is home to ring-tailed lemurs, brown lemurs and Verreaux's sifakas. When the sifakas have to cross open ground, they hop sideways on their hind legs, and it looks like a dance. The spiny forest with its bizarre plants begins right next door."
+   ],
+   [
+    "The coast",
+    "Around Fort-Dauphin, bays lie between the mountains: beaches such as Libanona and, further north, Lokaro, which you reach by boat or on foot. The sea here is often rough."
+   ],
+   [
+    "Good to know",
+    "In practice you reach Fort-Dauphin only by plane. The drive to Berenty takes several hours on a poor road. Plan at least one night there so you can be in the forest in the morning and the evening."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "southeastern tip"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "3 to 4 nights"
+   ]
+  ]
+ },
+ "mahajanga": {
+  "name": "Mahajanga and Ankarafantsika",
+  "region": "North",
+  "bild_alt": "The Cirque Rouge near Mahajanga",
+  "titel": "Mahajanga: the Cirque Rouge and Ankarafantsika National Park",
+  "description": "Mahajanga in the northwest: seafront promenade, sunsets, the red Cirque and the dry forest of Ankarafantsika with sifakas and many birds.",
+  "kurz": "A port town on the Mozambique Channel and a dry forest full of birds.",
+  "lead": "Mahajanga is where the Malagasy themselves like to go on holiday. In the evening the promenade fills up and the sun sets over the water.",
+  "abschnitte": [
+   [
+    "The town",
+    "Mahajanga was a trading port for a long time, and merchants from Arabia, India and the Comoros left their mark. In the middle of town a huge baobab stands on a square. Just outside lies the Cirque Rouge, a bowl of red, white and violet earth pinnacles, at its best in the late afternoon."
+   ],
+   [
+    "Ankarafantsika",
+    "A few hours inland lies Ankarafantsika National Park, a dry forest around Lake Ravelobe. Coquerel's sifakas, mouse lemurs and a great many birds live here, including several vangas found only in Madagascar. Crocodiles live in the lake."
+   ],
+   [
+    "Good to know",
+    "Mahajanga is warm all year and humid in the rainy season. You fly from Antananarivo or drive a long day on the RN4. For Ankarafantsika a night in the park is worth it, because of the night walk."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "northwest coast"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "3 to 4 nights"
+   ]
+  ]
+ },
+ "masoala": {
+  "name": "Masoala",
+  "region": "East",
+  "bild_alt": "Beach at the rainforest of Masoala",
+  "titel": "Masoala: rainforest by the sea, red ruffed lemurs and Nosy Mangabe",
+  "description": "The Masoala peninsula in the northeast: rainforest down to the beach, red ruffed lemurs, leaf-tailed geckos and the island of Nosy Mangabe. Getting there, rain and best time.",
+  "kurz": "Where the rainforest reaches the beach, in the remote northeast.",
+  "lead": "Masoala is one of the most remote places we offer. There is no road. You fly to Maroantsetra and cross the bay by boat from there.",
+  "abschnitte": [
+   [
+    "Forest and sea",
+    "On the peninsula the rainforest grows right down to the sand, and coral lies offshore. In the morning you walk into the forest with your guide, and in the afternoon you snorkel. Masoala is the only place where the red ruffed lemur lives, a large lemur with red fur and a black face."
+   ],
+   [
+    "Nosy Mangabe",
+    "In the Bay of Antongil lies the island of Nosy Mangabe, a rainforest reserve. There you see leaf-tailed geckos, white-headed lemurs and, with a lot of luck at night, the aye-aye. Between July and September humpback whales come into the bay here too."
+   ],
+   [
+    "Good to know",
+    "Masoala is one of the wettest places in Madagascar. The best time is between September and December. The lodges are simple but lie right by the forest. The boat ride can be bumpy when there are waves."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "northeast, Bay of Antongil"
+   ],
+   [
+    "Best time",
+    "September to December"
+   ],
+   [
+    "Time there",
+    "4 to 5 nights"
+   ]
+  ]
+ },
+ "makay": {
+  "name": "Makay",
+  "region": "West",
+  "bild_alt": "Canyons in the Makay massif",
+  "titel": "Makay: trekking through a labyrinth of canyons",
+  "description": "The Makay massif in western Madagascar can only be reached on foot: canyons, rivers, camps and hardly anyone else. What you need to know for the expedition.",
+  "kurz": "A labyrinth of canyons, reachable only on foot and with a tent.",
+  "lead": "The Makay is to Madagascar what blank spaces once were on maps. A sandstone massif cut through by gorges that hardly anyone enters. Researchers are still finding species there that nobody had described before.",
+  "abschnitte": [
+   [
+    "On the trail",
+    "You walk for several hours every day, often in the riverbed, sometimes knee-deep in water. Porters and cooks come with you, and in the evening camp goes up on a sandbank. Palms and ferns grow in the canyons, and you find old rock paintings on the walls."
+   ],
+   [
+    "Who it is for",
+    "For a Makay expedition you should be a good walker and enjoy ten days without electricity, showers or signal. In return you are somewhere very few people have ever seen."
+   ],
+   [
+    "Good to know",
+    "The Makay can only be walked in the dry season, as the rivers rise quickly in the rains. Getting there on tracks alone takes several days. We always plan this trip individually."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "West, between Isalo and Morondava"
+   ],
+   [
+    "Best time",
+    "May to October"
+   ],
+   [
+    "Time there",
+    "about 10 days of trekking"
+   ]
+  ]
+ }
+}

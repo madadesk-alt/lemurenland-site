@@ -1,0 +1,341 @@
+{
+ "regionen": {
+  "de": [
+   "Hochland",
+   "Osten und Sainte-Marie",
+   "Westen und Tsingy",
+   "Süden und Isalo",
+   "Norden und Nosy Be"
+  ],
+  "en": [
+   "Highlands",
+   "East and Sainte-Marie",
+   "West and Tsingy",
+   "South and Isalo",
+   "North and Nosy Be"
+  ]
+ },
+ "slugs": [
+  "januar",
+  "februar",
+  "maerz",
+  "april",
+  "mai",
+  "juni",
+  "juli",
+  "august",
+  "september",
+  "oktober",
+  "november",
+  "dezember"
+ ],
+ "name_en": [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+ ],
+ "saison_en": {
+  "Regenzeit": "Rainy season",
+  "Übergang": "Transition",
+  "Trockenzeit": "Dry season"
+ },
+ "monate": [
+  {
+   "wertung": "essee",
+   "reisen": [
+    "andasibe-kurzreise",
+    "antsirabe-tritriva",
+    "antananarivo-stadttag",
+    "ambohimanga"
+   ],
+   "de": {
+    "titel": "Madagaskar im Januar: Wetter, Regen und was trotzdem geht",
+    "description": "Madagaskar im Januar: Regenzeit, Zyklonrisiko und hohe Temperaturen. Welche Regionen gehen, was Sie erwartet und welche kurzen Reisen sich lohnen.",
+    "besonders": "Im Januar ist Madagaskar grün wie zu keiner anderen Zeit, und Sie haben viele Orte fast für sich. Die Litschi-Zeit an der Ostküste geht zu Ende, auf den Märkten gibt es noch die letzten Bündel. Wer im Januar reist, sollte flexibel bleiben und lieber eine Region gut sehen als drei in Eile."
+   },
+   "en": {
+    "titel": "Madagascar in January: weather, rain and what still works",
+    "description": "Madagascar in January: rainy season, cyclone risk and heat. Which regions work, what to expect and which short trips are worth it.",
+    "besonders": "In January Madagascar is greener than at any other time, and you have many places almost to yourself. Lychee season on the east coast is coming to an end, and the last bunches are still at the markets. If you travel in January, stay flexible and see one region well rather than three in a hurry.",
+    "text": [
+     "The middle of the rainy season. It is hot and humid; in the highlands there are often heavy afternoon showers, and on the east coast it rains almost every day.",
+     "January to March is also cyclone season. Tracks can become impassable, and many lodges in the west are closed."
+    ],
+    "gut": "For flexible travellers: short trips on good roads, for example in the highlands or to Andasibe."
+   }
+  },
+  {
+   "wertung": "esses",
+   "reisen": [
+    "andasibe-kurzreise",
+    "antsirabe-tritriva",
+    "ampefy-itasy",
+    "ambohimanga"
+   ],
+   "de": {
+    "titel": "Madagaskar im Februar: Regenzeit, Zyklone und kurze Reisen",
+    "description": "Madagaskar im Februar ist der schwierigste Monat für Rundreisen. Was Sie über Regen und Zyklone wissen sollten und welche kurzen Reisen trotzdem gehen.",
+    "besonders": "Für eine große Rundreise raten wir vom Februar ab. Wenn Sie nur jetzt Zeit haben, bleiben Sie in der Nähe von Antananarivo: ein Tag am Itasy-See, zwei Nächte in Andasibe, ein Ausflug nach Ambohimanga. Planen Sie Reservetage ein und buchen Sie Inlandsflüge so, dass ein Ausfall nicht die ganze Reise kippt."
+   },
+   "en": {
+    "titel": "Madagascar in February: rainy season, cyclones and short trips",
+    "description": "February is the most difficult month for a tour of Madagascar. What to know about rain and cyclones, and which short trips still work.",
+    "besonders": "We advise against a long tour in February. If this is the only time you have, stay close to Antananarivo: a day at Lake Itasy, two nights in Andasibe, an outing to Ambohimanga. Build in spare days and book domestic flights so that one cancellation does not upset the whole trip.",
+    "text": [
+     "The wettest part of the year on the east coast, and a month when cyclones are especially frequent.",
+     "For a long tour this is the hardest month. If you have to travel now, plan with spare days."
+    ],
+    "gut": "Short, flexible trips with a buffer."
+   }
+  },
+  {
+   "wertung": "essee",
+   "reisen": [
+    "antsirabe-tritriva",
+    "andasibe-kurzreise",
+    "ambohimanga",
+    "ampefy-itasy"
+   ],
+   "de": {
+    "titel": "Madagaskar im März: das Ende der Regenzeit",
+    "description": "Madagaskar im März: Die Regenzeit läuft aus, das Hochland ist sattgrün, Zyklone sind noch möglich. Was geht, was noch nicht, und für wen sich der Monat lohnt.",
+    "besonders": "Im März stehen die Reisfelder im Hochland hoch und leuchten in einem Grün, das Sie im Oktober nicht mehr sehen. Fotografen mögen diesen Monat. Der Westen und die Tsingy sind noch zu, die Pisten brauchen nach dem Regen Zeit zum Trocknen."
+   },
+   "en": {
+    "titel": "Madagascar in March: the end of the rainy season",
+    "description": "Madagascar in March: the rains are easing, the highlands are lush green and cyclones are still possible. What works, what does not yet, and who the month suits.",
+    "besonders": "In March the rice fields in the highlands stand tall and glow a green you will not see in October. Photographers like this month. The west and the Tsingy are still closed, as the tracks need time to dry after the rain.",
+    "text": [
+     "The rainy season is slowly easing, but cyclones are still possible. The highlands are lush green and the rice is high.",
+     "It rains much less in the west, but the Tsingy de Bemaraha are still closed."
+    ],
+    "gut": "Green landscapes in the highlands, for travellers without a fixed route."
+   }
+  },
+  {
+   "wertung": "geegg",
+   "reisen": [
+    "sued-madagaskar",
+    "rn7-und-anakao",
+    "andasibe-kurzreise",
+    "isalo-kurzreise"
+   ],
+   "de": {
+    "titel": "Madagaskar im April: grüne Landschaften und wenige Reisende",
+    "description": "Madagaskar im April: Übergang zur Trockenzeit, grüne Landschaften und wenig Betrieb. Gut für die RN7 und das Hochland, der Westen öffnet langsam.",
+    "besonders": "April ist ein unterschätzter Monat. Es regnet viel weniger, die Landschaft ist noch frisch, und in den Parks sind Sie oft allein mit Ihrem Guide. Die RN7 nach Süden ist jetzt eine gute Wahl. Für die Tsingy ist es meist noch zu früh."
+   },
+   "en": {
+    "titel": "Madagascar in April: green landscapes and few visitors",
+    "description": "Madagascar in April: the start of the dry season, green landscapes and few crowds. Good for the RN7 and the highlands, while the west slowly opens.",
+    "besonders": "April is an underrated month. It rains much less, the landscape is still fresh, and in the parks you are often alone with your guide. The RN7 heading south is a good choice now. For the Tsingy it is usually still too early.",
+    "text": [
+     "The transition to the dry season. The landscape is still green, it rains much less, and there are few travellers about.",
+     "Some tracks in the west are still in poor shape after the rain. Bemaraha opens from around mid-April, depending on the state of the road."
+    ],
+    "gut": "The RN7 to the south, the highlands and the rainforest at Andasibe."
+   }
+  },
+  {
+   "wertung": "geggg",
+   "reisen": [
+    "sued-madagaskar",
+    "west-madagaskar",
+    "isalo-kurzreise",
+    "nord-madagaskar"
+   ],
+   "de": {
+    "titel": "Madagaskar im Mai: Trockenzeit vor der Hauptsaison",
+    "description": "Madagaskar im Mai: Die Trockenzeit beginnt, fast alle Regionen sind gut zu bereisen und die Hauptsaison hat noch nicht begonnen. Unsere Tipps für den Monat.",
+    "besonders": "Viele halten den Mai für einen der besten Monate. Es ist trocken, die Tage sind warm, und die Unterkünfte sind noch nicht so voll wie im August. Im Süden und Westen ist jetzt eine gute Zeit für lange Wanderungen, bevor es im Oktober heißer wird."
+   },
+   "en": {
+    "titel": "Madagascar in May: dry season before the peak",
+    "description": "Madagascar in May: the dry season begins, almost every region is good to visit and peak season has not started yet. Our tips for the month.",
+    "besonders": "Many consider May one of the best months. It is dry, the days are warm, and the lodges are not yet as full as in August. In the south and west this is a good time for long hikes, before it gets hotter in October.",
+    "text": [
+     "The dry season begins properly now. Days are pleasantly warm, and nights in the highlands are getting cooler.",
+     "A good month for almost every region, and still before the peak season of July and August."
+    ],
+    "gut": "Tours through the south and west, hiking in Isalo."
+   }
+  },
+  {
+   "wertung": "geggg",
+   "reisen": [
+    "west-madagaskar",
+    "tsingy-und-fluss",
+    "andringitra-trekking",
+    "wandern-im-hochland"
+   ],
+   "de": {
+    "titel": "Madagaskar im Juni: Tsingy, Trekking und der Nationalfeiertag",
+    "description": "Madagaskar im Juni: Winter im Hochland, die Tsingy öffnen, gutes Wetter für Trekking und am 26. Juni der Unabhängigkeitstag. Was Sie wissen sollten.",
+    "besonders": "Im Juni öffnen meist auch die Grand Tsingy, und der Westen ist trocken und gut erreichbar. Im Hochland ist Winter, tagsüber sonnig, nachts kalt, ideales Wetter für Andringitra. Am Abend des 25. Juni ziehen die Kinder mit Laternen durch die Straßen, am 26. ist Nationalfeiertag."
+   },
+   "en": {
+    "titel": "Madagascar in June: Tsingy, trekking and Independence Day",
+    "description": "Madagascar in June: winter in the highlands, the Tsingy open, good trekking weather and Independence Day on 26 June. What you should know.",
+    "besonders": "In June the Grand Tsingy usually open too, and the west is dry and easy to reach. It is winter in the highlands, sunny by day and cold at night, ideal weather for Andringitra. On the evening of 25 June children walk the streets with lanterns, and the 26th is the national holiday.",
+    "text": [
+     "Winter in the highlands: around 21 °C by day and 12 °C at night in Antananarivo, much colder higher up. The west is dry and warm.",
+     "Bemaraha is open, and the Grand Tsingy are usually accessible from June. Madagascar celebrates Independence Day on 26 June."
+    ],
+    "gut": "The west with the Tsingy and baobabs, trekking in Andringitra."
+   }
+  },
+  {
+   "wertung": "geggg",
+   "reisen": [
+    "sainte-marie-wale",
+    "osten-und-sainte-marie",
+    "west-madagaskar",
+    "tsingy-und-fluss"
+   ],
+   "de": {
+    "titel": "Madagaskar im Juli: Wetter, Wale und was Sie sehen können",
+    "description": "Madagaskar im Juli: kühle Nächte im Hochland, Buckelwale vor Sainte-Marie, Famadihana-Feste und Hauptsaison. Welche Regionen sich lohnen und warum Sie früh planen sollten.",
+    "besonders": "Im Juli kommen die Buckelwale nach Sainte-Marie, und im Hochland beginnen die Famadihana, die Feste, bei denen Familien die Gebeine ihrer Ahnen in neue Tücher hüllen. Fast alle Regionen sind jetzt gut zu bereisen. Weil es auch Ferienzeit in Europa ist, sind beliebte Lodges früh belegt."
+   },
+   "en": {
+    "titel": "Madagascar in July: weather, whales and what to see",
+    "description": "Madagascar in July: cool nights in the highlands, humpback whales off Sainte-Marie, famadihana ceremonies and peak season. Which regions are worth it and why to plan early.",
+    "besonders": "In July the humpback whales arrive at Sainte-Marie, and in the highlands the famadihana begin, ceremonies in which families wrap the remains of their ancestors in new cloths. Almost every region is good to visit now. Because it is also holiday season in Europe, popular lodges fill up early.",
+    "text": [
+     "The coolest weeks in the highlands. Nights can get really cold there, so pack a warm jacket.",
+     "From July the humpback whales come to Sainte-Marie. Between July and September the highlands hold famadihana, large family celebrations in honour of the ancestors. July and August are the busiest months."
+    ],
+    "gut": "Whales off Sainte-Marie, the west, the south."
+   }
+  },
+  {
+   "wertung": "geggg",
+   "reisen": [
+    "sainte-marie-wale",
+    "grosse-rundreise",
+    "nord-madagaskar",
+    "west-madagaskar"
+   ],
+   "de": {
+    "titel": "Madagaskar im August: Hauptsaison, Wale und klare Tage",
+    "description": "Madagaskar im August: Hauptsaison mit trockenem, klarem Wetter, Walen vor Sainte-Marie und vollen Unterkünften. Warum Sie früh anfragen sollten.",
+    "besonders": "August ist der beliebteste Monat, und das hat Gründe: Es ist trocken, klar und fast überall angenehm. Die Wale sind vor Sainte-Marie, und im Norden weht der Wind, der die Hitze erträglich macht. Fragen Sie für August am besten mehrere Monate vorher an, damit wir die Lodges bekommen, die zu Ihrer Reise passen."
+   },
+   "en": {
+    "titel": "Madagascar in August: peak season, whales and clear days",
+    "description": "Madagascar in August: peak season with dry, clear weather, whales off Sainte-Marie and full lodges. Why you should get in touch early.",
+    "besonders": "August is the most popular month, and for good reason: it is dry, clear and pleasant almost everywhere. The whales are off Sainte-Marie, and in the north the wind keeps the heat bearable. For August, get in touch several months ahead so we can secure the lodges that suit your trip.",
+    "text": [
+     "Peak season: dry and clear, the whales are off Sainte-Marie, and there are celebrations in the highlands.",
+     "Popular lodges are booked up early. For August it is best to get in touch a few months ahead."
+    ],
+    "gut": "Almost every region. Plan early."
+   }
+  },
+  {
+   "wertung": "ggggg",
+   "reisen": [
+    "lemuren-naturreise",
+    "anja-ambalavao",
+    "fort-dauphin-berenty",
+    "sainte-marie-wale"
+   ],
+   "de": {
+    "titel": "Madagaskar im September: Lemurenbabys und die letzten Wale",
+    "description": "Madagaskar im September: Katta-Babys in Anja und Berenty, die letzten Wale vor Sainte-Marie, trockenes Wetter fast überall. Einer der besten Monate für Naturreisen.",
+    "besonders": "Für Tierreisen ist der September einer der besten Monate. Die Katta-Weibchen tragen ihre Jungen auf dem Rücken, die Wale sind noch da, und nach der Hauptsaison wird es ruhiger. Im Hochland wird es wieder wärmer, die Nächte sind aber noch frisch."
+   },
+   "en": {
+    "titel": "Madagascar in September: baby lemurs and the last whales",
+    "description": "Madagascar in September: baby ring-tailed lemurs at Anja and Berenty, the last whales off Sainte-Marie and dry weather almost everywhere. One of the best months for wildlife.",
+    "besonders": "For wildlife trips, September is one of the best months. Ring-tailed lemur mothers carry their young on their backs, the whales are still around, and things get quieter after the peak season. It warms up again in the highlands, though the nights are still fresh.",
+    "text": [
+     "It is getting warmer again. The whales are still here, and at Berenty and Anja the ring-tailed lemur females carry their young on their backs: September is when most of them are born.",
+     "A very good month for almost the whole island."
+    ],
+    "gut": "Lemurs with young, whales, tours of every kind."
+   }
+  },
+  {
+   "wertung": "ggggg",
+   "reisen": [
+    "lemuren-naturreise",
+    "masoala",
+    "west-madagaskar",
+    "nord-madagaskar"
+   ],
+   "de": {
+    "titel": "Madagaskar im Oktober: Jacarandas, Jungtiere und Vögel",
+    "description": "Madagaskar im Oktober: warm und meist trocken, viele Lemuren mit Jungen, gute Vogelbeobachtung und lila Jacarandas in Antananarivo. Unsere Tipps.",
+    "besonders": "Im Oktober blühen in Antananarivo die Jacarandas, und viele Lemurenarten haben Junge. Vogelbeobachter kommen jetzt gern, weil die Tiere balzen und brüten. Im Westen und Süden wird es heiß, starten Sie Wanderungen früh am Morgen. Für Masoala beginnt die beste Zeit des Jahres."
+   },
+   "en": {
+    "titel": "Madagascar in October: jacarandas, young animals and birds",
+    "description": "Madagascar in October: warm and mostly dry, many lemurs with young, good birdwatching and purple jacarandas in Antananarivo. Our tips.",
+    "besonders": "In October the jacarandas bloom in Antananarivo, and many lemur species have young. Birdwatchers like to come now, as the birds are displaying and nesting. It gets hot in the west and south, so start hikes early in the morning. For Masoala the best time of year begins.",
+    "text": [
+     "Warm and mostly still dry. Many lemur species now have young, and October and November are good months for birdwatching.",
+     "There are fewer travellers than in the summer, and the whales slowly leave."
+    ],
+    "gut": "Nature trips and wildlife watching, the west before the rains."
+   }
+  },
+  {
+   "wertung": "ggegg",
+   "reisen": [
+    "andasibe-kurzreise",
+    "lemuren-naturreise",
+    "osten-und-sainte-marie",
+    "zug-nach-manakara"
+   ],
+   "de": {
+    "titel": "Madagaskar im November: erste Gewitter und frisches Grün",
+    "description": "Madagaskar im November: die ersten Regen, aktive Tiere, Litschi-Zeit an der Ostküste. Der Westen schließt Ende des Monats. Was Sie beachten sollten.",
+    "besonders": "Im November beginnt an der Ostküste die Litschi-Zeit, dann liegen die Früchte bündelweise am Straßenrand. Im Regenwald sind viele Tiere besonders aktiv. Wenn Sie die Tsingy sehen möchten, reisen Sie in der ersten Monatshälfte, später schließen Park und Lodges im Westen."
+   },
+   "en": {
+    "titel": "Madagascar in November: first storms and fresh green",
+    "description": "Madagascar in November: the first rains, active wildlife and lychee season on the east coast. The west closes at the end of the month. What to bear in mind.",
+    "besonders": "In November lychee season starts on the east coast, and the fruit is sold by the bunch at the roadside. In the rainforest many animals are especially active. If you want to see the Tsingy, travel in the first half of the month, as the park and the lodges in the west close later on.",
+    "text": [
+     "The first rains fall, mostly as afternoon thunderstorms. Everything turns green, and many animals are active now.",
+     "Towards the end of November, Bemaraha and many lodges in the west close. If you want to see the Tsingy, travel early in the month."
+    ],
+    "gut": "Rainforest and highlands, the Tsingy only early in the month."
+   }
+  },
+  {
+   "wertung": "eesge",
+   "reisen": [
+    "sued-madagaskar",
+    "andasibe-kurzreise",
+    "antsirabe-tritriva",
+    "ifaty-riff"
+   ],
+   "de": {
+    "titel": "Madagaskar im Dezember: Feiertage, Litschis und kurze Reisen",
+    "description": "Madagaskar im Dezember: Beginn der Regenzeit, heiß und feucht, Litschis und Weihnachten. Welche Strecken über die Feiertage gut gehen.",
+    "besonders": "Über Weihnachten und Neujahr reisen viele Madagassen zu ihren Familien, und überall gibt es Litschis. Für die Feiertage eignen sich Reisen auf guten Straßen, etwa die RN7 in den Süden, wo es trockener ist, oder ein paar Tage in Andasibe. Den Westen lassen Sie jetzt besser aus."
+   },
+   "en": {
+    "titel": "Madagascar in December: holidays, lychees and short trips",
+    "description": "Madagascar in December: the start of the rainy season, hot and humid, lychees and Christmas. Which routes work well over the holidays.",
+    "besonders": "Over Christmas and New Year many Malagasy travel to their families, and there are lychees everywhere. For the holidays, trips on good roads work best, such as the RN7 to the south, where it is drier, or a few days in Andasibe. It is better to leave out the west now.",
+    "text": [
+     "The rainy season begins, and it gets hot and humid. It rains a lot in the highlands and the east, and the west can hardly be reached on the tracks any more.",
+     "Over the holidays, shorter trips on good roads work well, for example the RN7 or Andasibe."
+    ],
+    "gut": "Short trips to the highlands and Andasibe."
+   }
+  }
+ ]
+}
