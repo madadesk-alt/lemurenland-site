@@ -225,10 +225,10 @@ def _ort_seiten(seite, daten, sp):
 ORTE_WETTER = [("Antananarivo", -18.91, 47.54), ("Toamasina", -18.15, 49.40), ("Morondava", -20.28, 44.28),
                ("Nosy Be", -13.33, 48.26), ("Tuléar", -23.35, 43.67), ("Diego Suarez", -12.28, 49.29)]
 WETTER_T = {
-    "de": dict(titel="Jetzt in Madagaskar", zeit="Ortszeit", laden="Aktuelle Werte werden geladen …",
+    "de": dict(titel="Aktuelles Wetter in Madagaskar", zeit="Ortszeit", laden="Aktuelle Werte werden geladen …",
                fehler="Die aktuellen Werte konnten gerade nicht geladen werden.", quelle="Aktuelle Werte, alle 15 Minuten neu. Wetterdaten: Open-Meteo.com (CC BY 4.0)",
                codes=["Klar", "Überwiegend klar", "Teilweise bewölkt", "Bewölkt", "Nebel", "Nieselregen", "Regen", "Regenschauer", "Gewitter"]),
-    "en": dict(titel="Right now in Madagascar", zeit="Local time", laden="Loading current conditions …",
+    "en": dict(titel="Current weather in Madagascar", zeit="Local time", laden="Loading current conditions …",
                fehler="Current conditions could not be loaded right now.", quelle="Current values, refreshed every 15 minutes. Weather data: Open-Meteo.com (CC BY 4.0)",
                codes=["Clear", "Mostly clear", "Partly cloudy", "Cloudy", "Fog", "Drizzle", "Rain", "Showers", "Thunderstorm"]),
 }
@@ -236,12 +236,18 @@ WETTER_CSS = """<style>
 .rf-wetter{margin:30px 0 10px;padding:22px 24px;background:#1F2933;color:#F3F4F7;border-radius:3px}
 .rf-wetter-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin:0 0 16px}
 .rf-wetter h2{margin:0;color:#fff;font-size:22px}.rf-wetter-zeit{color:#CBD2D9;font-size:15px}
-.rf-wetter ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rf-wetter ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+@media(max-width:900px){.rf-wetter ul{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.rf-wetter ul{grid-template-columns:repeat(2,1fr)}}
 .rf-wetter li{background:rgba(255,255,255,.06);border-radius:3px;padding:12px 14px}
 .rf-wetter b{display:block;font-size:15px;font-weight:600;color:#CBD2D9}
 .rf-wetter strong{display:block;font-size:30px;line-height:1.2;color:#fff;font-weight:700}
 .rf-wetter span{font-size:14px;color:#CBD2D9}
 .rf-wetter small{display:block;margin-top:12px;font-size:12px;color:#9AA5B1}
+.rf-wetter li{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'o o' 'i t' 's s';column-gap:8px;align-items:center}
+.rf-wetter li b{grid-area:o;white-space:nowrap}.rf-wetter li strong{grid-area:t;white-space:nowrap;font-size:26px}.rf-wetter li span{grid-area:s}
+.rf-wetter li svg{grid-area:i;width:40px;height:40px;margin-top:6px}
+@media(max-width:560px){.rf-wetter li strong{font-size:24px}.rf-wetter li svg{width:36px;height:36px}}
 </style>"""
 
 
@@ -251,14 +257,27 @@ def _wetter(sp):
     lat = ",".join(str(o[1]) for o in ORTE_WETTER)
     lon = ",".join(str(o[2]) for o in ORTE_WETTER)
     url = ("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon
-           + "&current=temperature_2m,weather_code&timezone=Indian%2FAntananarivo")
+           + "&current=temperature_2m,weather_code,is_day&timezone=Indian%2FAntananarivo")
     codes = json.dumps(w["codes"], ensure_ascii=False)
     loc = "de-DE" if sp == "de" else "en-GB"
     return (WETTER_CSS + f'<section class="rf-wetter" aria-live="polite"><div class="rf-wetter-kopf"><h2>{w["titel"]}</h2>'
             f'<span class="rf-wetter-zeit"></span></div><ul><li><span>{w["laden"]}</span></li></ul><small>{w["quelle"]}</small></section>'
             "<script>(function(){var box=document.querySelector('.rf-wetter');if(!box)return;"
             f"var orte={orte},codes={codes};"
-            "function art(c){if(c===0)return codes[0];if(c===1)return codes[1];if(c===2)return codes[2];if(c===3)return codes[3];"
+            "var SO='<circle cx=\\'24\\' cy=\\'24\\' r=\\'9\\' fill=\\'#F7B500\\'/><g stroke=\\'#F7B500\\' stroke-width=\\'3\\' stroke-linecap=\\'round\\'><path d=\\'M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M11.3 36.7l3.5-3.5M33.2 14.8l3.5-3.5\\'/></g>',"
+"MO='<path d=\\'M30 8a14 14 0 1 0 10 24A16 16 0 0 1 30 8z\\' fill=\\'#E4E7EB\\'/>',"
+"WO='<path d=\\'M15 38h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0 1 18z\\' fill=\\'#CBD2D9\\'/>',"
+"WD='<path d=\\'M15 38h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0 1 18z\\' fill=\\'#9AA5B1\\'/>',"
+"KL='<g transform=\\'translate(10 -4) scale(.7)\\'>';"
+"function regen(n){var r='',x=[16,24,32];for(var i=0;i<n;i++)r+='<path d=\\'M'+x[i]+' 41l-3 6\\' stroke=\\'#4FA3E0\\' stroke-width=\\'3\\' stroke-linecap=\\'round\\'/>';return r;}"
+"function icon(c,tag){var s=tag?SO:MO,g;"
+"if(c===0)g=s;else if(c===1||c===2)g=KL+s+'</g>'+'<g transform=\\'translate(0 4)\\'>'+WO+'</g>';"
+"else if(c===3)g=WO;else if(c===45||c===48)g=WO+'<path d=\\'M10 42h28M14 47h20\\' stroke=\\'#9AA5B1\\' stroke-width=\\'3\\' stroke-linecap=\\'round\\'/>';"
+"else if(c>=51&&c<=57)g='<g transform=\\'translate(0 -4)\\'>'+WO+'</g>'+regen(2);"
+"else if(c>=95)g='<g transform=\\'translate(0 -4)\\'>'+WD+'</g><path d=\\'M25 34l-5 8h5l-3 8 9-11h-6l3-5z\\' fill=\\'#F7B500\\'/>';"
+"else if(c>=61)g='<g transform=\\'translate(0 -4)\\'>'+WD+'</g>'+regen(3);else g=WO;"
+"return '<svg viewBox=\\'0 0 48 52\\' aria-hidden=\\'true\\'>'+g+'</svg>';}"
+"function art(c){if(c===0)return codes[0];if(c===1)return codes[1];if(c===2)return codes[2];if(c===3)return codes[3];"
             "if(c===45||c===48)return codes[4];if(c>=51&&c<=57)return codes[5];if(c>=61&&c<=67)return codes[6];"
             "if(c>=80&&c<=82)return codes[7];if(c>=95)return codes[8];return codes[3];}"
             "function uhr(){try{box.querySelector('.rf-wetter-zeit').textContent="
@@ -266,7 +285,7 @@ def _wetter(sp):
             "uhr();setInterval(uhr,30000);"
             f"fetch('{url}').then(function(r){{if(!r.ok)throw 0;return r.json();}}).then(function(d){{"
             "if(!Array.isArray(d))d=[d];var h='';d.forEach(function(x,i){var c=x.current||{};"
-            "h+='<li><b>'+orte[i]+'</b><strong>'+Math.round(c.temperature_2m)+' °C</strong><span>'+art(c.weather_code)+'</span></li>';});"
+            "h+='<li><b>'+orte[i]+'</b><strong>'+Math.round(c.temperature_2m)+' °C</strong><span>'+art(c.weather_code)+'</span>'+icon(c.weather_code,c.is_day!==0)+'</li>';});"
             "box.querySelector('ul').innerHTML=h;})"
             f".catch(function(){{box.querySelector('ul').innerHTML='<li><span>{w['fehler']}</span></li>';}});}})();</script>")
 
