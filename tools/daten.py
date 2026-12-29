@@ -187,7 +187,7 @@ def _urlopen_mit_pause(*args, **kwargs):
         try:
             return _urlopen_original(*args, **kwargs)
         except _ue.HTTPError as fehler:
-            if fehler.code != 429 or versuch == 4:
+            if fehler.code not in (302, 429, 503) or versuch == 4:
                 raise
             _zeit.sleep(6 * (versuch + 1))
 
@@ -299,6 +299,16 @@ FREIE_BILDER = {
     "frei-tsarabanjina.jpg": ("Nosy Tsarabanjina Mitsio (49058006).jpeg", "Eric Drakar", "CC BY-SA 3.0"),
     "frei-tsarabanjina-felsen.jpg": ("Two of the Four Brothers.jpg", "VisitingMadagascar", "CC BY-SA 2.0"),
     "frei-ambositra.jpg": ("Ambositra skyline.JPG", "Lemurbaby", "CC BY-SA 3.0"),
+    "frei-tsarasaotra.jpg": ('Parc Tsarasaotra.jpg', 'Mathieu Berthelot', 'CC BY-SA 4.0'),
+    "frei-bandro-alaotra.jpg": ('Hapalemur alaotrensis 252512550.jpg', 'Tony King', 'CC BY 4.0'),
+    "frei-montagne-des-francais.jpg": ('Montagne des Francais Antsiranana Madagascar - panoramio.jpg', 'Hiroki Ogawa', 'CC BY 3.0'),
+    "frei-tsimanampetsotsa.jpg": ('Lake Tsimanampetsotsa, south-western Madagascar (4315971898).jpg', 'Frank Vassen', 'CC BY 2.0'),
+    "frei-ambanja-markt.jpg": ('Bazary Be Ambanja.jpg', 'Chirocca77', 'CC BY 4.0'),
+    "frei-zombitse-baobab.jpg": ('Zombitse National Park Madagascar baobab.jpg', 'NH53', 'CC BY 2.0'),
+    "frei-tsiribihina-piroge.jpg": ('Tsiribihina Pirog.jpg', 'Gloumouth1', 'CC BY-SA 3.0'),
+    "frei-pangalanes.jpg": ('Canal de pangalane, Manambato Madagascar.jpg', 'NP023', 'CC BY-SA 4.0'),
+    "frei-toamasina.jpg": ('Boulevard Labourdonnais Toamasina.jpg', 'Privatemajory', 'CC BY-SA 4.0'),
+    "frei-nosy-komba-maki.jpg": ('Lémur negro (Eulemur macaco), Nosy Komba, Madagascar, 2025-09-12, DD 13.jpg', 'Diego Delso', 'CC BY-SA 4.0'),
 }
 
 
