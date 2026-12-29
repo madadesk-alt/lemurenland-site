@@ -203,3 +203,13 @@ def anwenden(out):
         s = _bilder(s, out, cache)
         s = s.replace("</head>", "".join(kopf) + "</head>", 1)
         datei.write_text(s, encoding="utf-8")
+
+
+# Bestätigungsdatei für die Google Search Console (nach allen anderen Schritten, damit sie unverändert bleibt)
+GOOGLE_DATEI = "google3c62939ce5443dee.html"
+_anwenden_ohne_google = anwenden
+
+
+def anwenden(out):
+    _anwenden_ohne_google(out)
+    (out / GOOGLE_DATEI).write_text(f"google-site-verification: {GOOGLE_DATEI}", encoding="utf-8")
