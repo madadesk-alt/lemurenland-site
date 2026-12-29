@@ -106,7 +106,14 @@ def _laden(content):
     if not ordner.exists():
         return None
     lies = lambda n: json.loads((ordner / n).read_text(encoding="utf-8"))
-    return dict(orte=lies("orte-de.json"), orte_en=lies("orte-en.json"), monate=lies("monate.json"),
+    orte, orte_en = lies("orte-de.json"), lies("orte-en.json")
+    # Weitere Orte in orte-de-2.json, orte-de-3.json ... (eine Datei pro Paket, damit keine zu groß wird)
+    for datei in sorted(ordner.glob("orte-de-*.json")):
+        gesehen = {o["slug"] for o in orte}
+        orte += [o for o in json.loads(datei.read_text(encoding="utf-8")) if o["slug"] not in gesehen]
+    for datei in sorted(ordner.glob("orte-en-*.json")):
+        orte_en.update(json.loads(datei.read_text(encoding="utf-8")))
+    return dict(orte=orte, orte_en=orte_en, monate=lies("monate.json"),
                 klima=json.loads((content / "reisezeit.json").read_text(encoding="utf-8")))
 
 
