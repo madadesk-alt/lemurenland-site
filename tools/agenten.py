@@ -85,6 +85,23 @@ def _schema(s, rel):
     return ""
 
 
+def _markdownify_laden():
+    """markdownify bei Bedarf nachinstallieren (der Build-Server hat es nicht vorinstalliert)."""
+    try:
+        import markdownify  # noqa: F401
+        return True
+    except Exception:
+        pass
+    import subprocess
+    import sys
+    try:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "markdownify"], check=True, timeout=180)
+        import markdownify  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
 def _markdown(s, rel):
     try:
         from markdownify import markdownify
@@ -134,6 +151,7 @@ HTACCESS_MD = (
 
 def anwenden(out):
     zahl_md = 0
+    _markdownify_laden()
     for datei in sorted(out.rglob("index.html")):
         rel = _rel(datei, out)
         if rel.startswith("/vorschau/"):
