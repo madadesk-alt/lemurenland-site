@@ -19,17 +19,17 @@ TEXTE = {
 }
 
 CSS = """<style>
-.ll-zust{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;background:#1F2933;color:#F5F7FA;
-padding:18px 20px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-family:'Josefin Sans',system-ui,sans-serif;font-size:15px;line-height:1.5}
+.ll-zust{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;background:#FFFFFF;color:#1F2933;border:1px solid #E4E7EB;border-top:4px solid #E47B02;
+padding:18px 20px;border-radius:10px;box-shadow:0 8px 30px rgba(31,41,51,.18);font-family:'Josefin Sans',system-ui,sans-serif;font-size:15px;line-height:1.5}
 .ll-zust[hidden]{display:none}
-.ll-zust strong{display:block;font-size:17px;margin-bottom:6px;color:#fff}
+.ll-zust strong{display:block;font-size:17px;margin-bottom:6px;color:#1F2933}
 .ll-zust p{margin:0 0 14px}
-.ll-zust a{color:#F5A142}
+.ll-zust a{color:#A35400}
 .ll-zust .knoepfe{display:flex;gap:10px;flex-wrap:wrap}
 .ll-zust button{flex:1 1 140px;padding:11px 14px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;border:2px solid #E47B02}
-.ll-zust .ja{background:#E47B02;color:#fff}
-.ll-zust .nein{background:transparent;color:#fff}
-.ll-zust button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ll-zust .ja{background:#E47B02;color:#1F2933}
+.ll-zust .nein{background:#fff;color:#1F2933}
+.ll-zust button:focus-visible{outline:3px solid #1F2933;outline-offset:2px}
 </style>"""
 
 JS = """<script>
