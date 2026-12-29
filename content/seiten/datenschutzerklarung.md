@@ -48,7 +48,15 @@ Schriften und Fotos liegen auf unserem eigenen Server. Beim Besuch der Website w
 
 ## Cookies und Statistik
 
-Diese Website setzt keine Cookies und verwendet keine Analyse- oder Werbedienste.
+Ohne Ihre Zustimmung setzt diese Website keine Cookies und lädt keine Analysedienste.
+
+Beim ersten Besuch fragen wir Sie in einem Hinweisfenster, ob wir Google Analytics verwenden dürfen. Erst wenn Sie auf „Akzeptieren“ klicken, wird Google Analytics geladen. Ihre Entscheidung speichern wir im lokalen Speicher Ihres Browsers, nicht in einem Cookie, damit wir nicht bei jedem Seitenaufruf neu fragen. Sie können sie jederzeit über den Link „Cookie-Einstellungen“ unten auf jeder Seite ändern.
+
+**Google Analytics.** Mit Ihrer Einwilligung nutzen wir Google Analytics 4, einen Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google Analytics setzt Cookies und erfasst, wie Sie die Website nutzen, zum Beispiel aufgerufene Seiten, Verweildauer, ungefähre Herkunft (Land, Region), Gerätetyp und Browser. IP-Adressen werden in Google Analytics 4 nicht gespeichert. Daten können auch an Server der Google LLC in den USA übertragen werden; Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert. Die Daten werden nach 14 Monaten gelöscht.
+
+Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, über den Link „Cookie-Einstellungen“. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter policies.google.com/privacy.
+
+**Wetterdaten.** Auf der Seite „Beste Reisezeit“ zeigen wir das aktuelle Wetter in Madagaskar. Dafür ruft Ihr Browser die Werte direkt beim Wetterdienst Open-Meteo (open-meteo.com) ab. Dabei wird Ihre IP-Adresse an Open-Meteo übermittelt, weil das technisch nötig ist, um die Daten auszuliefern. Cookies werden dabei nicht gesetzt. Rechtsgrundlage ist unser berechtigtes Interesse, aktuelle Reiseinformationen anzuzeigen (Art. 6 Abs. 1 lit. f DSGVO).
 
 ## SSL-Verschlüsselung
 

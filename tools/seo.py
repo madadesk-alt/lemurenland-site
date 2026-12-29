@@ -212,4 +212,6 @@ _anwenden_ohne_google = anwenden
 
 def anwenden(out):
     _anwenden_ohne_google(out)
+    import analytik
+    analytik.anwenden(out)
     (out / GOOGLE_DATEI).write_text(f"google-site-verification: {GOOGLE_DATEI}", encoding="utf-8")
