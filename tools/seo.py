@@ -215,3 +215,13 @@ def anwenden(out):
     import analytik
     analytik.anwenden(out)
     (out / GOOGLE_DATEI).write_text(f"google-site-verification: {GOOGLE_DATEI}", encoding="utf-8")
+
+
+# llms.txt (Übersicht für KI-Assistenten), ganz am Ende aus den fertigen Seiten erzeugt
+_anwenden_ohne_llms = anwenden
+
+
+def anwenden(out):
+    _anwenden_ohne_llms(out)
+    import llms
+    llms.anwenden(out)
