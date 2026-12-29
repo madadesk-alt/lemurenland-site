@@ -13,7 +13,7 @@ tags:
 - Palmarium
 ---
 
-Auf einer Nachtwanderung bleibt der Guide stehen und richtet seine Lampe auf ein Blatt, kaum einen halben Meter über dem Boden. Erst sehen Sie nichts. Dann erkennen Sie etwas Braunes, nicht länger als ein Daumennagel, mit kleinen Zacken auf dem Rücken. Das ist eine Brookesia, ein Blattchamäleon. Manche Arten passen bequem auf eine Fingerkuppe.
+Auf einer Nachtwanderung bleibt der Guide stehen und richtet seine Lampe auf ein Blatt, kaum einen halben Meter über dem Boden. Erst nach einer Weile erkennen Sie etwas Braunes, nicht länger als ein Daumennagel, mit kleinen Zacken auf dem Rücken. Das ist eine Brookesia, ein Blattchamäleon. Manche Arten passen bequem auf eine Fingerkuppe.
 
 ## Was Blattchamäleons ausmacht
 
@@ -29,11 +29,11 @@ Brookesia nana ist bisher nur aus diesem einen Wald bekannt, und der wird durch 
 
 ## Brookesia nofy: entdeckt auf Urlaubsfotos
 
-Die zweite Art hat eine Geschichte, die mit Reisenden beginnt. Gäste am Pangalanes-Kanal stellten Fotos von winzigen Chamäleons ins Internet. Forscher wurden aufmerksam, zwei madagassische Biologinnen suchten vor Ort und fanden die Tiere. 2024 wurde die Art beschrieben und nach dem Ort Ankanin'ny Nofy benannt, gleich neben dem Palmarium. Ein Männchen ist gut 33 Millimeter lang.
+Gäste am Pangalanes-Kanal stellten Fotos von winzigen Chamäleons ins Internet. Forscher wurden aufmerksam, zwei madagassische Biologinnen suchten vor Ort und fanden die Tiere. 2024 wurde die Art beschrieben und nach dem Ort Ankanin'ny Nofy benannt, gleich neben dem Palmarium. Ein Männchen ist gut 33 Millimeter lang.
 
 Brookesia nofy ist das erste Blattchamäleon, das im Küstenwald gefunden wurde. Dieser Wald wächst auf Sand direkt hinter dem Strand und gehört zu den am stärksten bedrohten Lebensräumen der Insel. Nur noch etwa ein Zehntel davon ist erhalten. Die Art hat in einem privaten Schutzgebiet überlebt, in dem der Wald seit rund zwanzig Jahren wieder wachsen darf. In einem größeren Waldstück in der Nähe haben Buschfeuer dagegen einen großen Teil zerstört.
 
-Die Forscher ziehen daraus einen klaren Schluss: Solange Besucher kommen, um Lemuren und Chamäleons zu sehen, haben diese kleinen Waldstücke einen Wert für die Menschen vor Ort. Sie besuchen das Palmarium auf unserer Reise [Osten und Sainte-Marie](/reisen/osten-und-sainte-marie/) und auf der [Orchideenreise](/reisen/orchideenreise/). Mehr zur Gegend lesen Sie im Reiseführer unter [Pangalanes-Kanal](/reisefuehrer/pangalanes/).
+Die Forscher sehen darin auch eine Aufgabe für den Tourismus: Solange Besucher kommen, um Lemuren und Chamäleons zu sehen, haben diese kleinen Waldstücke einen Wert für die Menschen vor Ort. Sie besuchen das Palmarium auf unserer Reise [Osten und Sainte-Marie](/reisen/osten-und-sainte-marie/) und auf der [Orchideenreise](/reisen/orchideenreise/). Mehr zur Gegend lesen Sie im Reiseführer unter [Pangalanes-Kanal](/reisefuehrer/pangalanes/).
 
 ## Wo Sie Blattchamäleons sehen
 
