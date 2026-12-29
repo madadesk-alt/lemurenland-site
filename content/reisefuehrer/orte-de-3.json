@@ -1,0 +1,538 @@
+[
+ {
+  "slug": "ifaty",
+  "name": "Ifaty und Mangily",
+  "region": "Süden",
+  "bild": "/bilder/frei-ifaty-pirogen.jpg",
+  "bild_alt": "Segelpirogen der Vezo-Fischer vor Ifaty",
+  "titel": "Ifaty und Mangily: Riff, Dornwald und Fischerdörfer bei Tuléar",
+  "description": "Ifaty und Mangily nördlich von Tuléar: Schnorcheln am Riff, Segelpirogen der Vezo, das Reservat Reniala mit Baobabs und Dornwald und einige der besten Vogelplätze des Südens.",
+  "kurz": "Fischerdörfer am Riff, dahinter Dornwald mit Baobabs und seltenen Vögeln.",
+  "lead": "Morgens fahren die Vezo mit ihren Segelpirogen hinaus aufs Meer, abends kommen sie mit dem Fang zurück an den Strand. Ifaty und das Nachbardorf Mangily liegen knapp eine Stunde nördlich von Tuléar, an einer Küste, die von einem langen Riff geschützt wird.",
+  "abschnitte": [
+   [
+    "Am Meer",
+    "Das Riff liegt ein Stück vor dem Strand. Mit einer Piroge fahren Sie hinaus und schnorcheln zwischen Korallen und Fischen. Von Juli bis September ziehen Buckelwale an der Küste vorbei, oft sehen Sie sie schon vom Boot aus. Die Strände sind breit und ruhig, Baden geht bei Flut am besten."
+   ],
+   [
+    "Im Dornwald",
+    "Gleich hinter den Dörfern beginnt der Dornwald. Im Reservat Reniala gehen Sie zwischen dicken Baobabs und den stacheligen Didiereaceen, die nur im Süden Madagaskars wachsen. Für Vogelfreunde ist Mangily einer der wichtigsten Orte des Landes: Hier leben die Langschwanz-Erdracke und die Stelzenralle, die man fast nirgends sonst sieht. Gehen Sie dafür bei Sonnenaufgang los, später am Tag wird es heiß und still."
+   ],
+   [
+    "Gut zu wissen",
+    "Ifaty ist ein guter Ort, um nach der Fahrt über die RN7 ein paar Tage auszuruhen. Planen Sie zwei bis drei Nächte ein. Für die Vögel im Dornwald brauchen Sie einen örtlichen Guide, er kennt die Plätze und die Rufe."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Südwesten, nördlich von Tuléar"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "2 bis 3 Nächte"
+   ]
+  ],
+  "reisen": [
+   "ifaty-riff",
+   "rn7-und-anakao",
+   "sued-madagaskar",
+   "ost-und-sued-madagaskar",
+   "vogelreise",
+   "madaschleife"
+  ]
+ },
+ {
+  "slug": "windsor-castle",
+  "name": "Windsor Castle",
+  "region": "Norden",
+  "bild": "/bilder/frei-nosy-hara.jpg",
+  "bild_alt": "Die Inseln von Nosy Hara vor der Baie du Courrier",
+  "titel": "Windsor Castle: der Felsen mit Rundblick über den Norden",
+  "description": "Windsor Castle westlich von Diego Suarez: ein 391 Meter hoher Felsen mit Resten eines alten Militärpostens und Blick über die Bucht, die Baie du Courrier und zwei Meere. Anfahrt und Aufstieg.",
+  "kurz": "Ein steiler Felsen mit altem Militärposten und Blick über zwei Meere.",
+  "lead": "Etwa 40 Kilometer westlich von Diego Suarez ragt ein Felsblock 391 Meter aus der Ebene. Er heißt Windsor Castle. Wer oben steht, sieht im Osten die Bucht von Diego und den Indischen Ozean, im Westen die Straße von Mosambik.",
+  "abschnitte": [
+   [
+    "Der Weg dorthin",
+    "Die Piste von Diego führt an Mangoplantagen, Dörfern und den Salinen vorbei. Die Fahrt ist holprig, aber schon der Weg lohnt sich. Am Fuß des Felsens beginnt ein steiler Pfad nach oben. Unterwegs und auf dem Gipfel finden Sie Reste des alten Wachpostens, Mauern und in den Fels gehauene Stufen."
+   ],
+   [
+    "Oben",
+    "Der Blick reicht in alle Richtungen: über die Bucht von Diego bis zur Montagne d'Ambre, nach Süden über die Ebene und die Salinen, nach Westen auf die Baie du Courrier und die Inseln von Nosy Hara. Unten an der Baie du Courrier liegt das Dorf Ampasindava, von dem aus Boote zum Meeresschutzgebiet Nosy Hara fahren."
+   ],
+   [
+    "Gut zu wissen",
+    "Der Ausflug füllt einen ganzen Tag. Starten Sie früh, im Laufe des Vormittags wird es am Felsen sehr heiß. Feste Schuhe, Wasser und Sonnenschutz gehören in den Rucksack. Der Aufstieg ist steil, Trittsicherheit hilft."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, westlich von Diego Suarez"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein Tag"
+   ]
+  ],
+  "reisen": [
+   "nord-madagaskar",
+   "grosse-rundreise"
+  ]
+ },
+ {
+  "slug": "nosy-mamoko",
+  "name": "Nosy Mamoko",
+  "region": "Norden",
+  "bild": "/bilder/frei-pirogue-nosy-be.jpg",
+  "bild_alt": "Eine Auslegerpiroge in den Gewässern um Nosy Be",
+  "titel": "Nosy Mamoko: die stille Insel im Archipel von Nosy Be",
+  "description": "Nosy Mamoko gehört zu den am wenigsten besuchten Inseln rund um Nosy Be: Fischerdorf, Wald mit Lemuren, Mangroven und Orte, die fady sind. Anreise mit dem Boot und Tipps.",
+  "kurz": "Ein Fischerdorf, Wald mit Lemuren und kaum Besucher.",
+  "lead": "Unter den Inseln rund um Nosy Be ist Nosy Mamoko die, von der die wenigsten Gäste gehört haben. Hier leben vor allem Fischer, ein großer Teil der Insel ist mit Wald bedeckt, und am Ufer wachsen Mangroven.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Im Dorf sehen Sie, wie die Fischer ihre Netze flicken und die Pirogen an den Strand ziehen. Im Wald und zwischen den Mangobäumen leben Lemuren, mit einem Guide aus dem Dorf finden Sie sie leichter. Wer Zeit hat, geht ins Innere der Insel, dort ist es ruhiger als an der Küste."
+   ],
+   [
+    "Gut zu wissen",
+    "Für die Sakalava der Gegend hat die Insel eine besondere Geschichte, einige Orte sind fady, also tabu. Fragen Sie im Dorf, wo Sie hingehen dürfen, und halten Sie sich daran. Mit dem Boot fahren Sie von Nosy Be je nach Abfahrtsort ein bis zwei Stunden. Unterkünfte gibt es kaum, die meisten kommen für einen Tag."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, im Archipel von Nosy Be"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein Tag"
+   ]
+  ],
+  "reisen": [
+   "nosy-be"
+  ]
+ },
+ {
+  "slug": "nosy-kisimasy",
+  "name": "Nosy Kisimasy",
+  "region": "Norden",
+  "bild": "/bilder/frei-pirogenbau.jpg",
+  "bild_alt": "Bau einer Piroge in einem Fischerdorf",
+  "titel": "Nosy Kisimasy: kleine Insel mit einem Fischerdorf bei Nosy Be",
+  "description": "Nosy Kisimasy ist eine kleine Insel mit einem einzigen Fischerdorf, rund eine Stunde mit dem Boot von Nosy Be. Strand, Schnorcheln und Ruhe für einen halben Tag.",
+  "kurz": "Eine kleine Insel mit einem Fischerdorf, eine Bootsstunde von Nosy Be.",
+  "lead": "Nosy Kisimasy ist klein genug, um sie in kurzer Zeit zu umrunden. Es gibt ein Fischerdorf, Strand und Wasser, sonst nicht viel. Genau deshalb fahren manche Gäste hierher, wenn ihnen die bekannten Inseln zu belebt sind.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Sie gehen am Strand entlang, schauen den Fischern zu und schnorcheln vor der Küste. Nehmen Sie Maske und Schnorchel selbst mit. Wer mag, verbindet die Insel mit einer längeren Bootstour zu anderen Inseln der Gegend."
+   ],
+   [
+    "Gut zu wissen",
+    "Die Überfahrt von Nosy Be dauert etwa eine Stunde. Ein halber Tag reicht. Bringen Sie Wasser, Sonnenschutz und etwas zu essen mit, auf der Insel gibt es kaum Verpflegung. Die ruhigsten Monate sind April bis November."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, bei Nosy Be"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein halber Tag"
+   ]
+  ],
+  "reisen": [
+   "nosy-be"
+  ]
+ },
+ {
+  "slug": "antoetra",
+  "name": "Antoetra",
+  "region": "Hochland",
+  "bild": "/bilder/frei-antoetra.jpg",
+  "bild_alt": "Das Dorf Antoetra im Land der Zafimaniry",
+  "titel": "Antoetra: das Tor zu den Dörfern der Zafimaniry",
+  "description": "Antoetra südöstlich von Ambositra ist der Ausgangspunkt für Wanderungen zu den Zafimaniry, deren Holzkunst die UNESCO schützt. Anreise über die Piste, Häuser ohne Nägel und Tipps für den Besuch.",
+  "kurz": "Ein Dorf in den Bergen, Ausgangspunkt zu den Holzschnitzern der Zafimaniry.",
+  "lead": "Etwa 40 Kilometer südöstlich von Ambositra endet die Piste in einem Dorf aus Holzhäusern. Antoetra ist der bekannteste Ort der Zafimaniry, eines Volkes, dessen Holzschnitzkunst die UNESCO als Kulturerbe der Menschheit führt.",
+  "abschnitte": [
+   [
+    "Häuser aus Holz",
+    "Die Zafimaniry bauen ihre Häuser ohne Nägel, die Teile werden ineinander gesteckt. Fensterläden, Türen und Pfosten tragen geometrische Muster, die von Generation zu Generation weitergegeben werden. Jedes Motiv hat eine Bedeutung, Ihr Guide erklärt sie Ihnen gern. In Antoetra können Sie Schnitzern bei der Arbeit zusehen."
+   ],
+   [
+    "Weiter zu Fuß",
+    "Antoetra selbst hat sich durch die vielen Besucher verändert, die meisten kommen nur bis hierher. Die ursprünglicheren Dörfer liegen weiter in den Bergen und sind nur zu Fuß erreichbar, über Pfade durch Hügel und Reste von Wald. Wer dort übernachten will, schläft bei Familien im Dorf, einfach und herzlich."
+   ],
+   [
+    "Gut zu wissen",
+    "Von Ambositra fahren Sie über eine Piste, die in der Regenzeit schwierig wird. Bringen Sie warme Kleidung mit, nachts ist es in den Bergen kühl. Fotografieren Sie Menschen nur nach Nachfrage, und kaufen Sie Schnitzereien lieber direkt bei den Handwerkern."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Hochland, südöstlich von Ambositra"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein Tag bis mehrere Tage zu Fuß"
+   ]
+  ],
+  "reisen": [
+   "zafimaniry"
+  ]
+ },
+ {
+  "slug": "lokobe",
+  "name": "Lokobe",
+  "region": "Norden",
+  "bild": "/bilder/frei-lokobe-mausmaki.jpg",
+  "bild_alt": "Ein Mausmaki im Nationalpark Lokobe",
+  "titel": "Lokobe: der letzte Regenwald von Nosy Be",
+  "description": "Der Nationalpark Lokobe im Südosten von Nosy Be: Anfahrt mit der Piroge, Mohrenmakis, Wieselmakis, Boas und winzige Blattchamäleons. Ablauf, beste Tageszeit und Tipps.",
+  "kurz": "Der letzte Regenwald auf Nosy Be, erreichbar mit der Piroge.",
+  "lead": "Im Südosten von Nosy Be steht noch der Wald, der früher fast die ganze Insel bedeckte. Lokobe ist heute Nationalpark, und am schönsten kommen Sie mit der Piroge hin, vorbei an Mangroven und kleinen Buchten.",
+  "abschnitte": [
+   [
+    "Was Sie dort sehen",
+    "Auf den Wegen im Wald sehen Sie Mohrenmakis, bei denen die Männchen schwarz und die Weibchen braun sind. Tagsüber schlafen Wieselmakis in Baumhöhlen und schauen manchmal heraus. Ihr Guide zeigt Ihnen Boas, Pantherchamäleons und auf dem Waldboden Brookesia minima, eines der kleinsten Chamäleons der Welt. Mit etwas Geduld finden Sie auch Mausmakis."
+   ],
+   [
+    "Wie der Besuch abläuft",
+    "Meist fahren Sie mit dem Wagen ins Fischerdorf Ampasipohy und steigen dort in eine Piroge. Nach einer gut halbstündigen Fahrt beginnt der Rundgang mit einem örtlichen Guide. Viele Ausflüge enden mit einem Mittagessen im Dorf."
+   ],
+   [
+    "Gut zu wissen",
+    "Am Vormittag sind die Tiere aktiver und die Hitze ist erträglicher. Tragen Sie feste Schuhe und nehmen Sie Mückenschutz mit. Für Blattchamäleons lohnt sich eine Nachtwanderung am Waldrand, fragen Sie danach."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, Südosten von Nosy Be"
+   ],
+   [
+    "Beste Zeit",
+    "April bis Dezember"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein halber Tag"
+   ]
+  ],
+  "reisen": [
+   "nosy-be",
+   "chamaeleon-reise",
+   "nord-madagaskar"
+  ]
+ },
+ {
+  "slug": "sakay",
+  "name": "Sakay",
+  "region": "Hochland",
+  "bild": "/bilder/frei-sakay.jpg",
+  "bild_alt": "Ankadinondry-Sakay im Westen des Hochlands",
+  "titel": "Sakay: die Geschichte von Babetville im Westen des Hochlands",
+  "description": "Sakay im Mittleren Westen Madagaskars: von 1952 bis 1977 lebten hier Familien aus La Réunion in der Siedlung Babetville. Was davon geblieben ist und wie der Ort auf dem Weg nach Westen liegt.",
+  "kurz": "Rote Hügel im Westen und eine Siedlung, die Familien aus La Réunion gegründet haben.",
+  "lead": "Rund 150 Kilometer westlich von Antananarivo werden die Hügel rot und weit. Hier, an den Ufern der Sakay, gründeten Familien aus La Réunion ab 1952 eine Siedlung mitten im Grasland. Sie hieß Babetville, heute heißt der Ort Ankadinondry-Sakay.",
+  "abschnitte": [
+   [
+    "Eine Siedlung aus dem Nichts",
+    "Die ersten Familien kamen 1952 und machten aus dem kargen Land ein großes landwirtschaftliches Projekt. Sie bauten Häuser, legten Felder an und hielten Vieh. Nach der Unabhängigkeit Madagaskars wurde das Projekt schrittweise beendet, 1977 verließen die letzten Familien den Ort. Auf dem Friedhof sind die Spuren dieser Zeit noch zu sehen, und in La Réunion ist die Geschichte bis heute vielen bekannt."
+   ],
+   [
+    "Gut zu wissen",
+    "Sakay liegt an der Straße von Antananarivo nach Tsiroanomandidy, also auf dem Weg in den Westen. Für einen kurzen Halt reicht eine Stunde."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Mittlerer Westen, an der RN1"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 bis 2 Stunden"
+   ]
+  ],
+  "reisen": []
+ },
+ {
+  "slug": "baie-de-diego",
+  "name": "Bucht von Diego Suarez",
+  "region": "Norden",
+  "bild": "/bilder/frei-pain-de-sucre.jpg",
+  "bild_alt": "Der Pain de Sucre in der Bucht von Diego Suarez",
+  "titel": "Die Bucht von Diego Suarez und der Pain de Sucre",
+  "description": "Die Bucht von Diego Suarez im Norden Madagaskars, eine der größten Buchten der Welt: der heilige Pain de Sucre, Ramena, die Durchfahrt zum Smaragdmeer und der beste Blick von oben.",
+  "kurz": "Eine riesige Bucht mit einem heiligen Inselkegel in der Mitte.",
+  "lead": "Diego Suarez liegt an einer Bucht, die so groß ist, dass sie oft unter den größten der Welt genannt wird. Mehrere Arme reichen tief ins Land, und mitten im Wasser steht ein kleiner grüner Kegel: der Pain de Sucre, auf Madagassisch Nosy Lonjo.",
+  "abschnitte": [
+   [
+    "Der Pain de Sucre",
+    "Die kleine Vulkaninsel ist für die Menschen der Gegend heilig und fady. Besucher betreten sie nicht, sie bleiben im Boot oder schauen von der Küste aus. Am schönsten sehen Sie den Kegel vom Ufer gegenüber der Stadt oder vom Wasser aus."
+   ],
+   [
+    "Rund um die Bucht",
+    "An der Einfahrt zur Bucht liegt Ramena mit seinem Strand. Von dort fahren die Boote hinaus zum Smaragdmeer vor der Küste. Wer die Bucht als Ganzes sehen will, steigt auf die Montagne des Français oder fährt nach Windsor Castle, von beiden Orten liegt sie unter Ihnen."
+   ],
+   [
+    "Gut zu wissen",
+    "Von etwa Mai bis September weht ein kräftiger Wind, dann ist es auf dem Wasser am Vormittag ruhiger. Für eine Bootsfahrt in der Bucht und einen Tag in Ramena brauchen Sie mindestens zwei Nächte in Diego."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Norden, an der Stadt Diego Suarez"
+   ],
+   [
+    "Beste Zeit",
+    "April bis Dezember"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 bis 2 Tage"
+   ]
+  ],
+  "reisen": [
+   "nord-madagaskar",
+   "smaragdmeer",
+   "grosse-rundreise"
+  ]
+ },
+ {
+  "slug": "vavavato",
+  "name": "Vavavato",
+  "region": "Hochland",
+  "bild": "/bilder/frei-ankaratra-faratsiho.jpg",
+  "bild_alt": "Berglandschaft bei Faratsiho im Hochland",
+  "titel": "Vavavato: Trekking in einem fast unbekannten Bergmassiv",
+  "description": "Das Vavavato-Massiv im Hochland Madagaskars: rosa Granit, Bergseen und Dörfer auf 2.000 Metern, mehrtägiges Trekking mit Zelt ab Faratsiho oder Betafo. Was Sie erwartet und was Sie brauchen.",
+  "kurz": "Rosa Granit, Bergseen und Dörfer auf 2.000 Metern, nur zu Fuß.",
+  "lead": "Weniger als 150 Kilometer von Antananarivo entfernt liegt ein Gebirge, das kaum auf einer Reisekarte steht. Im Vavavato ragen Kuppen aus rosa Granit auf, zwischen ihnen liegen Seen, und die Dörfer in den Tälern gehören zu den höchstgelegenen des Landes.",
+  "abschnitte": [
+   [
+    "Was Sie dort erleben",
+    "Mehrere Gipfel erreichen über 2.200 Meter, die Täler liegen um 2.000 Meter. Sie wandern über Granitplatten, an Bergseen vorbei und durch Dörfer, in denen selten Fremde vorbeikommen. Das Licht ist klar, die Luft kühl, die Landschaft erinnert eher an ein Hochgebirge als an das Bild, das die meisten von Madagaskar haben."
+   ],
+   [
+    "Gut zu wissen",
+    "Das Vavavato ist eine Reise für Wanderer in guter Form. Ein Trekking dauert fünf bis sechs Tage mit fünf bis sieben Stunden Gehzeit am Tag, Ausgangspunkt ist Faratsiho oder Betafo. Geschlafen wird im Zelt, Träger und ein Koch aus der Gegend kommen mit. Nachts kann es empfindlich kalt werden, ein warmer Schlafsack und eine gute Jacke sind Pflicht. Die beste Zeit ist die Trockenzeit."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Hochland, zwischen Faratsiho und Betafo"
+   ],
+   [
+    "Beste Zeit",
+    "April bis Oktober"
+   ],
+   [
+    "Zeit vor Ort",
+    "5 bis 6 Tage Trekking"
+   ]
+  ],
+  "reisen": []
+ },
+ {
+  "slug": "lokaro",
+  "name": "Bucht von Lokaro",
+  "region": "Süden",
+  "bild": "/bilder/frei-evatraha.jpg",
+  "bild_alt": "Küstenweg bei Evatraha nahe der Bucht von Lokaro",
+  "titel": "Bucht von Lokaro: Lagunen und Buchten bei Fort-Dauphin",
+  "description": "Die Bucht von Lokaro nordöstlich von Fort-Dauphin: mit der Piroge durch Lagunen, weiße Buchten, Küstenwald und Kannenpflanzen. Anreise über Evatraha und Tipps für den Tagesausflug.",
+  "kurz": "Lagunen, weiße Buchten und Küstenwald, mit der Piroge erreichbar.",
+  "lead": "Nordöstlich von Fort-Dauphin reihen sich Buchten, Lagunen und grüne Hügel aneinander. Lokaro ist der schönste Teil davon, und der Weg dorthin führt zum Schluss übers Wasser.",
+  "abschnitte": [
+   [
+    "Der Weg dorthin",
+    "Über eine Piste fahren Sie bis zum Fischerdorf Evatraha. Von dort geht es mit der Piroge durch Lagunen und einen Kanal, vorbei an Mangroven und Fischern, bis in die Bucht. Je nach Wind und Wasserstand dauert das eine gute Stunde."
+   ],
+   [
+    "Was Sie dort erleben",
+    "In der Bucht liegen kleine Strände mit weißem Sand und klarem Wasser, an geschützten Stellen können Sie schnorcheln. Hinter den Stränden wächst Küstenwald, und an feuchten Stellen finden Sie Kannenpflanzen, die Insekten fangen. Wer gut zu Fuß ist, folgt einem Pfad über die Hügel und hat von oben den Blick auf mehrere Buchten zugleich."
+   ],
+   [
+    "Gut zu wissen",
+    "Der Ausflug füllt einen Tag. Nehmen Sie Badesachen, Sonnenschutz und Wasser mit. Draußen am offenen Meer gibt es starke Strömungen, baden Sie nur in den geschützten Buchten. Es weht oft kräftiger Wind, dann wird die Fahrt mit der Piroge nass."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Südosten, nordöstlich von Fort-Dauphin"
+   ],
+   [
+    "Beste Zeit",
+    "April bis Dezember"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein Tag"
+   ]
+  ],
+  "reisen": [
+   "fort-dauphin-berenty"
+  ]
+ },
+ {
+  "slug": "mangoky",
+  "name": "Mangoky",
+  "region": "Westen",
+  "bild": "/bilder/frei-baobabs-morombe.jpg",
+  "bild_alt": "Baobabs bei Morombe, nahe der Mündung des Mangoky",
+  "titel": "Mangoky: Baobabwälder an einem der letzten wilden Flüsse",
+  "description": "Der Mangoky im Südwesten Madagaskars: ein großer Fluss zwischen Tuléar und Morombe, an dessen Ufern noch Wälder aus Grandidier-Baobabs stehen. Expedition mit Zelt, beste Zeit und was Sie wissen sollten.",
+  "kurz": "Ein großer Fluss im Südwesten, an dessen Ufern ganze Baobabwälder stehen.",
+  "lead": "Die meisten kennen Baobabs von der Allee bei Morondava, wo nur noch die Bäume stehen und der Wald drumherum verschwunden ist. Am Mangoky im Südwesten ist es anders: Hier wachsen Grandidier-Baobabs noch dicht an dicht, wie ein Wald.",
+  "abschnitte": [
+   [
+    "Der Fluss",
+    "Der Mangoky gehört zu den großen Flüssen Madagaskars. Er kommt aus dem Hochland und mündet nördlich von Morombe in die Straße von Mosambik. Straßen gibt es an seinem Unterlauf kaum, die Dörfer am Ufer leben vom Fluss, vom Fischfang und von den Feldern auf den Sandbänken."
+   ],
+   [
+    "Unterwegs am Mangoky",
+    "Wer hierher reist, ist mehrere Tage unterwegs, mit Geländewagen, zu Fuß und ein Stück mit der Piroge. Geschlafen wird im Zelt am Ufer, oft direkt unter Baobabs. Es ist eine Expedition, kein gewöhnlicher Ausflug, und wir planen sie nur auf Anfrage."
+   ],
+   [
+    "Gut zu wissen",
+    "Reisen ist nur in der Trockenzeit sinnvoll, in der Regenzeit tritt der Fluss über die Ufer. Es wird tagsüber sehr heiß, nachts angenehm. Rechnen Sie mit einfachen Bedingungen ohne Strom und Netz."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Südwesten, zwischen Tuléar und Morombe"
+   ],
+   [
+    "Beste Zeit",
+    "Mai bis Oktober"
+   ],
+   [
+    "Zeit vor Ort",
+    "mehrere Tage"
+   ]
+  ],
+  "reisen": []
+ },
+ {
+  "slug": "manambato",
+  "name": "Manambato",
+  "region": "Osten",
+  "bild": "/bilder/frei-pangalanes.jpg",
+  "bild_alt": "Der Pangalanes-Kanal bei Manambato",
+  "titel": "Manambato: Badesee und Bootsanleger am Pangalanes-Kanal",
+  "description": "Manambato am Rasoabe-See nahe Brickaville: Baden im ruhigen Süßwasser, weißer Sand und der Anleger für die Boote zum Palmarium und auf den Pangalanes-Kanal. Anfahrt und Tipps.",
+  "kurz": "Ein Dorf am See, Start für die Bootsfahrt zum Palmarium.",
+  "lead": "Kurz hinter Brickaville zweigt von der Straße nach Toamasina ein Weg zum Rasoabe-See ab. An seinem Ufer liegt Manambato, ein Dorf mit weißem Sand und ruhigem Wasser, und für die meisten Gäste der Ort, an dem die Fahrt auf dem Pangalanes beginnt.",
+  "abschnitte": [
+   [
+    "Am See",
+    "Anders als im Meer an der Ostküste, wo Strömung und Haie das Baden gefährlich machen, können Sie im Rasoabe-See ruhig schwimmen. Am Ufer liegen ein paar Unterkünfte, abends wird es still, und über dem Wasser geht die Sonne unter."
+   ],
+   [
+    "Weiter mit dem Boot",
+    "Von Manambato fahren die Boote auf den Pangalanes-Kanal und weiter zum Ampitabe-See mit dem Palmarium. Die Fahrt dauert etwa eine Stunde und führt durch eine Landschaft aus Wasser, Palmen und Fischerdörfern."
+   ],
+   [
+    "Gut zu wissen",
+    "Wenn Sie von Andasibe kommen, erreichen Sie Manambato gut am Nachmittag und fahren am nächsten Morgen weiter. Regen gibt es hier in jedem Monat, am trockensten ist es von September bis November."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Ostküste, bei Brickaville"
+   ],
+   [
+    "Beste Zeit",
+    "September bis Dezember"
+   ],
+   [
+    "Zeit vor Ort",
+    "1 Nacht"
+   ]
+  ],
+  "reisen": [
+   "orchideenreise",
+   "osten-und-sainte-marie"
+  ]
+ },
+ {
+  "slug": "palmarium",
+  "name": "Palmarium",
+  "region": "Osten",
+  "bild": "/bilder/frei-palmarium-vari.jpg",
+  "bild_alt": "Ein Schwarzweißer Vari im Palmarium",
+  "titel": "Palmarium: Lemuren, Orchideen und das Aye-Aye am Ampitabe-See",
+  "description": "Das Palmarium am Ampitabe-See: ein privates Reservat mit rund zehn Lemurenarten, Orchideen und Kannenpflanzen, nachts das Aye-Aye. Anreise per Boot, Ablauf und ehrliche Hinweise.",
+  "kurz": "Ein privates Reservat am Kanal, mit Lemuren aus nächster Nähe.",
+  "lead": "Am Ufer des Ampitabe-Sees liegt ein Wald voller Palmen, in dem Lemuren so nah kommen wie kaum anderswo. Das Palmarium ist ein privates Reservat von etwa 50 Hektar, erreichbar nur mit dem Boot.",
+  "abschnitte": [
+   [
+    "Was Sie dort sehen",
+    "Auf den Wegen begegnen Sie Varis, Sifakas, Kronenmakis und mit etwas Glück Indris. Die Tiere sind an Menschen gewöhnt und lassen sich aus der Nähe fotografieren. Zwischen den Palmen wachsen Orchideen und Kannenpflanzen. Seit 2024 weiß man, dass im Küstenwald nebenan ein eigenes Blattchamäleon lebt, Brookesia nofy."
+   ],
+   [
+    "Das Aye-Aye bei Nacht",
+    "Nach Einbruch der Dunkelheit fahren Sie mit dem Boot auf eine kleine Insel, auf der Aye-Ayes leben. Mit der Lampe sucht der Guide die Bäume ab, bis Sie das Tier mit den großen Ohren und dem langen Finger sehen. Für viele ist das der Höhepunkt der Reise an die Ostküste."
+   ],
+   [
+    "Gut zu wissen",
+    "Nicht alle Lemuren im Palmarium stammen ursprünglich von hier, einige Arten wurden angesiedelt. Wer Lemuren in ihrem natürlichen Wald erleben will, verbindet das Palmarium am besten mit Andasibe. Füttern Sie die Tiere nicht. Planen Sie zwei Nächte ein, Anfahrt ist über Manambato."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Ostküste, am Ampitabe-See"
+   ],
+   [
+    "Beste Zeit",
+    "September bis Dezember"
+   ],
+   [
+    "Zeit vor Ort",
+    "2 Nächte"
+   ]
+  ],
+  "reisen": [
+   "osten-und-sainte-marie",
+   "orchideenreise"
+  ]
+ }
+]
