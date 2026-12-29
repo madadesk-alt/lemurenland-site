@@ -385,5 +385,12 @@ def verlinken(out):
     for datei in out.rglob("*.html"):
         s = datei.read_text(encoding="utf-8")
         neu = s.replace('href="/#reisezeit"', f'href="{MONAT}"').replace('href="/en/#reisezeit"', f'href="{EN[1][1]}"')
+        # Im Kopfmenü steht der Reiseführer statt der Reisezeit
+        weiss = ' style="color:#FFFFFF;text-decoration:none"'
+        for a, b in ((f'<a href="{MONAT}">Reisezeit</a><a href="/uber-uns/">', f'<a href="{ORT}">Reiseführer</a><a href="/uber-uns/">'),
+                     (f'<a href="#reisezeit"{weiss}>Reisezeit</a>', f'<a href="{ORT}"{weiss}>Reiseführer</a>'),
+                     (f'<a href="{EN[1][1]}">When to go</a><a href="/en/about/">', f'<a href="{EN[0][1]}">Travel guide</a><a href="/en/about/">'),
+                     (f'<a href="#reisezeit"{weiss}>When to go</a>', f'<a href="{EN[0][1]}"{weiss}>Travel guide</a>')):
+            neu = neu.replace(a, b)
         if neu != s:
             datei.write_text(neu, encoding="utf-8")
