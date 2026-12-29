@@ -225,3 +225,23 @@ def anwenden(out):
     _anwenden_ohne_llms(out)
     import llms
     llms.anwenden(out)
+
+
+# Angaben zur Agentur vervollständigen (für Suchmaschinen und KI-Assistenten)
+ORGANISATION.update({
+    "description": "Lemurenland plant seit 2013 individuelle Rundreisen durch Madagaskar, mit eigenem Team vor Ort.",
+    "knowsLanguage": ["de", "en"],
+    "knowsAbout": ["Madagaskar", "Rundreisen", "Lemuren", "Nationalparks in Madagaskar"],
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+49 5401 59554",
+                     "email": "info@lemurenland.de", "availableLanguage": ["German", "English"],
+                     "url": DOMAIN + "/angebot-anfragen/"},
+})
+
+# Hilfen für KI-Agenten (strukturierte Daten, Markdown, Content-Signal, Formular-Werkzeug)
+_anwenden_ohne_agenten = anwenden
+
+
+def anwenden(out):
+    _anwenden_ohne_agenten(out)
+    import agenten
+    agenten.anwenden(out)
