@@ -186,7 +186,7 @@ _urlopen_original = _ur.urlopen
 # (beim ersten Abruf, also vor der Startseite). Texte: content/reisearten.json
 NEUE_REISEARTEN_WAS = [
     ("voegel", "Vögel beobachten", "Erdracken, Vangas und Kuas", "vogelreise"),
-    ("schnorcheln", "Schnorcheln und Tauchen", "Nosy Tanikely, Ifaty, Anakao", "ifaty-riff"),
+    ("schnorcheln", "Schnorcheln und Tauchen", "Nosy Tanikely, Ifaty, Anakao", "_schnorcheln"),
     ("solidarisch", "Solidarisch reisen", "Gemeindereservate, Dörfer, Handwerk", "zafimaniry"),
     ("chamaeleons", "Chamäleons und Reptilien", "Riesen, Winzlinge und Geckos", "chamaeleon-reise"),
 ]
@@ -206,6 +206,10 @@ def _reisearten_ergaenzen():
     if was is None or interessen is None:
         return
     _reisearten_ergaenzt = True
+    # eigene Bilder für Reisearten (Kreis auf der Startseite und Kopfbild der Seite)
+    bilder = getattr(haupt, "REISE_BILD", None)
+    if bilder is not None:
+        bilder.setdefault("_schnorcheln", "/bilder/frei-karettschildkroete-tanikely.jpg")
     da = {x[0] for x in was}
     was.extend(x for x in NEUE_REISEARTEN_WAS if x[0] not in da)
     da = {x[0] for x in interessen}
@@ -332,6 +336,7 @@ FREIE_BILDER = {
     "frei-tsarabanjina.jpg": ("Nosy Tsarabanjina Mitsio (49058006).jpeg", "Eric Drakar", "CC BY-SA 3.0"),
     "frei-tsarabanjina-felsen.jpg": ("Two of the Four Brothers.jpg", "VisitingMadagascar", "CC BY-SA 2.0"),
     "frei-ambositra.jpg": ("Ambositra skyline.JPG", "Lemurbaby", "CC BY-SA 3.0"),
+    "frei-karettschildkroete-tanikely.jpg": ("Tortuga carey (Eretmochelys imbricata), Nosy Tanikely, Madagascar, 2025-09-19, DD 90.jpg", "Diego Delso", "CC BY-SA 4.0"),
     "frei-ile-aux-nattes.jpg": ('Ile aux nattes, Madagascar (26067878865).jpg', 'krishna naudin', 'CC BY-SA 2.0'),
     "frei-ifaty-pirogen.jpg": ('Canoes Ifaty with sail 2.jpg', 'Smiley.toerist', 'CC BY-SA 3.0'),
     "frei-nosy-hara.jpg": ('Nosy hara 04.jpg', 'Ariarymadachoix', 'CC0'),
