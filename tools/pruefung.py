@@ -415,7 +415,8 @@ def _dauer_und_fragen(sprache):
                      + _a(r + "lemuren-naturreise/", "Naturreise zu den Lemuren") + ", " + _a(r + "sued-madagaskar/", "Süd-Madagaskar")
                      + " oder " + _a(r + "ost-und-sued-madagaskar/", "Ost- und Süd-Madagaskar") + "."),
                     ("21 Tage", "Eine echte Rundreise über die ganze Insel: die " + _a(r + "grosse-rundreise/", "große Madagaskar-Rundreise") + ".")],
-            mehr=_a(p + "wie-viele-tage-madagaskar/", "Mehr dazu: Wie viele Tage braucht man für Madagaskar?"))
+            mehr=_a(p + "wie-viele-tage-madagaskar/", "Mehr dazu: Wie viele Tage braucht man für Madagaskar?")
+                 + "<br>" + _a("/reisen/madagaskar-rundreise-und-baden/", "Rundreisen mit Strand und Badetagen"))
         fragen_h2 = "Häufige Fragen zur Madagaskar Rundreise"
         fragen = [
             ("Wann ist die beste Reisezeit für eine Madagaskar Rundreise?",
@@ -506,15 +507,91 @@ def _dauer_einfuegen(datei, rel):
     datei.write_text(s, encoding="utf-8")
 
 
-# ---------------------------------------------------------------- Seite "Madagaskar Rundreise 14 Tage"
+# ---------------------------------------------------------------- Sammelseiten unter /reisen/ (14 Tage, Rundreise und Baden)
 
 VIERZEHN = "/reisen/madagaskar-rundreise-14-tage/"
-VIERZEHN_TITEL = "Madagaskar Rundreise 14 Tage: Routen für zwei Wochen | Lemurenland"
-VIERZEHN_BESCHR = ("Madagaskar in zwei Wochen: sechs Rundreisen von 13 bis 15 Tagen durch Süden, Osten, Hochland und Regenwald. "
-                   "Mit privatem Fahrer, individuell an Ihre Wünsche angepasst.")
+BADEN = "/reisen/madagaskar-rundreise-und-baden/"
+
+ANFRAGE_KNOPF = ('<p style="margin:0 0 64px"><a href="/angebot-anfragen/" style="display:inline-block;background:#E47B02;color:#1F2933;'
+                 'font-weight:700;text-decoration:none;padding:14px 26px;border-radius:3px">Reise anfragen</a></p>')
+
+STRAENDE = {
+    "/reisen/madaschleife/": "Andavadoaka, Ifaty",
+    "/reisen/tiefer-sueden/": "Anakao, Nosy Ve",
+    "/reisen/osten-und-sainte-marie/": "Sainte-Marie",
+    "/reisen/nord-madagaskar/": "Ramena, Smaragdmeer, Nosy Be",
+    "/reisen/rn7-und-anakao/": "Anakao, Nosy Ve",
+    "/reisen/hochzeitsreise/": "Tsarabanjina, Nosy Be",
+    "/reisen/sued-madagaskar/": "Ifaty",
+    "/reisen/ost-und-sued-madagaskar/": "Ifaty",
+    "/reisen/grosse-rundreise/": "Ifaty, Smaragdmeer",
+}
+
+SAMMELSEITEN = [
+    dict(
+        pfad=VIERZEHN,
+        titel="Madagaskar Rundreise 14 Tage: Routen für zwei Wochen | Lemurenland",
+        beschr="Madagaskar in zwei Wochen: sechs Rundreisen von 13 bis 15 Tagen durch Süden, Osten, Hochland und Regenwald. "
+               "Mit privatem Fahrer, individuell an Ihre Wünsche angepasst.",
+        h1="Madagaskar Rundreise in 14 Tagen", kurzname="Madagaskar Rundreise 14 Tage",
+        listenname="Madagaskar Rundreisen von 13 bis 15 Tagen",
+        intro="Für eine erste Madagaskar-Reise empfehlen wir mindestens zwei Wochen. In dieser Zeit verbinden Sie zwei "
+              "Landschaften, ohne jeden Tag die Koffer zu packen. Hier sind unsere Rundreisen von 13 bis 15 Tagen. Jede passen wir an Ihre Zeit "
+              "und Ihre Wünsche an.",
+        h2_karten="Unsere Rundreisen für zwei Wochen",
+        auswahl=lambda href, tage: 13 <= tage <= 15,
+        spalte=None,
+        abschnitte=lambda: (
+            '<h2 class="reisen-h2">Mehr oder weniger Zeit?</h2>'
+            '<p class="intro-blog">Für eine Region reichen zehn bis zwölf Tage, zum Beispiel '
+            + _a("/reisen/osten-und-sainte-marie/", "Osten und Sainte-Marie") + " oder " + _a("/reisen/nord-madagaskar/", "Nord-Madagaskar")
+            + '. Wer den Osten, den Süden und den Westen in einer Reise sehen möchte, nimmt sich drei Wochen: Die '
+            + _a("/reisen/grosse-rundreise/", "große Madagaskar-Rundreise") + ' dauert 21 Tage. Alle Routen finden Sie in der '
+            + _a("/reisen/", "Übersicht unserer Rundreisen") + '. Warum die Entfernungen auf der Karte täuschen, erklärt unser Ratgeber '
+            + _a("/praktische-infos/wie-viele-tage-madagaskar/", "Wie viele Tage braucht man für Madagaskar?") + '.</p>'
+            '<h2 class="reisen-h2">Ihre zwei Wochen planen</h2>'
+            '<p class="intro-blog">Sagen Sie uns, wann Sie reisen möchten und was Ihnen wichtig ist. Wir schlagen Ihnen eine Route vor, '
+            'die in Ihre zwei Wochen passt.</p>' + ANFRAGE_KNOPF),
+        md_intro="Für eine erste Madagaskar-Reise empfehlen wir mindestens zwei Wochen. Hier sind unsere Rundreisen von 13 bis 15 Tagen:",
+    ),
+    dict(
+        pfad=BADEN,
+        titel="Madagaskar Rundreise und Baden: Routen mit Strand | Lemurenland",
+        beschr="Rundreise und Strand verbinden: neun Routen durch Madagaskar mit Tagen am Meer in Ifaty, Anakao, Nosy Be, "
+               "Sainte-Marie oder am Smaragdmeer. Mit privatem Fahrer, individuell geplant.",
+        h1="Madagaskar Rundreise mit Baden", kurzname="Madagaskar Rundreise und Baden",
+        listenname="Madagaskar Rundreisen mit Strandtagen",
+        intro="Nach Regenwald, Lemuren und langen Fahrtagen tun ein paar Tage am Meer gut. Diese Rundreisen verbinden beides: "
+              "Sie sehen das Landesinnere und verbringen Zeit an einem Strand, mal zwischendurch, meist zum Schluss. "
+              "Jede Route passen wir an, auch mit mehr Badetagen.",
+        h2_karten="Rundreisen mit Strand",
+        auswahl=lambda href, tage: href in STRAENDE,
+        spalte=("Strand", STRAENDE),
+        abschnitte=lambda: (
+            '<h2 class="reisen-h2">Welcher Strand zu welcher Route?</h2>'
+            '<p class="intro-blog"><b>Im Südwesten</b> liegen Ifaty und Anakao. Bei Ifaty schützt ein Korallenriff eine flache Lagune, '
+            'gut zum Schnorcheln und für Familien. Anakao erreichen Sie nur mit dem Boot ab Toliara, davor liegt die kleine Insel Nosy Ve. '
+            'Hierhin führen die Routen über die RN7.</p>'
+            '<p class="intro-blog"><b>Im Norden</b> ist das Meer rund um Nosy Be ruhig und warm. Vor Diego-Suarez liegen die türkisfarbenen '
+            'Buchten des Smaragdmeers mit dem ruhigen Strand von Ramena.</p>'
+            '<p class="intro-blog"><b>Im Osten</b> schützt ein Riff große Teile der Insel Sainte-Marie, dahinter liegen ruhige Lagunen. '
+            'Von Juni bis September ziehen dort Buckelwale vorbei.</p>'
+            '<h2 class="reisen-h2">Gut zu wissen</h2>'
+            '<p class="intro-blog">An der Ostküste ist das offene Meer an vielen Stellen gefährlich, baden Sie dort nur in geschützten Lagunen. '
+            'Am wärmsten ist das Wasser von Dezember bis April, das ist aber Regen- und Zyklonzeit. Im Oktober liegen die meisten Küsten bei '
+            '25 bis 26 Grad, bei trockenem Wetter. Mehr dazu in unserem Ratgeber '
+            + _a("/praktische-infos/baden-straende-madagaskar/", "Baden und Strände in Madagaskar") + ' und unter '
+            + _a("/reisearten/strand/", "Strände und Inseln") + '. Alle Routen finden Sie in der '
+            + _a("/reisen/", "Übersicht unserer Rundreisen") + '.</p>'
+            '<h2 class="reisen-h2">Ihre Reise mit Strand planen</h2>'
+            '<p class="intro-blog">Sagen Sie uns, ob Sie lieber schnorcheln, Wale sehen oder einfach im Wasser liegen, und wie viele Tage am Meer '
+            'Sie sich wünschen. Dann schlagen wir Ihnen die passende Route vor.</p>' + ANFRAGE_KNOPF),
+        md_intro="Rundreisen mit Strandtagen in Ifaty, Anakao, Nosy Be, Sainte-Marie oder am Smaragdmeer:",
+    ),
+]
 
 
-def _vierzehn(out):
+def _sammelseite(out, cfg):
     basis = out / "reisen" / "index.html"
     if not basis.exists():
         return
@@ -525,95 +602,77 @@ def _vierzehn(out):
     karten = []
     for m in re.finditer(r'<a href="(/reisen/[a-z0-9-]+/)">(.*?)</a>', s[a:b], re.S):
         meta = re.search(r'<span class="meta">(\d+) Tage', m.group(2))
-        if meta and 13 <= int(meta.group(1)) <= 15 and m.group(1) not in [k[0] for k in karten]:
+        if meta and cfg["auswahl"](m.group(1), int(meta.group(1))) and m.group(1) not in [k[0] for k in karten]:
             karten.append((m.group(1), int(meta.group(1)), m.group(0)))
     if len(karten) < 3:
         return
     karten.sort(key=lambda k: k[1])
-    cfg = TABELLE_TEXT["/reisen/"]
-    kk = cfg["kopf"]
+    kk = list(TABELLE_TEXT["/reisen/"]["kopf"])
+    if cfg["spalte"]:
+        kk[2] = cfg["spalte"][0]
     zeilen = []
     for href, tage, karte in karten:
         meta = re.search(r'<span class="meta">([^<]*)</span><strong>([^<]*)</strong>', karte)
         dauer, _, region = meta.group(1).partition(" · ")
+        dritte = cfg["spalte"][1].get(href, region) if cfg["spalte"] else region
         seite = out / href.strip("/") / "index.html"
         fakten = dict(re.findall(r"<span[^>]*>([^<]{2,30})</span><b>([^<]*)</b>", seite.read_text(encoding="utf-8"))) if seite.exists() else {}
         zeilen.append(f'<tr><td><a href="{href}">{meta.group(2)}</a></td><td data-l="{kk[1]}">{dauer}</td>'
-                      f'<td data-l="{kk[2]}">{region}</td><td data-l="{kk[3]}">{fakten.get("Beste Reisezeit", "")}</td></tr>')
+                      f'<td data-l="{kk[2]}">{dritte}</td><td data-l="{kk[3]}">{fakten.get("Beste Reisezeit", "")}</td></tr>')
     stil = s[a:b]
     stil = stil[stil.find("<style>"):stil.find("</style>") + 8] if "<style>" in stil else ""
     inhalt = (
-        '<main class="w">' + stil + TABELLE_CSS +
-        '<h1>Madagaskar Rundreise in 14 Tagen</h1>'
-        '<p class="intro-blog">Für eine erste Madagaskar-Reise empfehlen wir mindestens zwei Wochen. In dieser Zeit verbinden Sie zwei '
-        'Landschaften, ohne jeden Tag die Koffer zu packen. Hier sind unsere Rundreisen von 13 bis 15 Tagen. Jede passen wir an Ihre Zeit '
-        'und Ihre Wünsche an.</p>'
-        '<h2 class="reisen-h2">Unsere Rundreisen für zwei Wochen</h2>'
-        '<div class="reisen-raster">' + "".join(k[2] for k in karten) + '</div>'
+        '<main class="w">' + stil + TABELLE_CSS + f'<h1>{cfg["h1"]}</h1><p class="intro-blog">{cfg["intro"]}</p>'
+        f'<h2 class="reisen-h2">{cfg["h2_karten"]}</h2><div class="reisen-raster">' + "".join(k[2] for k in karten) + '</div>'
         '<h2 class="reisen-h2" id="vergleich">Die Routen im Vergleich</h2>'
         f'<div class="rt-wrap"><table class="rt"><thead><tr><th scope="col">{kk[0]}</th><th scope="col">{kk[1]}</th>'
         f'<th scope="col">{kk[2]}</th><th scope="col">{kk[3]}</th></tr></thead><tbody>' + "".join(zeilen) + '</tbody></table></div>'
-        '<h2 class="reisen-h2">Mehr oder weniger Zeit?</h2>'
-        '<p class="intro-blog">Für eine Region reichen zehn bis zwölf Tage, zum Beispiel '
-        + _a("/reisen/osten-und-sainte-marie/", "Osten und Sainte-Marie") + " oder " + _a("/reisen/nord-madagaskar/", "Nord-Madagaskar")
-        + '. Wer den Osten, den Süden und den Westen in einer Reise sehen möchte, nimmt sich drei Wochen: Die '
-        + _a("/reisen/grosse-rundreise/", "große Madagaskar-Rundreise") + ' dauert 21 Tage. Alle Routen finden Sie in der '
-        + _a("/reisen/", "Übersicht unserer Rundreisen") + '. Warum die Entfernungen auf der Karte täuschen, erklärt unser Ratgeber '
-        + _a("/praktische-infos/wie-viele-tage-madagaskar/", "Wie viele Tage braucht man für Madagaskar?") + '.</p>'
-        '<h2 class="reisen-h2">Ihre zwei Wochen planen</h2>'
-        '<p class="intro-blog">Sagen Sie uns, wann Sie reisen möchten und was Ihnen wichtig ist. Wir schlagen Ihnen eine Route vor, '
-        'die in Ihre zwei Wochen passt.</p>'
-        '<p style="margin:0 0 64px"><a href="/angebot-anfragen/" style="display:inline-block;background:#E47B02;color:#1F2933;'
-        'font-weight:700;text-decoration:none;padding:14px 26px;border-radius:3px">Reise anfragen</a></p>'
-        '</main>')
+        + cfg["abschnitte"]() + '</main>')
+    url = DOMAIN + cfg["pfad"]
     kopf = s[:a]
     kopf = re.sub(r'<script type="application/ld\+json">.*?</script>', "", kopf, flags=re.S)
     kopf = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", kopf)
     kopf = re.sub(r'<link rel="alternate" type="text/markdown"[^>]*>', "", kopf)
     kopf = re.sub(r'<link rel="preload" as="image"[^>]*>', "", kopf)
-    kopf = re.sub(r"<title>.*?</title>", "<title>" + VIERZEHN_TITEL + "</title>", kopf, flags=re.S)
-    url = DOMAIN + VIERZEHN
-    kopf = re.sub(r'(<link rel="canonical" href=")[^"]*', r"\g<1>" + url, kopf)
-    kopf = re.sub(r'(<meta property="og:url" content=")[^"]*', r"\g<1>" + url, kopf)
-    kopf = re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*', r"\g<1>" + VIERZEHN_TITEL.split(" | ")[0], kopf)
+    kopf = re.sub(r"<title>.*?</title>", "<title>" + cfg["titel"] + "</title>", kopf, flags=re.S)
+    kopf = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, kopf)
+    kopf = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, kopf)
+    kopf = re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*', lambda m: m.group(1) + cfg["titel"].split(" | ")[0], kopf)
     for muster in (r'(<meta name="description" content=")[^"]*', r'(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*'):
-        kopf = re.sub(muster, lambda m: m.group(1) + VIERZEHN_BESCHR, kopf)
+        kopf = re.sub(muster, lambda m: m.group(1) + cfg["beschr"], kopf)
     bild = re.search(r'<img[^>]+src="(/bilder-web/[^"]+?)-640x880\.webp"', karten[0][2])
     if bild and (out / (bild.group(1).strip("/") + "-1800.webp")).exists():
-        kopf = re.sub(r'((?:og|twitter):image" content=")[^"]*', r"\g<1>" + DOMAIN + bild.group(1) + "-1800.webp", kopf)
+        kopf = re.sub(r'((?:og|twitter):image" content=")[^"]*', lambda m: m.group(1) + DOMAIN + bild.group(1) + "-1800.webp", kopf)
+    kopf = kopf.replace('href="/reisen/" hreflang="de"', f'href="{cfg["pfad"]}" hreflang="de"')
     pfad = [{"@type": "ListItem", "position": 1, "name": "Start", "item": DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": "Reisen", "item": DOMAIN + "/reisen/"},
-            {"@type": "ListItem", "position": 3, "name": "Madagaskar Rundreise 14 Tage", "item": url}]
-    liste = {"@context": "https://schema.org", "@type": "ItemList", "name": "Madagaskar Rundreisen von 13 bis 15 Tagen",
-             "numberOfItems": len(karten),
+            {"@type": "ListItem", "position": 3, "name": cfg["kurzname"], "item": url}]
+    liste = {"@context": "https://schema.org", "@type": "ItemList", "name": cfg["listenname"], "numberOfItems": len(karten),
              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": DOMAIN + k[0]} for i, k in enumerate(karten)]}
     kopf = kopf.replace("</head>", '<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script></head>' % (
         json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": pfad}, ensure_ascii=False),
         json.dumps(liste, ensure_ascii=False)), 1)
-    kopf = kopf.replace('href="/reisen/" hreflang="de"', f'href="{VIERZEHN}" hreflang="de"')
-    rest = s[b + 7:]
-    rest = re.sub(r'<p class="foto-nachweis".*?</p>', "", rest, flags=re.S)
-    ziel = out / VIERZEHN.strip("/") / "index.html"
+    rest = re.sub(r'<p class="foto-nachweis".*?</p>', "", s[b + 7:], flags=re.S)
+    ziel = out / cfg["pfad"].strip("/") / "index.html"
     ziel.parent.mkdir(parents=True, exist_ok=True)
     ziel.write_text(kopf + inhalt + rest, encoding="utf-8")
-    md = ["# Madagaskar Rundreise in 14 Tagen", "", "> " + VIERZEHN_BESCHR, "", "Quelle: " + url, "",
-          "Für eine erste Madagaskar-Reise empfehlen wir mindestens zwei Wochen. Hier sind unsere Rundreisen von 13 bis 15 Tagen:", ""]
+    md = ["# " + cfg["h1"], "", "> " + cfg["beschr"], "", "Quelle: " + url, "", cfg["md_intro"], ""]
     for href, tage, karte in karten:
         m = re.search(r'<span class="meta">([^<]*)</span><strong>([^<]*)</strong><span class="kurz">([^<]*)', karte)
-        md.append(f"- [{m.group(2)}]({DOMAIN}{href}): {m.group(1).replace(' · ', ', ')}. {m.group(3)}")
+        extra = f" Strand: {cfg['spalte'][1][href]}." if cfg["spalte"] and href in cfg["spalte"][1] else ""
+        md.append(f"- [{m.group(2)}]({DOMAIN}{href}): {m.group(1).replace(' · ', ', ')}. {m.group(3)}{extra}")
     md += ["", "Alle Reisen: " + DOMAIN + "/reisen/", "Reise anfragen: " + DOMAIN + "/angebot-anfragen/", ""]
     (ziel.parent / "index.md").write_text("\n".join(md), encoding="utf-8")
+
+
+def _sammelseiten(out):
+    for cfg in SAMMELSEITEN:
+        _sammelseite(out, cfg)
     try:
         import hervorheben
         hervorheben._nachweise(out)
     except Exception as fehler:
-        print("Bildnachweis für die 14-Tage-Seite nicht ergänzt:", fehler)
-    # Verweis aus der Übersicht
-    s2 = basis.read_text(encoding="utf-8")
-    if VIERZEHN not in s2:
-        s2 = s2.replace("Ost- und Süd-Madagaskar</a>.</p></div>", "Ost- und Süd-Madagaskar</a>. "
-                        + _a(VIERZEHN, "Alle Reisen für zwei Wochen") + "</p></div>", 1)
-        basis.write_text(s2, encoding="utf-8")
+        print("Bildnachweis für die Sammelseiten nicht ergänzt:", fehler)
 
 
 # ---------------------------------------------------------------- Hauptteil
@@ -626,7 +685,7 @@ def anwenden(out):
         if rel != "/" and (ordner / "index.html").exists():
             shutil.rmtree(ordner)
 
-    _vierzehn(out)
+    _sammelseiten(out)
     alt = _alter_stand()
     bilder = set()
     neu_stand = {}
@@ -710,8 +769,10 @@ def anwenden(out):
                 return ""
             return f"<url><loc>{m.group(1)}</loc><lastmod>{seiten_stand.get(rel, HEUTE)}</lastmod></url>"
         s = re.sub(r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>", eintrag, s)
-        if DOMAIN + VIERZEHN not in s and (out / VIERZEHN.strip("/") / "index.html").exists():
-            s = s.replace("</urlset>", f"<url><loc>{DOMAIN}{VIERZEHN}</loc><lastmod>{seiten_stand.get(VIERZEHN, HEUTE)}</lastmod></url></urlset>")
+        for cfg in SAMMELSEITEN:
+            neu = cfg["pfad"]
+            if DOMAIN + neu not in s and (out / neu.strip("/") / "index.html").exists():
+                s = s.replace("</urlset>", f"<url><loc>{DOMAIN}{neu}</loc><lastmod>{seiten_stand.get(neu, HEUTE)}</lastmod></url></urlset>")
         sm.write_text(s, encoding="utf-8")
 
     _llms_full(out)
