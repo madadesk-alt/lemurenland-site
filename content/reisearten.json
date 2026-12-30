@@ -664,5 +664,190 @@
     "Der Zug fährt morgens in Fianarantsoa ab. Planen Sie die Nacht davor in Fianarantsoa und die Nacht danach in Manakara ein."
    ]
   ]
+ },
+ "voegel": {
+  "gruppe": "was",
+  "titel": "Vögel beobachten",
+  "anfrage": "interesse=voegel",
+  "unter": "Erdracken, Vangas und Kuas, die es nur hier gibt.",
+  "intro": [
+   "Mehr als hundert Vogelarten leben nur auf Madagaskar. Viele davon sehen Sie nirgends sonst: die Erdracken, die über den Waldboden laufen, die Vangas mit ihren seltsamen Schnäbeln oder die Kuas mit dem blauen Fleck ums Auge.",
+   "Für Vogelfreunde planen wir die Route nach den Lebensräumen. Regenwald im Osten, Trockenwald im Westen, Dornwald im Süden und dazwischen Seen und Feuchtgebiete. Jeder dieser Wälder hat seine eigenen Arten."
+  ],
+  "punkte": [
+   [
+    "Früh am Morgen",
+    "Die meisten Vögel singen und suchen Futter in den ersten Stunden nach Sonnenaufgang. Wir legen die Ausflüge so, dass Sie dann im Wald sind und die heißen Mittagsstunden ruhig angehen können."
+   ],
+   [
+    "Mit örtlichen Guides",
+    "In den Parks begleitet Sie ein Guide aus der Gegend, der die Plätze und die Rufe kennt. Ob zusätzlich ein Guide mit Schwerpunkt Vögel frei ist, klären wir bei der Planung."
+   ],
+   [
+    "Lieber länger an einem Ort",
+    "Vögel brauchen Geduld. Statt jeden Tag weiterzufahren, bleiben Sie an den wichtigen Orten zwei oder drei Nächte."
+   ]
+  ],
+  "reisen": [
+   "vogelreise",
+   "rn7-und-anakao",
+   "mahajanga-ankarafantsika",
+   "lemuren-naturreise"
+  ],
+  "wissen": [
+   [
+    "Die wichtigsten Orte",
+    "Im Dornwald von Mangily bei Ifaty leben die Langschwanz-Erdracke und die Stelzenralle. Zombitse an der RN7 ist der einzige Wald des Appert-Tetrakas. In Andasibe und Ranomafana finden Sie die Arten des Regenwalds, in Ankarafantsika viele Vangas des Trockenwalds."
+   ],
+   [
+    "Mitten in der Hauptstadt",
+    "Im Parc Tsarasaotra in Antananarivo brüten Reiher auf kleinen Inseln. Der Park passt gut in den ersten oder letzten Tag einer Reise."
+   ],
+   [
+    "Die beste Zeit",
+    "Von Oktober bis Dezember beginnt die Brutzeit. Dann singen und balzen viele Arten, und Sie finden sie leichter."
+   ],
+   [
+    "Was Sie mitnehmen",
+    "Ein gutes Fernglas, Kleidung in gedeckten Farben und feste Schuhe. Wer fotografiert, braucht ein Teleobjektiv, denn viele Arten sind klein und bleiben im Laub."
+   ]
+  ]
+ },
+ "schnorcheln": {
+  "gruppe": "was",
+  "titel": "Schnorcheln und Tauchen",
+  "anfrage": "interesse=schnorcheln",
+  "unter": "Riffe, Schildkröten und klares Wasser bei Nosy Be und im Südwesten.",
+  "intro": [
+   "Vor den Küsten Madagaskars liegen Korallenriffe, an denen Sie schon mit Maske und Schnorchel viel sehen: bunte Fische, Meeresschildkröten und manchmal einen Rochen, der über den Sand gleitet.",
+   "Die besten Plätze liegen im Norden rund um Nosy Be und im Südwesten bei Ifaty und Anakao. Wer tauchen möchte, findet an beiden Küsten Tauchbasen."
+  ],
+  "punkte": [
+   [
+    "Nosy Tanikely",
+    "Das kleine Meeresschutzgebiet vor Nosy Be ist der bekannteste Schnorchelplatz des Landes. Schon vom Strand aus schwimmen Sie neben Schildkröten."
+   ],
+   [
+    "Riffe im Südwesten",
+    "Vor Ifaty und Anakao schützt ein langes Riff die Küste. Mit der Piroge der Vezo-Fischer fahren Sie hinaus zu den besten Stellen."
+   ],
+   [
+    "Ein paar Tage am Meer",
+    "Schnorcheln lässt sich gut an das Ende einer Rundreise hängen. Nach den Fahrtagen tun ein paar ruhige Tage am Wasser gut."
+   ]
+  ],
+  "reisen": [
+   "nosy-komba-tanikely",
+   "ifaty-riff",
+   "rn7-und-anakao",
+   "nosy-be",
+   "hochzeitsreise"
+  ],
+  "wissen": [
+   [
+    "Die beste Zeit",
+    "Rund um Nosy Be ist das Wasser von April bis Dezember am ruhigsten und klarsten. Von Oktober bis Dezember kommen dort manchmal Walhaie vorbei. Im Südwesten sind die Monate von April bis November gut."
+   ],
+   [
+    "Ruhige Inseln",
+    "Wer es abgelegen mag, fährt ins Mitsio-Archipel nordöstlich von Nosy Be oder auf die kleine Île aux Nattes vor Sainte-Marie mit ihrer flachen Lagune."
+   ],
+   [
+    "Was Sie mitnehmen",
+    "Eine eigene Maske passt besser als eine geliehene. Nehmen Sie Sonnencreme, die den Korallen nicht schadet, und ein Shirt gegen die Sonne auf dem Rücken."
+   ],
+   [
+    "Rücksicht im Wasser",
+    "Stehen Sie nicht auf den Korallen und berühren Sie keine Schildkröten. Die Guides vor Ort achten darauf, und das Riff dankt es."
+   ]
+  ]
+ },
+ "solidarisch": {
+  "gruppe": "was",
+  "titel": "Solidarisch reisen",
+  "anfrage": "interesse=solidarisch",
+  "unter": "Gemeindereservate, Nächte im Dorf und Geld, das vor Ort bleibt.",
+  "intro": [
+   "Reisen kann den Menschen vor Ort etwas bringen, wenn das Geld dort ankommt. Auf Madagaskar gibt es dafür gute Wege: Reservate, die von Dörfern geführt werden, Guides aus der Gegend und Handwerk, das Sie direkt bei den Leuten kaufen, die es herstellen.",
+   "Wir planen Ihre Reise so, dass solche Begegnungen Platz haben. Nicht als Programmpunkt zum Abhaken, sondern mit Zeit, damit aus einem Besuch ein Gespräch wird."
+  ],
+  "punkte": [
+   [
+    "Gemeindereservate",
+    "Das Anja-Reservat bei Ambalavao wird von einer Gemeinschaft aus den umliegenden Dörfern geführt. Die Eintrittsgelder bezahlen die Guides und die Pflege des Waldes."
+   ],
+   [
+    "Im Dorf übernachten",
+    "In den Dörfern der Zafimaniry hinter Antoetra schlafen Sie bei Familien, einfach und herzlich. Die Holzschnitzer zeigen Ihnen ihre Arbeit, die die UNESCO als Kulturerbe schützt."
+   ],
+   [
+    "Guides aus der Gegend",
+    "In den Nationalparks begleitet Sie ein Guide aus den umliegenden Dörfern. Er kennt den Wald, und sein Lohn bleibt in der Region."
+   ]
+  ],
+  "reisen": [
+   "zafimaniry",
+   "anja-ambalavao",
+   "wandern-im-hochland",
+   "ifaty-riff"
+  ],
+  "wissen": [
+   [
+    "Direkt kaufen",
+    "Kaufen Sie Schnitzereien, Stickereien und Antaimoro-Papier am besten in den Werkstätten. Dort sehen Sie, wie die Dinge entstehen, und das Geld geht an die Menschen, die sie machen."
+   ],
+   [
+    "Mit den Fischern hinaus",
+    "In Ifaty und Anakao fahren Sie mit der Piroge der Vezo-Fischer zum Riff. Die Fahrt kommt den Familien zugute, denen das Boot gehört."
+   ],
+   [
+    "Respekt im Alltag",
+    "Fragen Sie, bevor Sie Menschen fotografieren, und achten Sie darauf, wenn ein Ort fady, also tabu, ist. Verteilen Sie keine Süßigkeiten an Kinder. Wer helfen möchte, fragt besser eine Schule oder einen Verein vor Ort, was gebraucht wird."
+   ]
+  ]
+ },
+ "chamaeleons": {
+  "gruppe": "was",
+  "titel": "Chamäleons und Reptilien",
+  "anfrage": "interesse=chamaeleons",
+  "unter": "Riesen und Winzlinge, Blattschwanzgeckos und Boas.",
+  "intro": [
+   "Fast die Hälfte aller Chamäleonarten der Welt lebt auf Madagaskar. Das Parson-Chamäleon wird über einen halben Meter lang, manche Blattchamäleons passen auf eine Fingerkuppe. Dazu kommen Blattschwanzgeckos, die aussehen wie Rinde, Taggeckos in leuchtendem Grün und ungiftige Boas.",
+   "Viele dieser Tiere sind nachts unterwegs oder schlafen dann gut sichtbar auf Zweigen. Deshalb gehören Nachtwanderungen fest zu einer Reise für Reptilienfreunde."
+  ],
+  "punkte": [
+   [
+    "Nachtwanderungen",
+    "Mit Stirnlampe und einem Guide aus der Gegend finden Sie in einer Stunde oft mehr Chamäleons als an einem ganzen Tag."
+   ],
+   [
+    "Verschiedene Wälder",
+    "Regenwald, Bergwald und Trockenwald haben jeweils eigene Arten. Wir verbinden mehrere davon auf einer Route."
+   ],
+   [
+    "Augen für das Kleine",
+    "Die Guides zeigen Ihnen Geckos, die mit der Rinde verschmelzen, und Blattchamäleons im Laub. Ohne sie gehen Sie an den meisten vorbei."
+   ]
+  ],
+  "reisen": [
+   "chamaeleon-reise",
+   "lemuren-naturreise",
+   "nord-madagaskar",
+   "nosy-be"
+  ],
+  "wissen": [
+   [
+    "Die wichtigsten Orte",
+    "In Andasibe leben Parson-Chamäleons und Blattschwanzgeckos. An der Montagne d'Ambre finden Sie Brookesia tuberculata, eines der kleinsten Chamäleons der Welt. Im Wald von Lokobe auf Nosy Be sind Pantherchamäleons und winzige Blattchamäleons zu Hause."
+   ],
+   [
+    "Die beste Zeit",
+    "Wenn es wärmer und feuchter wird, ab etwa Oktober, sind Reptilien aktiver und leichter zu finden. Mitten in der Regenzeit sind manche Pisten im Norden schwer befahrbar."
+   ],
+   [
+    "Schonend fotografieren",
+    "Manche Guides setzen Chamäleons für Fotos auf die Hand. Schonender, und meist das schönere Bild, ist eine Aufnahme am Fundort. Ein Handy mit Makromodus reicht oft schon."
+   ]
+  ]
  }
 }
