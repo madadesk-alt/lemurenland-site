@@ -675,6 +675,41 @@ def _sammelseiten(out):
         print("Bildnachweis für die Sammelseiten nicht ergänzt:", fehler)
 
 
+# ---------------------------------------------------------------- Interne Links zur Reiseübersicht
+
+INTERNE_LINKS = {
+    "/blog/madagaskar-rn7-route/": ("„der“ Madagaskar-Rundreise", "„der“ <a href=\"/reisen/\">Madagaskar-Rundreise</a>"),
+    "/praktische-infos/anreise-fluege-deutschland-madagaskar/": ("Ende Ihrer Rundreise", "Ende Ihrer <a href=\"/reisen/\">Rundreise</a>"),
+    "/praktische-infos/baden-straende-madagaskar/": ("Wenn Sie Ihre Rundreise", "Wenn Sie Ihre <a href=\"" + BADEN + "\">Rundreise</a>"),
+    "/praktische-infos/einreise-visum/": ("Für eine Rundreise von zwei bis drei Wochen",
+                                         "Für eine <a href=\"/reisen/\">Rundreise</a> von zwei bis drei Wochen"),
+    "/praktische-infos/erste-madagaskar-reise-welche-region/": ("nach einer anstrengenden Rundreise",
+                                                                "nach einer anstrengenden <a href=\"/reisen/\">Rundreise</a>"),
+    "/praktische-infos/reisezeiten-strasse/": ("Route der klassischen Rundreise", "Route der klassischen <a href=\"/reisen/\">Rundreise</a>"),
+    "/praktische-infos/taxi-brousse/": ("Für eine Rundreise mit begrenzter Urlaubszeit",
+                                        "Für eine <a href=\"/reisen/\">Rundreise</a> mit begrenzter Urlaubszeit"),
+    "/praktische-infos/wie-viele-tage-madagaskar/": ("Mit zwei Wochen können Sie", "Mit zwei Wochen können Sie"),
+}
+
+
+def _interne_links(datei, rel):
+    s = datei.read_text(encoding="utf-8")
+    n = s
+    if rel in INTERNE_LINKS:
+        alt, neu = INTERNE_LINKS[rel]
+        a = n.find("<main")
+        i = n.find(alt, a if a > 0 else 0)
+        if i > 0 and alt != neu:
+            n = n[:i] + neu + n[i + len(alt):]
+    if rel == "/praktische-infos/wie-viele-tage-madagaskar/" and VIERZEHN not in n:
+        n = n.replace("Mit zwei Wochen können Sie", '<a href="' + VIERZEHN + '">Mit zwei Wochen</a> können Sie', 1)
+    if rel == "/":
+        n = n.replace('<a href="/reisen/">Weitere Reisen ansehen', '<a href="/reisen/">Alle Madagaskar Rundreisen ansehen', 1)
+    n = n.replace('<li><a href="/reisen/">Alle Reisen</a></li>', '<li><a href="/reisen/">Madagaskar Rundreisen</a></li>', 1)
+    if n != s:
+        datei.write_text(n, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 def anwenden(out):
@@ -698,6 +733,7 @@ def anwenden(out):
         _kopf(datei, rel)
         _tabelle(datei, rel, out)
         _dauer_einfuegen(datei, rel)
+        _interne_links(datei, rel)
         s = datei.read_text(encoding="utf-8")
         for quelle, ziel in weg.items():
             if ziel.startswith("/") and f'href="{quelle}' in s:
