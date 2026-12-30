@@ -739,6 +739,25 @@ def _walkreis(datei):
         datei.write_text(n, encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Suchtitel einzelner Seiten (sichtbare Überschrift bleibt)
+
+SUCHTITEL = {
+    "/praktische-infos/beste-reisezeit/": "Beste Reisezeit Madagaskar: Rundreise nach Region und Monat – Lemurenland",
+}
+
+
+def _suchtitel(datei, rel):
+    if rel not in SUCHTITEL:
+        return
+    s = datei.read_text(encoding="utf-8")
+    t = SUCHTITEL[rel]
+    n = re.sub(r"<title>.*?</title>", "<title>" + t + "</title>", s, count=1, flags=re.S)
+    kurz = t.rsplit(" – ", 1)[0]
+    n = re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*', lambda m: m.group(1) + kurz, n)
+    if n != s:
+        datei.write_text(n, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 def anwenden(out):
@@ -764,6 +783,7 @@ def anwenden(out):
         _tabelle(datei, rel, out)
         _dauer_einfuegen(datei, rel)
         _interne_links(datei, rel)
+        _suchtitel(datei, rel)
         if walbild:
             _walkreis(datei)
         s = datei.read_text(encoding="utf-8")

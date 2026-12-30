@@ -16,7 +16,7 @@ REISEN = {
     "antananarivo-stadttag": ("Antananarivo Stadtführung: ein Tag in Tana", "Antananarivo city tour: one day in Tana"),
     "antsirabe-tritriva": ("Antsirabe und Tritriva-See: 2 Tage Hochland", "Antsirabe and Lake Tritriva: 2 days"),
     "fort-dauphin-berenty": ("Fort Dauphin und Berenty: 4 Tage im Süden", "Fort Dauphin and Berenty: 4 days in the south"),
-    "grosse-rundreise": ("Madagaskar Rundreise: 21 Tage über die ganze Insel", "Madagascar round trip: 21 days across the island"),
+    "grosse-rundreise": ("Madagaskar Rundreise 3 Wochen: die große Tour in 21 Tagen", "Madagascar round trip: 21 days across the island"),
     "hochzeitsreise": ("Madagaskar Hochzeitsreise: 12 Tage Regenwald und Nosy Be", "Madagascar honeymoon: 12 days, rainforest and Nosy Be"),
     "ifaty-riff": ("Ifaty: Tagesausflug zu Riff und Dornenwald", "Ifaty: day trip to the reef and spiny forest"),
     "isalo-kurzreise": ("Isalo Nationalpark: 2 Tage Canyons und Naturbecken", "Isalo National Park: 2 days of canyons and pools"),
