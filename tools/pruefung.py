@@ -710,6 +710,35 @@ def _interne_links(datei, rel):
         datei.write_text(n, encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Eigenes Walfoto im Kreis "Wale beobachten"
+
+WAL_QUELLE = Path(__file__).parent.parent / "content" / "bilder" / "walbeobachtung-in-madagaskar.png"
+WAL_AUSSCHNITT = (240, 690, 770, 1220)   # das Foto im Fensterrahmen, ohne Rahmen
+WAL_ZIEL = "/bilder-web/wal-sprung-400x400.webp"
+
+
+def _walbild(out):
+    try:
+        from PIL import Image
+        ziel = out / WAL_ZIEL.strip("/")
+        if not ziel.exists():
+            im = Image.open(WAL_QUELLE).convert("RGB").crop(WAL_AUSSCHNITT).resize((400, 400), Image.LANCZOS)
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            im.save(ziel, "WEBP", quality=82)
+        return True
+    except Exception as fehler:
+        print("Walbild nicht erstellt:", fehler)
+        return False
+
+
+def _walkreis(datei):
+    s = datei.read_text(encoding="utf-8")
+    n = re.sub(r'(<a href="/(?:en/ways-to-travel|reisearten)/wale/"><img width="400" height="400" src=")[^"]+(")',
+               lambda m: m.group(1) + WAL_ZIEL + m.group(2), s)
+    if n != s:
+        datei.write_text(n, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 def anwenden(out):
@@ -721,6 +750,7 @@ def anwenden(out):
             shutil.rmtree(ordner)
 
     _sammelseiten(out)
+    walbild = _walbild(out)
     alt = _alter_stand()
     bilder = set()
     neu_stand = {}
@@ -734,6 +764,8 @@ def anwenden(out):
         _tabelle(datei, rel, out)
         _dauer_einfuegen(datei, rel)
         _interne_links(datei, rel)
+        if walbild:
+            _walkreis(datei)
         s = datei.read_text(encoding="utf-8")
         for quelle, ziel in weg.items():
             if ziel.startswith("/") and f'href="{quelle}' in s:
