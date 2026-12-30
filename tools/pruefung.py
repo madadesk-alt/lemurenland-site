@@ -396,6 +396,116 @@ def _tabelle(datei, rel, out):
     datei.write_text(s[:i] + block + s[i:], encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Reisedauer und Fragen auf der Reiseübersicht
+
+def _a(href, text):
+    return f'<a href="{href}">{text}</a>'
+
+
+def _dauer_und_fragen(sprache):
+    if sprache == "de":
+        r, p = "/reisen/", "/praktische-infos/"
+        dauer = dict(
+            h2="Wie viele Tage für eine Madagaskar Rundreise?",
+            intro="Madagaskar ist gut anderthalbmal so groß wie Deutschland, und viele Strecken sind Erdpisten. "
+                  "Für eine erste Reise empfehlen wir mindestens zwei Wochen.",
+            karten=[("10 bis 12 Tage", "Eine Region gründlich, zum Beispiel " + _a(r + "osten-und-sainte-marie/", "Osten und Sainte-Marie") + ", "
+                     + _a(r + "west-madagaskar/", "West-Madagaskar") + " oder " + _a(r + "nord-madagaskar/", "Nord-Madagaskar") + "."),
+                    ("14 Tage", "Zwei Landschaften verbinden, ohne jeden Tag die Koffer zu packen: die "
+                     + _a(r + "lemuren-naturreise/", "Naturreise zu den Lemuren") + ", " + _a(r + "sued-madagaskar/", "Süd-Madagaskar")
+                     + " oder " + _a(r + "ost-und-sued-madagaskar/", "Ost- und Süd-Madagaskar") + "."),
+                    ("21 Tage", "Eine echte Rundreise über die ganze Insel: die " + _a(r + "grosse-rundreise/", "große Madagaskar-Rundreise") + ".")],
+            mehr=_a(p + "wie-viele-tage-madagaskar/", "Mehr dazu: Wie viele Tage braucht man für Madagaskar?"))
+        fragen_h2 = "Häufige Fragen zur Madagaskar Rundreise"
+        fragen = [
+            ("Wann ist die beste Reisezeit für eine Madagaskar Rundreise?",
+             "Für die meisten Regionen die Trockenzeit von Mai bis Oktober. Der Osten ist zwischen Juli und November am trockensten, "
+             "der Westen zwischen Juli und September. Von Dezember bis April ist Regen- und Zyklonzeit. Die beste Zeit für jede unserer Reisen "
+             "steht in der Tabelle oben.", p + "beste-reisezeit/", "Mehr zur Reisezeit"),
+            ("Ist Madagaskar sicher?",
+             "Die Lage hat sich nach den Protesten von 2025 beruhigt. Das Auswärtige Amt rät, nachts nicht zu fahren und in Antananarivo "
+             "auf Wertsachen zu achten, und warnt vor einigen Orten. Auf unseren Reisen fahren Sie mit privatem Fahrer und nur bei Tageslicht.",
+             p + "sicherheit/", "Mehr zur Sicherheit"),
+            ("Kann man Madagaskar auf eigene Faust bereisen?",
+             "Ja, mit Buschtaxis und Taxis. Mietwagen gibt es in Madagaskar meist nur mit Fahrer. Rechnen Sie mit langen Fahrzeiten: "
+             "Für die RN7 von Antananarivo nach Toliara braucht ein Buschtaxi rund 36 Stunden. Deshalb reisen viele Gäste mit privatem Fahrer, "
+             "so wie auf unseren Rundreisen.", p + "wie-viele-tage-madagaskar/", "Mehr zu Strecken und Fahrzeiten"),
+            ("Ist Madagaskar teuer?",
+             "Vor Ort ist vieles günstig: Der Eintritt in einen Nationalpark kostet für ausländische Erwachsene 55.000 oder 65.000 Ariary, "
+             "etwa 11 bis 13 Euro. Ins Gewicht fallen vor allem der Flug, Fahrer, Guides und Unterkünfte. Was Ihre Reise kostet, hängt von Dauer, "
+             "Route und Unterkünften ab. Den Preis nennen wir Ihnen in Ihrem persönlichen Angebot.", "/angebot-anfragen/", "Reise anfragen"),
+        ]
+    else:
+        r, p = "/en/tours/", "/en/practical-info/"
+        dauer = dict(
+            h2="How many days for a Madagascar tour?",
+            intro="Madagascar is about one and a half times the size of Germany, and many roads are dirt tracks. "
+                  "For a first trip we recommend at least two weeks.",
+            karten=[("10 to 12 days", "One region in depth, for example " + _a(r + "osten-und-sainte-marie/", "the East and Sainte-Marie") + ", "
+                     + _a(r + "west-madagaskar/", "West Madagascar") + " or " + _a(r + "nord-madagaskar/", "North Madagascar") + "."),
+                    ("14 days", "Two landscapes without packing your bags every day: the "
+                     + _a(r + "lemuren-naturreise/", "lemur nature tour") + ", " + _a(r + "sued-madagaskar/", "South Madagascar")
+                     + " or " + _a(r + "ost-und-sued-madagaskar/", "East and South Madagascar") + "."),
+                    ("21 days", "A real tour of the whole island: the " + _a(r + "grosse-rundreise/", "grand Madagascar tour") + ".")],
+            mehr=_a(p + "wie-viele-tage-madagaskar/", "More: how many days do you need for Madagascar?"))
+        fragen_h2 = "Frequently asked questions about Madagascar tours"
+        fragen = [
+            ("When is the best time for a Madagascar tour?",
+             "For most regions, the dry season from May to October. The east is driest between July and November, the west between July "
+             "and September. December to April is the rainy and cyclone season. The best time for each of our tours is in the table above.",
+             p + "beste-reisezeit/", "More on when to go"),
+            ("Is Madagascar safe?",
+             "The situation has calmed down since the protests of 2025. The German Foreign Office advises against driving at night, asks "
+             "travellers to watch their valuables in Antananarivo and warns about some places. On our tours you travel with a private driver "
+             "and only in daylight.", p + "sicherheit/", "More on safety"),
+            ("Can you travel Madagascar independently?",
+             "Yes, by bush taxi and taxi. Hire cars in Madagascar usually come with a driver. Expect long journeys: a bush taxi takes about "
+             "36 hours on the RN7 from Antananarivo to Toliara. That is why many guests travel with a private driver, as on our tours.",
+             p + "wie-viele-tage-madagaskar/", "More on routes and driving times"),
+            ("Is Madagascar expensive?",
+             "Many things on the ground are cheap: a national park ticket for foreign adults costs 55,000 or 65,000 ariary, about 11 to 13 euros. "
+             "The main costs are the flight, driver, guides and accommodation. What your trip costs depends on its length, route and lodges. "
+             "We give you the price in your personal quote.", "/en/enquiry/", "Send an enquiry"),
+        ]
+    karten = "".join(f'<div class="rd-karte"><b>{t}</b><p>{x}</p></div>' for t, x in dauer["karten"])
+    html = (DAUER_CSS + f'<h2 class="reisen-h2" id="dauer">{dauer["h2"]}</h2><p class="intro-blog">{dauer["intro"]}</p>'
+            f'<div class="rd">{karten}</div><p class="rd-mehr">{dauer["mehr"]}</p>'
+            f'<h2 class="reisen-h2" id="fragen">{fragen_h2}</h2><div class="rf">'
+            + "".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a} <a href="{h}">{l}</a></p></details>'
+                      for i, (q, a, h, l) in enumerate(fragen))
+            + "</div>")
+    schema = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _, _ in fragen]}
+    return html, schema
+
+
+DAUER_CSS = ("<style>.rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:8px 0 12px}"
+             ".rd-karte{border:1px solid #D9DEE3;border-top:4px solid #E47B02;border-radius:4px;padding:18px 20px}"
+             ".rd-karte b{display:block;font-size:22px;margin-bottom:6px}.rd-karte p{margin:0;font-size:16px;line-height:1.5}"
+             ".rd-mehr{margin:0 0 48px;font-size:16px}"
+             ".rf{max-width:52em;margin:0 0 56px}.rf details{border-bottom:1px solid #E4E7EB}"
+             ".rf summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:700;font-size:18px;position:relative}"
+             ".rf summary::-webkit-details-marker{display:none}"
+             ".rf summary::after{content:\"+\";position:absolute;right:6px;top:12px;font-size:24px;color:#E47B02;font-weight:400}"
+             ".rf details[open] summary::after{content:\"\\2212\"}.rf p{margin:0 0 16px;font-size:16px;line-height:1.6}</style>")
+
+
+def _dauer_einfuegen(datei, rel):
+    if rel not in ("/reisen/", "/en/tours/"):
+        return
+    s = datei.read_text(encoding="utf-8")
+    if 'id="dauer"' in s:
+        return
+    marke = '<h2 class="reisen-h2">' + ("Tagesausflüge" if rel == "/reisen/" else "Day trips")
+    i = s.find(marke)
+    if i < 0:
+        return
+    html, schema = _dauer_und_fragen("de" if rel == "/reisen/" else "en")
+    s = s[:i] + html + s[i:]
+    s = s.replace("</head>", '<script type="application/ld+json">%s</script></head>' % json.dumps(schema, ensure_ascii=False), 1)
+    datei.write_text(s, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 def anwenden(out):
@@ -417,6 +527,7 @@ def anwenden(out):
             continue
         _kopf(datei, rel)
         _tabelle(datei, rel, out)
+        _dauer_einfuegen(datei, rel)
         s = datei.read_text(encoding="utf-8")
         for quelle, ziel in weg.items():
             if ziel.startswith("/") and f'href="{quelle}' in s:
