@@ -299,6 +299,7 @@ FREIE_BILDER = {
     "frei-tsarabanjina.jpg": ("Nosy Tsarabanjina Mitsio (49058006).jpeg", "Eric Drakar", "CC BY-SA 3.0"),
     "frei-tsarabanjina-felsen.jpg": ("Two of the Four Brothers.jpg", "VisitingMadagascar", "CC BY-SA 2.0"),
     "frei-ambositra.jpg": ("Ambositra skyline.JPG", "Lemurbaby", "CC BY-SA 3.0"),
+    "frei-ile-aux-nattes.jpg": ('Ile aux nattes, Madagascar (26067878865).jpg', 'krishna naudin', 'CC BY-SA 2.0'),
     "frei-ifaty-pirogen.jpg": ('Canoes Ifaty with sail 2.jpg', 'Smiley.toerist', 'CC BY-SA 3.0'),
     "frei-nosy-hara.jpg": ('Nosy hara 04.jpg', 'Ariarymadachoix', 'CC0'),
     "frei-pirogue-nosy-be.jpg": ('Pirogue a balancier - Nosy Be - Dzamandzar.jpg', 'Jiròni B.', 'CC BY-SA 4.0'),
