@@ -344,6 +344,58 @@ def _kopf(datei, rel):
         md.write_text(t, encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Vergleichstabelle der Rundreisen
+
+TABELLE_TEXT = {
+    "/reisen/": dict(h2="Alle Rundreisen im Vergleich", kopf=("Reise", "Dauer", "Region", "Beste Reisezeit"),
+                     intro="Dauer, Region und beste Reisezeit auf einen Blick. Jede Route lässt sich verlängern, kürzen oder mit einer anderen verbinden.",
+                     marke="Tagesausflüge", label=("Beste Reisezeit",)),
+    "/en/tours/": dict(h2="All tours compared", kopf=("Tour", "Duration", "Region", "Best time to travel"),
+                       intro="Duration, region and the best time to travel at a glance. Every route can be extended, shortened or combined with another.",
+                       marke="Day trips", label=("Best time to travel", "Best time")),
+}
+TABELLE_CSS = ("<style>.rt-wrap{overflow-x:auto;margin:8px 0 48px}.rt{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}"
+               ".rt th,.rt td{text-align:left;padding:12px 14px;border-bottom:1px solid #D9DEE3;vertical-align:top}"
+               ".rt th{font-weight:700;border-bottom:2px solid #1F2933;white-space:nowrap}"
+               ".rt td:nth-child(2){white-space:nowrap}.rt a{font-weight:700}"
+               "@media(max-width:640px){.rt thead{display:none}.rt tr{display:block;padding:12px 0;border-bottom:1px solid #D9DEE3}"
+               ".rt td{display:block;border:0;padding:2px 0;white-space:normal!important}"
+               ".rt td[data-l]::before{content:attr(data-l) \": \";font-weight:700}}</style>")
+
+
+def _tabelle(datei, rel, out):
+    cfg = TABELLE_TEXT.get(rel)
+    if not cfg:
+        return
+    s = datei.read_text(encoding="utf-8")
+    if 'class="rt"' in s:
+        return
+    i = s.find('<h2 class="reisen-h2">' + cfg["marke"])
+    if i < 0:
+        return
+    zeilen = []
+    for href, meta, name in re.findall(r'<a href="(' + re.escape(rel) + r'[a-z0-9-]+/)">.*?<span class="meta">([^<]*)</span><strong>([^<]*)</strong>', s[:i], re.S):
+        dauer, _, region = meta.partition(" · ")
+        seite = out / href.strip("/") / "index.html"
+        zeit = ""
+        if seite.exists():
+            fakten = dict(re.findall(r"<span[^>]*>([^<]{2,30})</span><b>([^<]*)</b>", seite.read_text(encoding="utf-8")))
+            zeit = next((fakten[k] for k in cfg["label"] if k in fakten), "")
+        tage = int(re.match(r"\d+", dauer).group(0)) if re.match(r"\d+", dauer) else 0
+        k = cfg["kopf"]
+        zeilen.append((tage, f'<tr><td><a href="{href}">{name}</a></td><td data-l="{k[1]}">{dauer}</td>'
+                              f'<td data-l="{k[2]}">{region}</td><td data-l="{k[3]}">{zeit}</td></tr>'))
+    if len(zeilen) < 3:
+        return
+    zeilen.sort(key=lambda z: z[0])
+    k = cfg["kopf"]
+    block = (TABELLE_CSS + f'<h2 class="reisen-h2" id="vergleich">{cfg["h2"]}</h2><p class="intro-blog">{cfg["intro"]}</p>'
+             f'<div class="rt-wrap"><table class="rt"><thead><tr><th scope="col">{k[0]}</th><th scope="col">{k[1]}</th>'
+             f'<th scope="col">{k[2]}</th><th scope="col">{k[3]}</th></tr></thead><tbody>'
+             + "".join(z[1] for z in zeilen) + "</tbody></table></div>")
+    datei.write_text(s[:i] + block + s[i:], encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 def anwenden(out):
@@ -364,6 +416,7 @@ def anwenden(out):
         if rel.startswith("/vorschau/"):
             continue
         _kopf(datei, rel)
+        _tabelle(datei, rel, out)
         s = datei.read_text(encoding="utf-8")
         for quelle, ziel in weg.items():
             if ziel.startswith("/") and f'href="{quelle}' in s:
