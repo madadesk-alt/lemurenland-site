@@ -506,6 +506,116 @@ def _dauer_einfuegen(datei, rel):
     datei.write_text(s, encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Seite "Madagaskar Rundreise 14 Tage"
+
+VIERZEHN = "/reisen/madagaskar-rundreise-14-tage/"
+VIERZEHN_TITEL = "Madagaskar Rundreise 14 Tage: Routen für zwei Wochen | Lemurenland"
+VIERZEHN_BESCHR = ("Madagaskar in zwei Wochen: sechs Rundreisen von 13 bis 15 Tagen durch Süden, Osten, Hochland und Regenwald. "
+                   "Mit privatem Fahrer, individuell an Ihre Wünsche angepasst.")
+
+
+def _vierzehn(out):
+    basis = out / "reisen" / "index.html"
+    if not basis.exists():
+        return
+    s = basis.read_text(encoding="utf-8")
+    a, b = s.find("<main"), s.find("</main>")
+    if a < 0 or b < 0:
+        return
+    karten = []
+    for m in re.finditer(r'<a href="(/reisen/[a-z0-9-]+/)">(.*?)</a>', s[a:b], re.S):
+        meta = re.search(r'<span class="meta">(\d+) Tage', m.group(2))
+        if meta and 13 <= int(meta.group(1)) <= 15 and m.group(1) not in [k[0] for k in karten]:
+            karten.append((m.group(1), int(meta.group(1)), m.group(0)))
+    if len(karten) < 3:
+        return
+    karten.sort(key=lambda k: k[1])
+    cfg = TABELLE_TEXT["/reisen/"]
+    kk = cfg["kopf"]
+    zeilen = []
+    for href, tage, karte in karten:
+        meta = re.search(r'<span class="meta">([^<]*)</span><strong>([^<]*)</strong>', karte)
+        dauer, _, region = meta.group(1).partition(" · ")
+        seite = out / href.strip("/") / "index.html"
+        fakten = dict(re.findall(r"<span[^>]*>([^<]{2,30})</span><b>([^<]*)</b>", seite.read_text(encoding="utf-8"))) if seite.exists() else {}
+        zeilen.append(f'<tr><td><a href="{href}">{meta.group(2)}</a></td><td data-l="{kk[1]}">{dauer}</td>'
+                      f'<td data-l="{kk[2]}">{region}</td><td data-l="{kk[3]}">{fakten.get("Beste Reisezeit", "")}</td></tr>')
+    stil = s[a:b]
+    stil = stil[stil.find("<style>"):stil.find("</style>") + 8] if "<style>" in stil else ""
+    inhalt = (
+        '<main class="w">' + stil + TABELLE_CSS +
+        '<h1>Madagaskar Rundreise in 14 Tagen</h1>'
+        '<p class="intro-blog">Für eine erste Madagaskar-Reise empfehlen wir mindestens zwei Wochen. In dieser Zeit verbinden Sie zwei '
+        'Landschaften, ohne jeden Tag die Koffer zu packen. Hier sind unsere Rundreisen von 13 bis 15 Tagen. Jede passen wir an Ihre Zeit '
+        'und Ihre Wünsche an.</p>'
+        '<h2 class="reisen-h2">Unsere Rundreisen für zwei Wochen</h2>'
+        '<div class="reisen-raster">' + "".join(k[2] for k in karten) + '</div>'
+        '<h2 class="reisen-h2" id="vergleich">Die Routen im Vergleich</h2>'
+        f'<div class="rt-wrap"><table class="rt"><thead><tr><th scope="col">{kk[0]}</th><th scope="col">{kk[1]}</th>'
+        f'<th scope="col">{kk[2]}</th><th scope="col">{kk[3]}</th></tr></thead><tbody>' + "".join(zeilen) + '</tbody></table></div>'
+        '<h2 class="reisen-h2">Mehr oder weniger Zeit?</h2>'
+        '<p class="intro-blog">Für eine Region reichen zehn bis zwölf Tage, zum Beispiel '
+        + _a("/reisen/osten-und-sainte-marie/", "Osten und Sainte-Marie") + " oder " + _a("/reisen/nord-madagaskar/", "Nord-Madagaskar")
+        + '. Wer den Osten, den Süden und den Westen in einer Reise sehen möchte, nimmt sich drei Wochen: Die '
+        + _a("/reisen/grosse-rundreise/", "große Madagaskar-Rundreise") + ' dauert 21 Tage. Alle Routen finden Sie in der '
+        + _a("/reisen/", "Übersicht unserer Rundreisen") + '. Warum die Entfernungen auf der Karte täuschen, erklärt unser Ratgeber '
+        + _a("/praktische-infos/wie-viele-tage-madagaskar/", "Wie viele Tage braucht man für Madagaskar?") + '.</p>'
+        '<h2 class="reisen-h2">Ihre zwei Wochen planen</h2>'
+        '<p class="intro-blog">Sagen Sie uns, wann Sie reisen möchten und was Ihnen wichtig ist. Wir schlagen Ihnen eine Route vor, '
+        'die in Ihre zwei Wochen passt.</p>'
+        '<p style="margin:0 0 64px"><a href="/angebot-anfragen/" style="display:inline-block;background:#E47B02;color:#1F2933;'
+        'font-weight:700;text-decoration:none;padding:14px 26px;border-radius:3px">Reise anfragen</a></p>'
+        '</main>')
+    kopf = s[:a]
+    kopf = re.sub(r'<script type="application/ld\+json">.*?</script>', "", kopf, flags=re.S)
+    kopf = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", kopf)
+    kopf = re.sub(r'<link rel="alternate" type="text/markdown"[^>]*>', "", kopf)
+    kopf = re.sub(r'<link rel="preload" as="image"[^>]*>', "", kopf)
+    kopf = re.sub(r"<title>.*?</title>", "<title>" + VIERZEHN_TITEL + "</title>", kopf, flags=re.S)
+    url = DOMAIN + VIERZEHN
+    kopf = re.sub(r'(<link rel="canonical" href=")[^"]*', r"\g<1>" + url, kopf)
+    kopf = re.sub(r'(<meta property="og:url" content=")[^"]*', r"\g<1>" + url, kopf)
+    kopf = re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*', r"\g<1>" + VIERZEHN_TITEL.split(" | ")[0], kopf)
+    for muster in (r'(<meta name="description" content=")[^"]*', r'(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*'):
+        kopf = re.sub(muster, lambda m: m.group(1) + VIERZEHN_BESCHR, kopf)
+    bild = re.search(r'<img[^>]+src="(/bilder-web/[^"]+?)-640x880\.webp"', karten[0][2])
+    if bild and (out / (bild.group(1).strip("/") + "-1800.webp")).exists():
+        kopf = re.sub(r'((?:og|twitter):image" content=")[^"]*', r"\g<1>" + DOMAIN + bild.group(1) + "-1800.webp", kopf)
+    pfad = [{"@type": "ListItem", "position": 1, "name": "Start", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Reisen", "item": DOMAIN + "/reisen/"},
+            {"@type": "ListItem", "position": 3, "name": "Madagaskar Rundreise 14 Tage", "item": url}]
+    liste = {"@context": "https://schema.org", "@type": "ItemList", "name": "Madagaskar Rundreisen von 13 bis 15 Tagen",
+             "numberOfItems": len(karten),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": DOMAIN + k[0]} for i, k in enumerate(karten)]}
+    kopf = kopf.replace("</head>", '<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script></head>' % (
+        json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": pfad}, ensure_ascii=False),
+        json.dumps(liste, ensure_ascii=False)), 1)
+    kopf = kopf.replace('href="/reisen/" hreflang="de"', f'href="{VIERZEHN}" hreflang="de"')
+    rest = s[b + 7:]
+    rest = re.sub(r'<p class="foto-nachweis".*?</p>', "", rest, flags=re.S)
+    ziel = out / VIERZEHN.strip("/") / "index.html"
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(kopf + inhalt + rest, encoding="utf-8")
+    md = ["# Madagaskar Rundreise in 14 Tagen", "", "> " + VIERZEHN_BESCHR, "", "Quelle: " + url, "",
+          "Für eine erste Madagaskar-Reise empfehlen wir mindestens zwei Wochen. Hier sind unsere Rundreisen von 13 bis 15 Tagen:", ""]
+    for href, tage, karte in karten:
+        m = re.search(r'<span class="meta">([^<]*)</span><strong>([^<]*)</strong><span class="kurz">([^<]*)', karte)
+        md.append(f"- [{m.group(2)}]({DOMAIN}{href}): {m.group(1).replace(' · ', ', ')}. {m.group(3)}")
+    md += ["", "Alle Reisen: " + DOMAIN + "/reisen/", "Reise anfragen: " + DOMAIN + "/angebot-anfragen/", ""]
+    (ziel.parent / "index.md").write_text("\n".join(md), encoding="utf-8")
+    try:
+        import hervorheben
+        hervorheben._nachweise(out)
+    except Exception as fehler:
+        print("Bildnachweis für die 14-Tage-Seite nicht ergänzt:", fehler)
+    # Verweis aus der Übersicht
+    s2 = basis.read_text(encoding="utf-8")
+    if VIERZEHN not in s2:
+        s2 = s2.replace("Ost- und Süd-Madagaskar</a>.</p></div>", "Ost- und Süd-Madagaskar</a>. "
+                        + _a(VIERZEHN, "Alle Reisen für zwei Wochen") + "</p></div>", 1)
+        basis.write_text(s2, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 def anwenden(out):
@@ -516,6 +626,7 @@ def anwenden(out):
         if rel != "/" and (ordner / "index.html").exists():
             shutil.rmtree(ordner)
 
+    _vierzehn(out)
     alt = _alter_stand()
     bilder = set()
     neu_stand = {}
@@ -581,6 +692,12 @@ def anwenden(out):
             if t2 != t:
                 md.write_text(t2, encoding="utf-8")
 
+    basis = out / "reisen" / "index.html"
+    if basis.exists():
+        t = basis.read_text(encoding="utf-8")
+        if VIERZEHN not in t and "Ost- und Süd-Madagaskar</a>.</p></div>" in t:
+            basis.write_text(t.replace("Ost- und Süd-Madagaskar</a>.</p></div>", "Ost- und Süd-Madagaskar</a>. "
+                                       + _a(VIERZEHN, "Alle Reisen für zwei Wochen") + "</p></div>", 1), encoding="utf-8")
     (out / "stand.json").write_text(json.dumps(neu_stand, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
     sm = out / "sitemap.xml"
@@ -593,6 +710,8 @@ def anwenden(out):
                 return ""
             return f"<url><loc>{m.group(1)}</loc><lastmod>{seiten_stand.get(rel, HEUTE)}</lastmod></url>"
         s = re.sub(r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>", eintrag, s)
+        if DOMAIN + VIERZEHN not in s and (out / VIERZEHN.strip("/") / "index.html").exists():
+            s = s.replace("</urlset>", f"<url><loc>{DOMAIN}{VIERZEHN}</loc><lastmod>{seiten_stand.get(VIERZEHN, HEUTE)}</lastmod></url></urlset>")
         sm.write_text(s, encoding="utf-8")
 
     _llms_full(out)
