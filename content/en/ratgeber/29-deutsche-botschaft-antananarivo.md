@@ -1,8 +1,9 @@
 ---
 title: "German Embassy in Antananarivo: address, opening hours and emergency number"
 slug: deutsche-botschaft-antananarivo
-order: 29
-kategorie: Health and safety
+order: 0
+kategorie: Before you go
+pin: true
 summary: "Lost passport, accident or another emergency: the German Embassy in Antananarivo helps German citizens in Madagascar. Address, opening hours, phone numbers and the out-of-hours emergency line."
 description: "German Embassy Antananarivo: address in Ambodirotra, opening hours, phone, out-of-hours emergency number, appointments and the crisis registration list."
 ---

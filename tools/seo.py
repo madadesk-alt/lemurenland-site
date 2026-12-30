@@ -245,3 +245,13 @@ def anwenden(out):
     _anwenden_ohne_agenten(out)
     import agenten
     agenten.anwenden(out)
+
+
+# Eigener Stil für einzelne wichtige Seiten (Botschaft: Rot, Inter, Rahmen)
+_anwenden_ohne_hervorheben = anwenden
+
+
+def anwenden(out):
+    _anwenden_ohne_hervorheben(out)
+    import hervorheben
+    hervorheben.anwenden(out)

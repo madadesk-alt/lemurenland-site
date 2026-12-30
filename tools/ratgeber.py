@@ -63,6 +63,14 @@ def _laden(content, front_matter, en):
     return sorted(artikel, key=lambda a: a.get("order", 99))
 
 
+PIN = {"de": "Angeheftet", "en": "Pinned"}
+PIN_CSS = ("<style>@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/assets/fonts/inter-latin-400-normal.woff2) format('woff2')}"
+           "@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/assets/fonts/inter-latin-700-normal.woff2) format('woff2')}"
+           ".rg-pin>h2{border-bottom-color:#C8102E}.rg-pin .rg-liste a{border:2px solid #C8102E;"
+           "font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}"
+           ".rg-pin .rg-liste a:hover{border-color:#9B0D23}.rg-pin .rg-liste em{color:#C8102E}</style>")
+
+
 def _karte(a):
     return (f'<li><a href="{PFAD}{a["slug"]}/"><b>{html.escape(a["title"])}</b>'
             f'<span>{html.escape(a.get("summary", ""))}</span><em>{{lesen}}</em></a></li>')
@@ -120,11 +128,15 @@ def seiten(content, seite, md, front_matter, en=False):
         out[f"{PFAD}{a['slug']}/"] = s
 
     gruppen = ""
+    angeheftet = [a for a in artikel if a.get("pin")]
+    if angeheftet:
+        gruppen += (f'<section class="rg-gruppe rg-pin"><h2>{PIN[sp]}</h2><ul class="rg-liste">'
+                    f'{"".join(karte(a) for a in angeheftet)}</ul></section>')
     for k in t["reihenfolge"]:
-        teil = [a for a in artikel if a.get("kategorie") == k]
+        teil = [a for a in artikel if a.get("kategorie") == k and not a.get("pin")]
         if teil:
             gruppen += f'<section class="rg-gruppe" id="{_anker(k)}"><h2>{html.escape(k)}</h2><ul class="rg-liste">{"".join(karte(a) for a in teil)}</ul></section>'
-    s = seite(t["titel"], CSS + f'<h1 style="margin-top:56px">{t["titel"]}</h1><p class="rg-intro">{t["intro"]}</p>{_pillen(t, sp, auf_index=True)}{gruppen}{cta}')
+    s = seite(t["titel"], CSS + PIN_CSS + f'<h1 style="margin-top:56px">{t["titel"]}</h1><p class="rg-intro">{t["intro"]}</p>{_pillen(t, sp, auf_index=True)}{gruppen}{cta}')
     s = s.replace("</title>", f'</title>\n<meta name="description" content="{html.escape(t["intro"][:150], quote=True)}">', 1)
     out[PFAD] = s
     import faq

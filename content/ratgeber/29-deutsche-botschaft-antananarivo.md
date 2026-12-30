@@ -1,8 +1,9 @@
 ---
 title: "Deutsche Botschaft in Antananarivo: Adresse, Öffnungszeiten und Notfallnummer"
 slug: deutsche-botschaft-antananarivo
-order: 29
-kategorie: Gesundheit und Sicherheit
+order: 0
+kategorie: Vor der Reise
+pin: true
 summary: "Pass verloren, Unfall oder ein anderer Notfall: Die Deutsche Botschaft in Antananarivo hilft deutschen Staatsangehörigen in Madagaskar. Hier stehen Adresse, Öffnungszeiten, Telefonnummern und die Rufbereitschaft für Notfälle."
 description: "Deutsche Botschaft Antananarivo: Adresse in Ambodirotra, Öffnungszeiten, Telefon, Notfallnummer außerhalb der Öffnungszeiten, Termine und Krisenvorsorgeliste."
 ---
