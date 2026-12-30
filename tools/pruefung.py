@@ -309,6 +309,41 @@ def _sozialbild(out, rel, titel, cache):
     return pfad
 
 
+# ---------------------------------------------------------------- Kopf der Reiseübersicht
+
+KOPF = {
+    "/reisen/": (
+        '<h1>Unsere Reisen</h1><p class="intro-blog">Jede Reise planen wir mit Ihnen individuell. '
+        'Die Programme sind Vorschläge, die wir an Ihre Zeit und Ihre Wünsche anpassen.</p>',
+        '<h1>Madagaskar Rundreisen, individuell geplant</h1><p class="intro-blog">Regenwald, Baobabs, Tsingy und Strand: '
+        'Jede Madagaskar Rundreise planen wir mit Ihnen individuell, mit privatem Fahrer und unserem Team vor Ort. '
+        'Die Routen unten sind Vorschläge. Wir passen sie an Ihre Zeit und Ihre Wünsche an.</p>'),
+    "/en/tours/": (
+        '<h1>Our tours</h1><p class="intro-blog">We plan every trip individually with you. '
+        'The programmes are suggestions that we adapt to your time and wishes.</p>',
+        '<h1>Madagascar tours, planned around you</h1><p class="intro-blog">Rainforest, baobabs, tsingy and beaches: '
+        'we plan every Madagascar tour individually with you, with a private driver and our team on the ground. '
+        'The routes below are suggestions. We adapt them to your time and your wishes.</p>'),
+}
+
+
+def _kopf(datei, rel):
+    if rel not in KOPF:
+        return
+    alt, neu = KOPF[rel]
+    s = datei.read_text(encoding="utf-8")
+    if alt in s:
+        datei.write_text(s.replace(alt, neu, 1), encoding="utf-8")
+    md = datei.parent / "index.md"
+    if md.exists():
+        import html as _h
+        t = md.read_text(encoding="utf-8")
+        a_h1, a_p = re.findall(r"<h1>(.*?)</h1><p[^>]*>(.*?)</p>", alt)[0]
+        n_h1, n_p = re.findall(r"<h1>(.*?)</h1><p[^>]*>(.*?)</p>", neu)[0]
+        t = t.replace("# " + a_h1 + "\n", "# " + n_h1 + "\n", 1).replace(_h.unescape(a_p), n_p, 1)
+        md.write_text(t, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 def anwenden(out):
@@ -328,6 +363,7 @@ def anwenden(out):
         rel = _rel(datei, out)
         if rel.startswith("/vorschau/"):
             continue
+        _kopf(datei, rel)
         s = datei.read_text(encoding="utf-8")
         for quelle, ziel in weg.items():
             if ziel.startswith("/") and f'href="{quelle}' in s:
