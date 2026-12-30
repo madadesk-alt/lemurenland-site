@@ -1,0 +1,372 @@
+"""Letzter Durchgang nach allen anderen Schritten (Ergebnisse der SEO/GEO-Prüfung vom 30.12.2026).
+
+- Sitemap: umgeleitete Adressen raus, echtes lastmod je Seite (Inhalts-Fingerabdruck, gespeichert in /stand.json)
+- og:image: Seiten ohne eigenes Bild bekommen das erste Foto der Seite statt des Favicons
+- BlogPosting: Autorin, dateModified, vollständiger Herausgeber
+- Foto der Autorin: richtiger Alt-Text
+- Preload für das Titelbild (LCP)
+- FAQ: erste Frage aufgeklappt
+- ItemList auf den Übersichtsseiten
+- Markdown-Fassungen: Karten als Liste, Zeile "Stand"
+- llms-full.txt mit dem vollständigen Text der wichtigsten Seiten
+"""
+import hashlib
+import json
+import re
+import shutil
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+DOMAIN = "https://lemurenland.de"
+HEUTE = date.today().isoformat()
+AUTORIN = {"@type": "Person", "name": "Lova Sandkämper", "url": DOMAIN + "/uber-uns/",
+           "jobTitle": "Gründerin von Lemurenland", "image": DOMAIN + "/bilder-web/lova-900.webp"}
+HERAUSGEBER = {"@type": "TravelAgency", "@id": DOMAIN + "/#lemurenland", "name": "Lemurenland",
+               "url": DOMAIN + "/", "logo": DOMAIN + "/assets/favicon-512.png"}
+
+
+def _rel(datei, out):
+    r = "/" + datei.parent.relative_to(out).as_posix() + "/"
+    return "/" if r == "/./" else r
+
+
+# ---------------------------------------------------------------- Umleitungen
+
+def _umgeleitet(out):
+    """Pfade, die per 301 auf eine andere Seite zeigen (aus der .htaccess)."""
+    ht = out / ".htaccess"
+    pfade = {}
+    if ht.exists():
+        for m in re.finditer(r"^RewriteRule \^([a-z0-9/_-]+?)/\?\$ (\S+) \[R=301", ht.read_text(encoding="utf-8"), re.M):
+            pfade["/" + m.group(1) + "/"] = m.group(2)
+    return pfade
+
+
+# ---------------------------------------------------------------- Stand je Seite
+
+def _fingerabdruck(s):
+    a = s.find("</header>")
+    b = s.find("<footer")
+    teil = s[a + 9 if a >= 0 else 0: b if b > 0 else len(s)]
+    teil = re.sub(r"<(script|style|noscript|svg)\b.*?</\1>", " ", teil, flags=re.S | re.I)
+    teil = re.sub(r'<p class="(foto-nachweis|rf-nachweis)".*?</p>', " ", teil, flags=re.S)
+    teil = re.sub(r"<[^>]+>", " ", teil)
+    teil = re.sub(r"\s+", " ", teil).strip()
+    return hashlib.sha256(teil.encode("utf-8")).hexdigest()[:16]
+
+
+def _alter_stand():
+    try:
+        with urllib.request.urlopen(DOMAIN + "/stand.json", timeout=20) as r:
+            daten = json.loads(r.read().decode("utf-8"))
+        return daten if isinstance(daten, dict) else {}
+    except Exception:
+        return {}
+
+
+def _veroeffentlicht(s):
+    m = re.search(r'"datePublished": "(\d{4}-\d{2}-\d{2})', s)
+    return m.group(1) if m else None
+
+
+# ---------------------------------------------------------------- Seitenkopf
+
+def _og_bild(s):
+    """Erstes Foto der Seite (größte Variante) statt des Favicons."""
+    if "favicon-512.png" not in (re.search(r'og:image" content="([^"]*)', s) or [""])[0]:
+        return s
+    a = s.find("</header>")
+    b = s.find("<footer")
+    m = re.search(r'<img[^>]+src="(/bilder-web/[^"]+?)(?:-\d+(?:x\d+)?)?\.webp"', s[a if a > 0 else 0:b if b > 0 else len(s)])
+    if not m:
+        return s
+    return m.group(1)
+
+
+def _preload(s):
+    if 'rel="preload" as="image"' in s:
+        return s
+    m = re.search(r"<img\b[^>]*fetchpriority=\"high\"[^>]*>", s)
+    if not m:
+        return s
+    tag = m.group(0)
+    src = re.search(r'\ssrc="([^"]+)"', tag)
+    if not src:
+        return s
+    link = f'<link rel="preload" as="image" href="{src.group(1)}" fetchpriority="high"'
+    srcset = re.search(r'\ssrcset="([^"]+)"', tag)
+    sizes = re.search(r'\ssizes="([^"]+)"', tag)
+    if srcset:
+        link += f' imagesrcset="{srcset.group(1)}"'
+    if sizes:
+        link += f' imagesizes="{sizes.group(1)}"'
+    link += ">"
+    # so früh wie möglich im Kopf
+    return s.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">" + link, 1) if '<meta charset="utf-8">' in s \
+        else s.replace("</head>", link + "</head>", 1)
+
+
+def _blogposting(s, stand):
+    def ersetzen(m):
+        try:
+            daten = json.loads(m.group(1))
+        except Exception:
+            return m.group(0)
+        if daten.get("@type") not in ("BlogPosting", "Article"):
+            return m.group(0)
+        daten.setdefault("author", AUTORIN)
+        daten["publisher"] = HERAUSGEBER
+        if stand:
+            daten["dateModified"] = max(stand, daten.get("datePublished", stand))
+        return '<script type="application/ld+json">%s</script>' % json.dumps(daten, ensure_ascii=False)
+    return re.sub(r'<script type="application/ld\+json">(\{.*?\})</script>', ersetzen, s, flags=re.S)
+
+
+def _itemlist(s, rel, out):
+    """ItemList für Übersichtsseiten: alle Karten, die auf Unterseiten dieses Bereichs zeigen."""
+    bereiche = {"/reisen/": "/reisen/", "/en/tours/": "/en/tours/", "/reisefuehrer/": "/reisefuehrer/",
+                "/en/travel-guide/": "/en/travel-guide/", "/blog/": "/blog/", "/en/blog/": "/en/blog/",
+                "/praktische-infos/": "/praktische-infos/", "/en/practical-info/": "/en/practical-info/"}
+    if rel not in bereiche or '"ItemList"' in s:
+        return s
+    a = s.find("</header>")
+    b = s.find("<footer")
+    teil = s[a:b]
+    gesehen = []
+    for href in re.findall(r'<a[^>]+href="(' + re.escape(rel) + r'[a-z0-9-]+/)"', teil):
+        if href not in gesehen and (out / href.strip("/") / "index.html").exists():
+            gesehen.append(href)
+    if len(gesehen) < 3:
+        return s
+    daten = {"@context": "https://schema.org", "@type": "ItemList", "numberOfItems": len(gesehen),
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": DOMAIN + h} for i, h in enumerate(gesehen)]}
+    return s.replace("</head>", '<script type="application/ld+json">%s</script></head>' % json.dumps(daten, ensure_ascii=False), 1)
+
+
+# ---------------------------------------------------------------- Markdown
+
+KARTE = re.compile(r"\[([^\[\]]*?)\*\*([^\[\]*]+?)\*\*([^\[\]]*?)\]\((https?://[^)\s]+)\)")
+SCHLUSS = re.compile(r"\s*(Reise ansehen|Mehr erfahren|Weiterlesen|Lesen|Ansehen|View tour|Read more|Read|View|See the trip)\s*$")
+
+
+def _md_aufraeumen(md, stand):
+    def karte(m):
+        vorne, titel, hinten, url = (x.strip() for x in m.groups())
+        hinten = SCHLUSS.sub("", hinten).strip()
+        teile = [t for t in (vorne.replace(" · ", ", "), hinten) if t]
+        return f"\n- [{titel}]({url})" + (": " + ". ".join(teile) if teile else "")
+    md = KARTE.sub(karte, md)
+    md = re.sub(r"\n{3,}", "\n\n", md)
+    md = re.sub(r"^(- \[.*)\n\n(?=- \[)", r"\1\n", md, flags=re.M)
+    if "\nStand: " not in md:
+        md = re.sub(r"^(Quelle: \S+)$", r"\1\nStand: " + stand, md, count=1, flags=re.M)
+    return md
+
+
+LLMS_FULL = [
+    "/", "/uber-uns/", "/reisen/", "/reisearten/", "/praktische-infos/faq/", "/praktische-infos/",
+    "/praktische-infos/beste-reisezeit/", "/praktische-infos/einreise-visum/", "/praktische-infos/sicherheit/",
+    "/praktische-infos/malaria-impfungen/", "/praktische-infos/wie-viele-tage-madagaskar/",
+    "/praktische-infos/erste-madagaskar-reise-welche-region/", "/reisezeit/", "/reisefuehrer/",
+    "/reisen/grosse-rundreise/", "/reisen/sued-madagaskar/", "/reisen/nord-madagaskar/",
+    "/reisen/ost-und-sued-madagaskar/", "/reisen/west-madagaskar/", "/reisen/lemuren-naturreise/",
+    "/angebot-anfragen/",
+]
+
+
+def _llms_full(out):
+    teile = ["# Lemurenland: vollständige Texte der wichtigsten Seiten\n",
+             "> Lemurenland ist eine Reisevermittlung aus Hagen am Teutoburger Wald für individuell geplante Reisen "
+             "nach Madagaskar, gegründet 2013 von Lova Sandkämper, mit einem Team in Deutschland und in Madagaskar. "
+             "Diese Datei enthält den Text der wichtigsten Seiten, damit nicht jede Seite einzeln abgerufen werden muss. "
+             "Die Übersicht aller Seiten steht in " + DOMAIN + "/llms.txt\n",
+             f"Stand: {HEUTE}\n"]
+    for rel in LLMS_FULL:
+        md = out / rel.strip("/") / "index.md" if rel != "/" else out / "index.md"
+        if md.exists():
+            text = md.read_text(encoding="utf-8").strip()
+            text = re.sub(r"^(#{1,5}) ", r"#\1 ", text, flags=re.M)
+            teile.append("\n---\n\n" + text + "\n")
+    (out / "llms-full.txt").write_text("\n".join(teile), encoding="utf-8")
+    llms = out / "llms.txt"
+    if llms.exists():
+        s = llms.read_text(encoding="utf-8")
+        if "llms-full.txt" not in s:
+            s = s.replace("\n\n## ", f"\n\nVollständige Texte der wichtigsten Seiten: {DOMAIN}/llms-full.txt\n\n## ", 1)
+            llms.write_text(s, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- Bild für soziale Netze (1200 x 630)
+
+SCHRIFTEN = Path(__file__).parent / "schriften"
+LOGO = Path(__file__).parent.parent / "site" / "static" / "logo-hell.png"
+
+
+def _rubrik(rel):
+    en = rel.startswith("/en/")
+    for pfad, de, eng in (("/praktische-infos/", "Praktische Infos", "Practical info"),
+                          ("/en/practical-info/", "Praktische Infos", "Practical info"),
+                          ("/reisearten/", "Reisearten", "Ways to travel"),
+                          ("/en/ways-to-travel/", "Reisearten", "Ways to travel"),
+                          ("/reisefuehrer/", "Reiseführer", "Travel guide"),
+                          ("/en/travel-guide/", "Reiseführer", "Travel guide"),
+                          ("/reisezeit/", "Reisezeit", "When to go"),
+                          ("/en/when-to-go/", "Reisezeit", "When to go"),
+                          ("/blog/", "Blog", "Blog"), ("/en/blog/", "Blog", "Blog")):
+        if rel.startswith(pfad) or rel.startswith("/en" + pfad):
+            return eng if en else de
+    return "Madagaskar-Reisen seit 2013" if not en else "Madagascar trips since 2013"
+
+
+def _titel(s):
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+    t = m.group(1) if m else (re.search(r"<title>(.*?)</title>", s, re.S) or [None, ""])[1]
+    t = re.sub(r"<[^>]+>", "", t)
+    t = re.sub(r"\s*\|\s*Lemurenland\s*$", "", t)
+    import html as _h
+    return _h.unescape(re.sub(r"\s+", " ", t)).strip()
+
+
+def _schrift(name, groesse):
+    import base64
+    import io
+    from PIL import ImageFont
+    daten = base64.b64decode((SCHRIFTEN / (name + ".ttf.b64")).read_text(encoding="ascii"))
+    return ImageFont.truetype(io.BytesIO(daten), groesse)
+
+
+def _sozialbild(out, rel, titel, cache):
+    try:
+        from PIL import Image, ImageDraw
+    except Exception:
+        return None
+    rubrik = _rubrik(rel)
+    name = hashlib.sha256(f"v1|{rubrik}|{titel}".encode("utf-8")).hexdigest()[:16] + ".jpg"
+    ziel = out / "bilder-web" / "teilen" / name
+    pfad = "/bilder-web/teilen/" + name
+    if name in cache:
+        return pfad
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    W, H = 1200, 630
+    im = Image.new("RGB", (W, H), "#1F2933")
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, H - 14, W, H], fill="#E47B02")
+    if LOGO.exists():
+        logo = Image.open(LOGO).convert("RGBA")
+        logo.thumbnail((300, 143))
+        im.paste(logo, (64, 52), logo)
+    kl = _schrift("JosefinSans-SemiBold", 30)
+    d.text((W - 64, 70), rubrik.upper(), font=kl, fill="#F4A64A", anchor="ra")
+    # Titel: größte Schrift, mit der er in höchstens drei Zeilen passt
+    breite = W - 128
+    for groesse in (112, 100, 90, 80, 72, 64, 56):
+        f = _schrift("LeagueGothic", groesse)
+        zeilen, zeile = [], ""
+        for wort in titel.upper().split():
+            probe = (zeile + " " + wort).strip()
+            if d.textlength(probe, font=f) <= breite:
+                zeile = probe
+            else:
+                if zeile:
+                    zeilen.append(zeile)
+                zeile = wort
+        if zeile:
+            zeilen.append(zeile)
+        if len(zeilen) <= 3 and all(d.textlength(z, font=f) <= breite for z in zeilen):
+            break
+    hoehe = int(groesse * 0.95)
+    y = H - 96 - hoehe * len(zeilen)
+    for z in zeilen:
+        d.text((64, y), z, font=f, fill="#FFFFFF")
+        y += hoehe
+    fs = _schrift("JosefinSans-SemiBold", 26)
+    d.text((64, H - 62), "lemurenland.de", font=fs, fill="#E4E7EB")
+    im.save(ziel, "JPEG", quality=86, optimize=True)
+    cache.add(name)
+    return pfad
+
+
+# ---------------------------------------------------------------- Hauptteil
+
+def anwenden(out):
+    out = Path(out)
+    weg = _umgeleitet(out)
+    for rel in weg:
+        ordner = out / rel.strip("/")
+        if rel != "/" and (ordner / "index.html").exists():
+            shutil.rmtree(ordner)
+
+    alt = _alter_stand()
+    bilder = set()
+    neu_stand = {}
+    seiten_stand = {}
+
+    for datei in sorted(out.rglob("index.html")):
+        rel = _rel(datei, out)
+        if rel.startswith("/vorschau/"):
+            continue
+        s = datei.read_text(encoding="utf-8")
+        for quelle, ziel in weg.items():
+            if ziel.startswith("/") and f'href="{quelle}' in s:
+                s2 = s.replace(f'href="{quelle}"', f'href="{ziel}"').replace(f'href="{DOMAIN}{quelle}"', f'href="{DOMAIN}{ziel}"')
+                if s2 != s:
+                    datei.write_text(s2, encoding="utf-8")
+                    s = s2
+        fp = _fingerabdruck(s)
+        frueher = alt.get(rel) if isinstance(alt.get(rel), list) else None
+        if frueher and frueher[0] == fp:
+            stand = frueher[1]
+        elif frueher or alt:
+            stand = HEUTE
+        else:
+            stand = _veroeffentlicht(s) or HEUTE
+        neu_stand[rel] = [fp, stand]
+        seiten_stand[rel] = stand
+
+        n = s
+        bild = _og_bild(n)
+        if isinstance(bild, str) and bild is not n:
+            ziel = bild + "-1800.webp" if (out / (bild.strip("/") + "-1800.webp")).exists() else None
+            if ziel:
+                n = re.sub(r'(og:image" content=")[^"]*', r"\g<1>" + DOMAIN + ziel, n)
+                n = re.sub(r'(twitter:image" content=")[^"]*', r"\g<1>" + DOMAIN + ziel, n)
+        if "favicon-512.png" in (re.search(r'og:image" content="([^"]*)', n) or [""])[0]:
+            ziel = _sozialbild(out, rel, _titel(n), bilder)
+            if ziel:
+                n = re.sub(r'(og:image" content=")[^"]*', r"\g<1>" + DOMAIN + ziel, n)
+                n = re.sub(r'(twitter:image" content=")[^"]*', r"\g<1>" + DOMAIN + ziel, n)
+                if 'og:image:width' not in n:
+                    n = n.replace("</head>", '<meta property="og:image:width" content="1200">'
+                                  '<meta property="og:image:height" content="630"></head>', 1)
+        n = _preload(n)
+        n = _blogposting(n, stand)
+        n = re.sub(r'(<img src="/bilder-web/lova-\d+\.webp" alt=")[^"]*"', r'\1Lova Sandkämper"', n)
+        if rel.endswith("/faq/"):
+            n = n.replace("<details>", "<details open>", 1)
+        n = _itemlist(n, rel, out)
+        if n != s:
+            datei.write_text(n, encoding="utf-8")
+
+        md = datei.parent / "index.md"
+        if md.exists():
+            t = md.read_text(encoding="utf-8")
+            t2 = _md_aufraeumen(t, stand)
+            if t2 != t:
+                md.write_text(t2, encoding="utf-8")
+
+    (out / "stand.json").write_text(json.dumps(neu_stand, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+
+    sm = out / "sitemap.xml"
+    if sm.exists():
+        s = sm.read_text(encoding="utf-8")
+
+        def eintrag(m):
+            rel = m.group(1)[len(DOMAIN):]
+            if rel in weg:
+                return ""
+            return f"<url><loc>{m.group(1)}</loc><lastmod>{seiten_stand.get(rel, HEUTE)}</lastmod></url>"
+        s = re.sub(r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>", eintrag, s)
+        sm.write_text(s, encoding="utf-8")
+
+    _llms_full(out)

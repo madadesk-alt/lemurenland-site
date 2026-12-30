@@ -255,3 +255,13 @@ def anwenden(out):
     _anwenden_ohne_hervorheben(out)
     import hervorheben
     hervorheben.anwenden(out)
+
+
+# Letzter Durchgang: Sitemap-Stand, Bilder zum Teilen, Autorin, Preload, llms-full.txt
+_anwenden_ohne_pruefung = anwenden
+
+
+def anwenden(out):
+    _anwenden_ohne_pruefung(out)
+    import pruefung
+    pruefung.anwenden(out)
