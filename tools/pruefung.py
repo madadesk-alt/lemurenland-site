@@ -228,12 +228,34 @@ def _titel(s):
     return _h.unescape(re.sub(r"\s+", " ", t)).strip()
 
 
+SCHRIFT_QUELLEN = {
+    "LeagueGothic": "https://cdn.jsdelivr.net/npm/@fontsource/league-gothic@5/files/league-gothic-latin-400-normal.woff",
+    "JosefinSans-SemiBold": "https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5/files/josefin-sans-latin-600-normal.woff",
+}
+_SCHRIFT_DATEN = {}
+
+
 def _schrift(name, groesse):
-    import base64
+    """Schrift (OFL) beim Build laden: zuerst aus tools/schriften, sonst von jsDelivr (Fontsource)."""
     import io
     from PIL import ImageFont
-    daten = base64.b64decode((SCHRIFTEN / (name + ".ttf.b64")).read_text(encoding="ascii"))
-    return ImageFont.truetype(io.BytesIO(daten), groesse)
+    if name not in _SCHRIFT_DATEN:
+        daten = None
+        for endung in (".ttf", ".woff"):
+            lokal = SCHRIFTEN / (name + endung)
+            if lokal.exists():
+                daten = lokal.read_bytes()
+                break
+        if daten is None:
+            try:
+                with urllib.request.urlopen(SCHRIFT_QUELLEN[name], timeout=30) as r:
+                    daten = r.read()
+            except Exception:
+                daten = b""
+        _SCHRIFT_DATEN[name] = daten
+    if not _SCHRIFT_DATEN[name]:
+        raise OSError("Schrift nicht verfügbar: " + name)
+    return ImageFont.truetype(io.BytesIO(_SCHRIFT_DATEN[name]), groesse)
 
 
 def _sozialbild(out, rel, titel, cache):
@@ -332,7 +354,11 @@ def anwenden(out):
                 n = re.sub(r'(og:image" content=")[^"]*', r"\g<1>" + DOMAIN + ziel, n)
                 n = re.sub(r'(twitter:image" content=")[^"]*', r"\g<1>" + DOMAIN + ziel, n)
         if "favicon-512.png" in (re.search(r'og:image" content="([^"]*)', n) or [""])[0]:
-            ziel = _sozialbild(out, rel, _titel(n), bilder)
+            try:
+                ziel = _sozialbild(out, rel, _titel(n), bilder)
+            except Exception as fehler:
+                print("Bild zum Teilen nicht erstellt:", rel, fehler)
+                ziel = None
             if ziel:
                 n = re.sub(r'(og:image" content=")[^"]*', r"\g<1>" + DOMAIN + ziel, n)
                 n = re.sub(r'(twitter:image" content=")[^"]*', r"\g<1>" + DOMAIN + ziel, n)
