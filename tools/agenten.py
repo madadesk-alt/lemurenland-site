@@ -14,7 +14,7 @@ import re
 DOMAIN = "https://lemurenland.de"
 ORG = {"@id": DOMAIN + "/#lemurenland"}
 
-CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=no"
+CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=yes"
 
 # (Pfad-Anfang, Typ, Brotkrumen-Name)
 BEREICHE = [
