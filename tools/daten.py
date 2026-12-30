@@ -181,8 +181,41 @@ import urllib.request as _ur
 _urlopen_original = _ur.urlopen
 
 
+# Weitere Reisearten für "Was möchten Sie erleben?" und das Anfrageformular.
+# Die Listen stehen in build.py; sie werden hier ergänzt, sobald der Build läuft
+# (beim ersten Abruf, also vor der Startseite). Texte: content/reisearten.json
+NEUE_REISEARTEN_WAS = [
+    ("voegel", "Vögel beobachten", "Erdracken, Vangas und Kuas", "vogelreise"),
+    ("schnorcheln", "Schnorcheln und Tauchen", "Nosy Tanikely, Ifaty, Anakao", "ifaty-riff"),
+    ("solidarisch", "Solidarisch reisen", "Gemeindereservate, Dörfer, Handwerk", "zafimaniry"),
+    ("chamaeleons", "Chamäleons und Reptilien", "Riesen, Winzlinge und Geckos", "chamaeleon-reise"),
+]
+NEUE_INTERESSEN = [("voegel", "Vogelbeobachtung"), ("schnorcheln", "Schnorcheln & Tauchen"),
+                   ("solidarisch", "Solidarisch reisen"), ("chamaeleons", "Chamäleons & Reptilien")]
+_reisearten_ergaenzt = False
+
+
+def _reisearten_ergaenzen():
+    global _reisearten_ergaenzt
+    if _reisearten_ergaenzt:
+        return
+    import sys
+    haupt = sys.modules.get("__main__")
+    was = getattr(haupt, "REISEARTEN_WAS", None)
+    interessen = getattr(haupt, "INTERESSEN", None)
+    if was is None or interessen is None:
+        return
+    _reisearten_ergaenzt = True
+    da = {x[0] for x in was}
+    was.extend(x for x in NEUE_REISEARTEN_WAS if x[0] not in da)
+    da = {x[0] for x in interessen}
+    stelle = next((i for i, x in enumerate(interessen) if x[0] == "foto"), len(interessen))
+    interessen[stelle:stelle] = [x for x in NEUE_INTERESSEN if x[0] not in da]
+
+
 def _urlopen_mit_pause(*args, **kwargs):
     """Wikimedia antwortet bei vielen Abrufen mit 429. Dann kurz warten und es erneut versuchen."""
+    _reisearten_ergaenzen()
     for versuch in range(5):
         try:
             return _urlopen_original(*args, **kwargs)
