@@ -864,3 +864,9 @@ def anwenden(out):
         sm.write_text(s, encoding="utf-8")
 
     _llms_full(out)
+
+    try:
+        import agentenserver
+        agentenserver.anwenden(out)
+    except Exception as fehler:
+        print("MCP-Server nicht erstellt:", fehler)
