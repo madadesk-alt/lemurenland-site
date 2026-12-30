@@ -108,9 +108,14 @@ def _laden(content):
     lies = lambda n: json.loads((ordner / n).read_text(encoding="utf-8"))
     orte, orte_en = lies("orte-de.json"), lies("orte-en.json")
     # Weitere Orte in orte-de-2.json, orte-de-3.json ... (eine Datei pro Paket, damit keine zu groß wird)
+    # Ein Eintrag mit bekanntem Slug ersetzt den bisherigen (Überarbeitung), neue Slugs kommen dazu.
     for datei in sorted(ordner.glob("orte-de-*.json")):
-        gesehen = {o["slug"] for o in orte}
-        orte += [o for o in json.loads(datei.read_text(encoding="utf-8")) if o["slug"] not in gesehen]
+        for o in json.loads(datei.read_text(encoding="utf-8")):
+            stelle = next((i for i, x in enumerate(orte) if x["slug"] == o["slug"]), None)
+            if stelle is None:
+                orte.append(o)
+            else:
+                orte[stelle] = o
     for datei in sorted(ordner.glob("orte-en-*.json")):
         orte_en.update(json.loads(datei.read_text(encoding="utf-8")))
     return dict(orte=orte, orte_en=orte_en, monate=lies("monate.json"),

@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "ile-aux-nattes",
+  "name": "Île aux Nattes",
+  "region": "Osten",
+  "bild": "/bilder/frei-ile-aux-nattes.jpg",
+  "bild_alt": "Strand auf der Île aux Nattes vor Sainte-Marie",
+  "titel": "Île aux Nattes: die autofreie Insel an der Südspitze von Sainte-Marie",
+  "description": "Die Île aux Nattes (Nosy Nato) an der Südspitze von Sainte-Marie: keine Autos, Sandpfade, Lagune und Palmenstrände. Überfahrt mit der Piroge, Inselrundgang, Wale und Tipps.",
+  "kurz": "Eine kleine Insel ohne Autos, wenige Minuten mit der Piroge von Sainte-Marie.",
+  "lead": "An der Südspitze von Sainte-Marie trennt nur ein Meeresarm von etwa 200 Metern die Hauptinsel von der Île aux Nattes, auf Madagassisch Nosy Nato. Drüben gibt es keine Straßen und keine Autos, nur Sandwege, Palmen und kleine Dörfer.",
+  "abschnitte": [
+   [
+    "Die Überfahrt",
+    "Die Pirogen legen an der Südspitze von Sainte-Marie ab, nicht weit vom Flughafen. Nach ein paar Minuten auf flachem, türkisfarbenem Wasser sind Sie drüben. Wer abends zurück will, verabredet die Rückfahrt am besten gleich mit dem Bootsführer."
+   ],
+   [
+    "Auf der Insel",
+    "Die Insel ist etwa zweieinhalb Kilometer lang und anderthalb Kilometer breit. Zu Fuß umrunden Sie sie in rund zwei Stunden, auf Pfaden zwischen Strand, Kokospalmen und Dörfern. Die Lagune ist ruhig und flach, gut zum Baden und Schnorcheln. Von Juli bis September sehen Sie manchmal schon vom Ufer aus Buckelwale draußen im Meer."
+   ],
+   [
+    "Gut zu wissen",
+    "Auf der Insel gibt es einige kleine Unterkünfte direkt am Strand. Viele Gäste kommen nur für einen Tag. Schöner ist eine Nacht oder zwei, wenn die Tagesbesucher wieder weg sind. Nehmen Sie Bargeld mit, Geldautomaten finden Sie nur auf Sainte-Marie. Wie auf Sainte-Marie regnet es auch hier in jedem Monat, am trockensten ist es von September bis November."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Ostküste, Südspitze von Sainte-Marie"
+   ],
+   [
+    "Beste Zeit",
+    "Juli bis September für Wale, September bis November am trockensten"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein Tag bis zwei Nächte"
+   ]
+  ],
+  "reisen": [
+   "sainte-marie-wale",
+   "osten-und-sainte-marie"
+  ]
+ },
+ {
+  "slug": "mahajanga",
+  "name": "Mahajanga (Majunga) und Ankarafantsika",
+  "region": "Norden",
+  "bild": "/bilder/frei-cirque-rouge.jpg",
+  "bild_alt": "Der Cirque Rouge bei Mahajanga",
+  "titel": "Mahajanga (Majunga): Cirque Rouge, Strandpromenade und der Nationalpark Ankarafantsika",
+  "description": "Mahajanga, auch Majunga genannt, im Nordwesten Madagaskars: Strandpromenade, Sonnenuntergänge, der rote Cirque und der Trockenwald von Ankarafantsika mit Sifakas und vielen Vögeln.",
+  "kurz": "Eine Hafenstadt am Kanal von Mosambik und ein Trockenwald voller Vögel.",
+  "lead": "Mahajanga, das viele noch Majunga nennen, ist die Stadt, in die Madagassen selbst gern in die Ferien fahren. Am Abend füllt sich die Promenade, und die Sonne geht über dem Wasser unter.",
+  "abschnitte": [
+   [
+    "Die Stadt",
+    "Mahajanga war lange ein Handelshafen, Händler aus Arabien, Indien und von den Komoren haben ihre Spuren hinterlassen. Mitten in der Stadt steht ein riesiger Baobab auf einem Platz. Etwas außerhalb liegt der Cirque Rouge, ein Kessel aus roten, weißen und violetten Erdnadeln, am schönsten am späten Nachmittag."
+   ],
+   [
+    "Ankarafantsika",
+    "Ein paar Stunden landeinwärts liegt der Nationalpark Ankarafantsika, ein Trockenwald um den See Ravelobe. Hier leben Coquerel-Sifakas, Mausmakis und eine große Zahl von Vögeln, darunter mehrere Vangas, die es nur auf Madagaskar gibt. Im See leben Krokodile."
+   ],
+   [
+    "Gut zu wissen",
+    "Mahajanga ist das ganze Jahr warm, in der Regenzeit auch schwül. Sie fliegen von Antananarivo oder fahren einen langen Tag über die RN4. Für Ankarafantsika lohnt sich eine Nacht im Park, wegen der Nachtwanderung."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "Nordwestküste"
+   ],
+   [
+    "Beste Zeit",
+    "April bis November"
+   ],
+   [
+    "Zeit vor Ort",
+    "3 bis 4 Nächte"
+   ]
+  ],
+  "reisen": [
+   "mahajanga-ankarafantsika"
+  ]
+ },
+ {
+  "slug": "ambalavao-anja",
+  "name": "Anja-Reservat und Ambalavao",
+  "region": "Süden",
+  "bild": "/bilder/2.jpg",
+  "bild_alt": "Kattas im Anja-Reservat",
+  "titel": "Anja-Reservat bei Ambalavao: Kattas auf Granitfelsen, Zebumarkt und Antaimoro-Papier",
+  "description": "Das Anja-Reservat in Madagaskar liegt an der RN7 südlich von Ambalavao: Kattas auf Granitfelsen, ein Gemeindereservat mit örtlichen Guides, dazu Zebumarkt und handgeschöpftes Papier in Ambalavao.",
+  "kurz": "Kattas auf Granitfelsen, ein großer Zebumarkt und Papier mit Blüten.",
+  "lead": "Südlich von Ambalavao wird die Landschaft trockener, und riesige Granitkuppen stehen in der Ebene. Am Fuß einer davon, direkt an der RN7, liegt das Anja-Reservat, einer der Orte, an denen Sie Kattas am sichersten sehen.",
+  "abschnitte": [
+   [
+    "Das Anja-Reservat",
+    "Das Reservat wird von einer Gemeinschaft aus den umliegenden Dörfern geführt. Die Eintrittsgelder bleiben im Ort und bezahlen die Guides und die Pflege des Waldes. Die Kattas sind an Besucher gewöhnt. Sie sonnen sich morgens auf den Felsen und springen zwischen den Bäumen. Im September tragen die Weibchen ihre Jungen auf dem Rücken."
+   ],
+   [
+    "Ambalavao",
+    "Die Stadt ist bekannt für das Antaimoro-Papier: Es wird aus Rinde geschöpft, und in das feuchte Blatt drücken die Frauen getrocknete Blüten. In der Werkstatt sehen Sie jeden Schritt. Am Rand der Stadt findet einer der größten Zebumärkte des Landes statt. Hirten kommen mit ihren Herden oft tagelang zu Fuß hierher."
+   ],
+   [
+    "Gut zu wissen",
+    "Für Anja reichen zwei bis drei Stunden. Der Pfad führt über Felsen, feste Schuhe sind hilfreich. Fragen Sie bei der Planung, an welchem Tag der Zebumarkt stattfindet, dann legen wir Ihre Etappe passend."
+   ]
+  ],
+  "fakten": [
+   [
+    "Lage",
+    "zwischen Hochland und Süden, an der RN7"
+   ],
+   [
+    "Beste Zeit",
+    "ganzjährig, Jungtiere im September"
+   ],
+   [
+    "Zeit vor Ort",
+    "ein halber bis ganzer Tag"
+   ]
+  ],
+  "reisen": [
+   "anja-ambalavao",
+   "sued-madagaskar",
+   "andringitra-trekking",
+   "rn7-und-anakao"
+  ]
+ }
+]

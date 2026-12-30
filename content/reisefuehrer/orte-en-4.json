@@ -1,0 +1,113 @@
+{
+ "ile-aux-nattes": {
+  "name": "Île aux Nattes",
+  "region": "East",
+  "bild_alt": "A beach on Île aux Nattes off Sainte-Marie",
+  "titel": "Île aux Nattes: the car-free island at the southern tip of Sainte-Marie",
+  "description": "Île aux Nattes (Nosy Nato) at the southern tip of Sainte-Marie: no cars, sandy paths, a lagoon and palm beaches. The pirogue crossing, walking round the island, whales and tips.",
+  "kurz": "A small island with no cars, a few minutes by pirogue from Sainte-Marie.",
+  "lead": "At the southern tip of Sainte-Marie, a channel of only about 200 metres separates the main island from Île aux Nattes, Nosy Nato in Malagasy. Over there are no roads and no cars, just sandy paths, palms and small villages.",
+  "abschnitte": [
+   [
+    "The crossing",
+    "Pirogues leave from the southern tip of Sainte-Marie, not far from the airport. After a few minutes on shallow turquoise water you are across. If you want to go back in the evening, arrange the return trip with the boatman straight away."
+   ],
+   [
+    "On the island",
+    "The island is about two and a half kilometres long and one and a half wide. On foot you can walk all the way round in about two hours, on paths between beach, coconut palms and villages. The lagoon is calm and shallow, good for swimming and snorkelling. From July to September you sometimes see humpback whales out at sea right from the shore."
+   ],
+   [
+    "Good to know",
+    "There are a few small places to stay right on the beach. Many visitors only come for the day. It is nicer to stay a night or two, once the day visitors have gone. Bring cash, as you will only find ATMs on Sainte-Marie. As on Sainte-Marie, it rains here in every month; the driest time is September to November."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "East coast, southern tip of Sainte-Marie"
+   ],
+   [
+    "Best time",
+    "July to September for whales, September to November driest"
+   ],
+   [
+    "Time there",
+    "a day to two nights"
+   ]
+  ]
+ },
+ "mahajanga": {
+  "name": "Mahajanga (Majunga) and Ankarafantsika",
+  "region": "North",
+  "bild_alt": "The Cirque Rouge near Mahajanga",
+  "titel": "Mahajanga (Majunga): the Cirque Rouge, the seafront and Ankarafantsika National Park",
+  "description": "Mahajanga, also called Majunga, in northwest Madagascar: seafront promenade, sunsets, the red Cirque and the dry forest of Ankarafantsika with sifakas and many birds.",
+  "kurz": "A port town on the Mozambique Channel and a dry forest full of birds.",
+  "lead": "Mahajanga, which many still call Majunga, is where the Malagasy themselves like to go on holiday. In the evening the promenade fills up and the sun sets over the water.",
+  "abschnitte": [
+   [
+    "The town",
+    "Mahajanga was a trading port for a long time, and merchants from Arabia, India and the Comoros left their mark. In the middle of town a huge baobab stands on a square. Just outside lies the Cirque Rouge, a bowl of red, white and violet earth pinnacles, at its best in the late afternoon."
+   ],
+   [
+    "Ankarafantsika",
+    "A few hours inland lies Ankarafantsika National Park, a dry forest around Lake Ravelobe. Coquerel's sifakas, mouse lemurs and a great many birds live here, including several vangas found only in Madagascar. Crocodiles live in the lake."
+   ],
+   [
+    "Good to know",
+    "Mahajanga is warm all year and humid in the rainy season. You fly from Antananarivo or drive a long day on the RN4. For Ankarafantsika a night in the park is worth it, because of the night walk."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "northwest coast"
+   ],
+   [
+    "Best time",
+    "April to November"
+   ],
+   [
+    "Time there",
+    "3 to 4 nights"
+   ]
+  ]
+ },
+ "ambalavao-anja": {
+  "name": "Anja Reserve and Ambalavao",
+  "region": "South",
+  "bild_alt": "Ring-tailed lemurs in the Anja reserve",
+  "titel": "Anja Reserve near Ambalavao: ring-tailed lemurs on granite, zebu market and Antaimoro paper",
+  "description": "The Anja Reserve in Madagascar lies on the RN7 south of Ambalavao: ring-tailed lemurs on granite boulders, a community reserve with local guides, plus the zebu market and handmade paper in Ambalavao.",
+  "kurz": "Ring-tailed lemurs on granite boulders, a big zebu market and paper with flowers.",
+  "lead": "South of Ambalavao the landscape turns drier, and huge granite domes rise from the plain. At the foot of one of them, right on the RN7, lies the Anja Reserve, one of the most reliable places to see ring-tailed lemurs.",
+  "abschnitte": [
+   [
+    "The Anja Reserve",
+    "The reserve is run by a community from the surrounding villages. Entrance fees stay in the area and pay for the guides and the care of the forest. The lemurs are used to visitors. In the morning they sun themselves on the rocks and leap between the trees. In September the females carry their young on their backs."
+   ],
+   [
+    "Ambalavao",
+    "The town is known for Antaimoro paper: it is made from bark, and while the sheet is still wet the women press dried flowers into it. In the workshop you can watch every step. On the edge of town one of the largest zebu markets in the country takes place. Herders often walk for days with their cattle to get here."
+   ],
+   [
+    "Good to know",
+    "Two to three hours are enough for Anja. The path crosses rocks, so sturdy shoes help. Ask us which day the zebu market is held when you plan, and we will time your stage to match."
+   ]
+  ],
+  "fakten": [
+   [
+    "Location",
+    "between the highlands and the south, on the RN7"
+   ],
+   [
+    "Best time",
+    "all year, young lemurs in September"
+   ],
+   [
+    "Time there",
+    "half a day to a full day"
+   ]
+  ]
+ }
+}
