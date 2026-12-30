@@ -65,9 +65,9 @@ def _laden(content, front_matter, en):
 
 PIN_CSS = ("<style>@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/assets/fonts/inter-latin-400-normal.woff2) format('woff2')}"
            "@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/assets/fonts/inter-latin-700-normal.woff2) format('woff2')}"
-           ".rg-liste li.pin a{border:2px solid #C8102E;"
+           ".rg-liste li.pin a{"
            "font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}"
-           ".rg-liste li.pin a:hover{border-color:#9B0D23}.rg-liste li.pin em{color:#C8102E}</style>")
+           ".rg-liste li.pin a:hover{border-color:#C8102E}.rg-liste li.pin em{color:#C8102E}</style>")
 
 
 def _karte(a):
