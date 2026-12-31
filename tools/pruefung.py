@@ -512,6 +512,7 @@ def _dauer_einfuegen(datei, rel):
 
 VIERZEHN = "/reisen/madagaskar-rundreise-14-tage/"
 BADEN = "/reisen/madagaskar-rundreise-und-baden/"
+ZEHN = "/reisen/madagaskar-rundreise-10-tage/"
 
 ANFRAGE_KNOPF = ('<p style="margin:0 0 64px"><a href="/angebot-anfragen/" style="display:inline-block;background:#E47B02;color:#1F2933;'
                  'font-weight:700;text-decoration:none;padding:14px 26px;border-radius:3px">Reise anfragen</a></p>')
@@ -532,7 +533,7 @@ SAMMELSEITEN = [
     dict(
         pfad=VIERZEHN,
         titel="Madagaskar Rundreise 14 Tage: Routen für zwei Wochen | Lemurenland",
-        beschr="Madagaskar in zwei Wochen: sechs Rundreisen von 13 bis 15 Tagen durch Süden, Osten, Hochland und Regenwald. "
+        beschr="Madagaskar in zwei Wochen: Rundreisen von 13 bis 15 Tagen durch Süden, Osten, Hochland und Regenwald. "
                "Mit privatem Fahrer, individuell an Ihre Wünsche angepasst.",
         h1="Madagaskar Rundreise in 14 Tagen", kurzname="Madagaskar Rundreise 14 Tage",
         listenname="Madagaskar Rundreisen von 13 bis 15 Tagen",
@@ -558,7 +559,7 @@ SAMMELSEITEN = [
     dict(
         pfad=BADEN,
         titel="Madagaskar Rundreise und Baden: Routen mit Strand | Lemurenland",
-        beschr="Rundreise und Strand verbinden: neun Routen durch Madagaskar mit Tagen am Meer in Ifaty, Anakao, Nosy Be, "
+        beschr="Rundreise und Strand verbinden: Routen durch Madagaskar mit Tagen am Meer in Ifaty, Anakao, Nosy Be, "
                "Sainte-Marie oder am Smaragdmeer. Mit privatem Fahrer, individuell geplant.",
         h1="Madagaskar Rundreise mit Baden", kurzname="Madagaskar Rundreise und Baden",
         listenname="Madagaskar Rundreisen mit Strandtagen",
@@ -588,6 +589,31 @@ SAMMELSEITEN = [
             '<p class="intro-blog">Sagen Sie uns, ob Sie lieber schnorcheln, Wale sehen oder einfach im Wasser liegen, und wie viele Tage am Meer '
             'Sie sich wünschen. Dann schlagen wir Ihnen die passende Route vor.</p>' + ANFRAGE_KNOPF),
         md_intro="Rundreisen mit Strandtagen in Ifaty, Anakao, Nosy Be, Sainte-Marie oder am Smaragdmeer:",
+    ),
+    dict(
+        pfad=ZEHN,
+        titel="Madagaskar Rundreise 10 Tage: Routen für 9 bis 12 Tage | Lemurenland",
+        beschr="Madagaskar in zehn Tagen: Rundreisen von 9 bis 12 Tagen durch den Norden, Osten, Westen oder Süden. "
+               "Eine Region gründlich, mit privatem Fahrer und individuell angepasst.",
+        h1="Madagaskar Rundreise in 10 Tagen", kurzname="Madagaskar Rundreise 10 Tage",
+        listenname="Madagaskar Rundreisen von 9 bis 12 Tagen",
+        intro="Mit zehn bis zwölf Tagen sehen Sie eine Region gründlich, statt die ganze Insel im Eiltempo. "
+              "Hier sind unsere Rundreisen von 9 bis 12 Tagen: der Norden mit Tsingy und Nosy Be, der Osten mit Regenwald und Sainte-Marie, "
+              "der Westen mit Baobabs und Tsingy oder der Süden über die RN7 bis ans Meer. Jede Route passen wir an Ihre Zeit an.",
+        h2_karten="Unsere Rundreisen für zehn Tage",
+        auswahl=lambda href, tage: 9 <= tage <= 12,
+        spalte=None,
+        abschnitte=lambda: (
+            '<h2 class="reisen-h2">Mehr Zeit?</h2>'
+            '<p class="intro-blog">Mit zwei Wochen verbinden Sie zwei Landschaften: Die Routen dafür stehen unter '
+            + _a(VIERZEHN, "Madagaskar Rundreise in 14 Tagen") + '. Wer zum Schluss ein paar Tage am Meer möchte, findet die passenden Routen unter '
+            + _a(BADEN, "Rundreise mit Baden") + '. Die ganze Insel in drei Wochen zeigt die '
+            + _a("/reisen/grosse-rundreise/", "große Madagaskar-Rundreise") + '. Alle Routen finden Sie in der '
+            + _a("/reisen/", "Übersicht unserer Rundreisen") + '.</p>'
+            '<h2 class="reisen-h2">Ihre zehn Tage planen</h2>'
+            '<p class="intro-blog">Sagen Sie uns, wann Sie reisen möchten und welche Region Sie reizt. Wir schlagen Ihnen eine Route vor, '
+            'die in Ihre Tage passt, ohne dass Sie jeden Tag im Auto sitzen.</p>' + ANFRAGE_KNOPF),
+        md_intro="Mit zehn bis zwölf Tagen sehen Sie eine Region gründlich. Hier sind unsere Rundreisen von 9 bis 12 Tagen:",
     ),
 ]
 
@@ -858,6 +884,9 @@ def anwenden(out):
     basis = out / "reisen" / "index.html"
     if basis.exists():
         t = basis.read_text(encoding="utf-8")
+        if ZEHN not in t and "Nord-Madagaskar</a>.</p></div>" in t:
+            t = t.replace("Nord-Madagaskar</a>.</p></div>", "Nord-Madagaskar</a>. " + _a(ZEHN, "Alle Reisen für zehn Tage") + "</p></div>", 1)
+            basis.write_text(t, encoding="utf-8")
         if VIERZEHN not in t and "Ost- und Süd-Madagaskar</a>.</p></div>" in t:
             basis.write_text(t.replace("Ost- und Süd-Madagaskar</a>.</p></div>", "Ost- und Süd-Madagaskar</a>. "
                                        + _a(VIERZEHN, "Alle Reisen für zwei Wochen") + "</p></div>", 1), encoding="utf-8")
