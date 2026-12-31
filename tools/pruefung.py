@@ -11,6 +11,7 @@
 - llms-full.txt mit dem vollständigen Text der wichtigsten Seiten
 """
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -742,17 +743,32 @@ def _walkreis(datei):
 # ---------------------------------------------------------------- Suchtitel einzelner Seiten (sichtbare Überschrift bleibt)
 
 SUCHTITEL = {
-    "/praktische-infos/beste-reisezeit/": "Beste Reisezeit Madagaskar: Rundreise nach Region und Monat – Lemurenland",
+    "/praktische-infos/beste-reisezeit/": "Beste Reisezeit Madagaskar: Rundreise nach Region und Monat",
 }
 
 
+def _kuerzen(datei):
+    """Zu lange Suchtitel: den Zusatz " – Lemurenland" weglassen, Google zeigt den Namen der Website ohnehin an."""
+    s = datei.read_text(encoding="utf-8")
+    m = re.search(r"<title>(.*?)</title>", s, re.S)
+    if not m:
+        return
+    t = m.group(1)
+    for zusatz in (" – Lemurenland", " | Lemurenland"):
+        if t.endswith(zusatz) and len(html.unescape(t)) > 70:
+            s = s.replace("<title>" + t + "</title>", "<title>" + t[: -len(zusatz)] + "</title>", 1)
+            datei.write_text(s, encoding="utf-8")
+            return
+
+
 def _suchtitel(datei, rel):
+    _kuerzen(datei)
     if rel not in SUCHTITEL:
         return
     s = datei.read_text(encoding="utf-8")
     t = SUCHTITEL[rel]
     n = re.sub(r"<title>.*?</title>", "<title>" + t + "</title>", s, count=1, flags=re.S)
-    kurz = t.rsplit(" – ", 1)[0]
+    kurz = t.rsplit(" – Lemurenland", 1)[0]
     n = re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*', lambda m: m.group(1) + kurz, n)
     if n != s:
         datei.write_text(n, encoding="utf-8")
