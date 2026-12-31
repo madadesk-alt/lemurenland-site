@@ -449,7 +449,8 @@ def _dauer_und_fragen(sprache):
                      + _a(r + "lemuren-naturreise/", "lemur nature tour") + ", " + _a(r + "sued-madagaskar/", "South Madagascar")
                      + " or " + _a(r + "ost-und-sued-madagaskar/", "East and South Madagascar") + "."),
                     ("21 days", "A real tour of the whole island: the " + _a(r + "grosse-rundreise/", "grand Madagascar tour") + ".")],
-            mehr=_a(p + "wie-viele-tage-madagaskar/", "More: how many days do you need for Madagascar?"))
+            mehr=_a(p + "wie-viele-tage-madagaskar/", "More: how many days do you need for Madagascar?")
+                 + "<br>" + _a("/en/tours/madagascar-tour-and-beach/", "Tours with beach days"))
         fragen_h2 = "Frequently asked questions about Madagascar tours"
         fragen = [
             ("When is the best time for a Madagascar tour?",
@@ -517,21 +518,26 @@ ZEHN = "/reisen/madagaskar-rundreise-10-tage/"
 ANFRAGE_KNOPF = ('<p style="margin:0 0 64px"><a href="/angebot-anfragen/" style="display:inline-block;background:#E47B02;color:#1F2933;'
                  'font-weight:700;text-decoration:none;padding:14px 26px;border-radius:3px">Reise anfragen</a></p>')
 
+ANFRAGE_KNOPF_EN = ('<p style="margin:0 0 64px"><a href="/en/enquiry/" style="display:inline-block;background:#E47B02;color:#1F2933;'
+                    'font-weight:700;text-decoration:none;padding:14px 26px;border-radius:3px">Send an enquiry</a></p>')
+
 STRAENDE = {
-    "/reisen/madaschleife/": "Andavadoaka, Ifaty",
-    "/reisen/tiefer-sueden/": "Anakao, Nosy Ve",
-    "/reisen/osten-und-sainte-marie/": "Sainte-Marie",
-    "/reisen/nord-madagaskar/": "Ramena, Smaragdmeer, Nosy Be",
-    "/reisen/rn7-und-anakao/": "Anakao, Nosy Ve",
-    "/reisen/hochzeitsreise/": "Tsarabanjina, Nosy Be",
-    "/reisen/sued-madagaskar/": "Ifaty",
-    "/reisen/ost-und-sued-madagaskar/": "Ifaty",
-    "/reisen/grosse-rundreise/": "Ifaty, Smaragdmeer",
+    "madaschleife": "Andavadoaka, Ifaty",
+    "tiefer-sueden": "Anakao, Nosy Ve",
+    "osten-und-sainte-marie": "Sainte-Marie",
+    "nord-madagaskar": "Ramena, Smaragdmeer, Nosy Be",
+    "rn7-und-anakao": "Anakao, Nosy Ve",
+    "hochzeitsreise": "Tsarabanjina, Nosy Be",
+    "sued-madagaskar": "Ifaty",
+    "ost-und-sued-madagaskar": "Ifaty",
+    "grosse-rundreise": "Ifaty, Smaragdmeer",
 }
+
+STRAENDE_EN = {k: v.replace("Smaragdmeer", "Emerald Sea") for k, v in STRAENDE.items()}
 
 SAMMELSEITEN = [
     dict(
-        pfad=VIERZEHN,
+        pfad=VIERZEHN, partner="/en/tours/madagascar-tour-14-days/",
         titel="Madagaskar Rundreise 14 Tage: Routen für zwei Wochen | Lemurenland",
         beschr="Madagaskar in zwei Wochen: Rundreisen von 13 bis 15 Tagen durch Süden, Osten, Hochland und Regenwald. "
                "Mit privatem Fahrer, individuell an Ihre Wünsche angepasst.",
@@ -557,7 +563,7 @@ SAMMELSEITEN = [
         md_intro="Für eine erste Madagaskar-Reise empfehlen wir mindestens zwei Wochen. Hier sind unsere Rundreisen von 13 bis 15 Tagen:",
     ),
     dict(
-        pfad=BADEN,
+        pfad=BADEN, partner="/en/tours/madagascar-tour-and-beach/",
         titel="Madagaskar Rundreise und Baden: Routen mit Strand | Lemurenland",
         beschr="Rundreise und Strand verbinden: Routen durch Madagaskar mit Tagen am Meer in Ifaty, Anakao, Nosy Be, "
                "Sainte-Marie oder am Smaragdmeer. Mit privatem Fahrer, individuell geplant.",
@@ -567,8 +573,8 @@ SAMMELSEITEN = [
               "Sie sehen das Landesinnere und verbringen Zeit an einem Strand, mal zwischendurch, meist zum Schluss. "
               "Jede Route passen wir an, auch mit mehr Badetagen.",
         h2_karten="Rundreisen mit Strand",
-        auswahl=lambda href, tage: href in STRAENDE,
-        spalte=("Strand", STRAENDE),
+        auswahl=lambda slug, tage: slug in STRAENDE,
+        spalte=STRAENDE,
         abschnitte=lambda: (
             '<h2 class="reisen-h2">Welcher Strand zu welcher Route?</h2>'
             '<p class="intro-blog"><b>Im Südwesten</b> liegen Ifaty und Anakao. Bei Ifaty schützt ein Korallenriff eine flache Lagune, '
@@ -591,7 +597,7 @@ SAMMELSEITEN = [
         md_intro="Rundreisen mit Strandtagen in Ifaty, Anakao, Nosy Be, Sainte-Marie oder am Smaragdmeer:",
     ),
     dict(
-        pfad=ZEHN,
+        pfad=ZEHN, partner="/en/tours/madagascar-tour-10-days/",
         titel="Madagaskar Rundreise 10 Tage: Routen für 9 bis 12 Tage | Lemurenland",
         beschr="Madagaskar in zehn Tagen: Rundreisen von 9 bis 12 Tagen durch den Norden, Osten, Westen oder Süden. "
                "Eine Region gründlich, mit privatem Fahrer und individuell angepasst.",
@@ -615,11 +621,111 @@ SAMMELSEITEN = [
             'die in Ihre Tage passt, ohne dass Sie jeden Tag im Auto sitzen.</p>' + ANFRAGE_KNOPF),
         md_intro="Mit zehn bis zwölf Tagen sehen Sie eine Region gründlich. Hier sind unsere Rundreisen von 9 bis 12 Tagen:",
     ),
+    dict(
+        sprache="en", pfad="/en/tours/madagascar-tour-14-days/", partner=VIERZEHN,
+        titel="Madagascar tour in 14 days: routes for two weeks | Lemurenland",
+        beschr="Madagascar in two weeks: tours of 13 to 15 days through the south, east, highlands and rainforest. "
+               "With a private driver, tailored to your wishes.",
+        h1="Madagascar tour in 14 days", kurzname="Madagascar tour in 14 days",
+        listenname="Madagascar tours of 13 to 15 days",
+        intro="For a first trip to Madagascar we recommend at least two weeks. That is enough to combine two landscapes "
+              "without packing your bags every day. Here are our tours of 13 to 15 days. We adapt each one to your time and wishes.",
+        h2_karten="Our tours for two weeks",
+        auswahl=lambda slug, tage: 13 <= tage <= 15,
+        spalte=None,
+        abschnitte=lambda: (
+            '<h2 class="reisen-h2">More or less time?</h2>'
+            '<p class="intro-blog">Ten to twelve days are enough for one region, for example '
+            + _a("/en/tours/osten-und-sainte-marie/", "the East and Sainte-Marie") + " or " + _a("/en/tours/nord-madagaskar/", "North Madagascar")
+            + ': see ' + _a("/en/tours/madagascar-tour-10-days/", "Madagascar tour in 10 days") + '. If you want to see the east, the south and the west '
+            'in one trip, allow three weeks: the ' + _a("/en/tours/grosse-rundreise/", "grand Madagascar tour") + ' takes 21 days. All routes are in the '
+            + _a("/en/tours/", "overview of our tours") + '. Why distances on the map are misleading is explained in our guide '
+            + _a("/en/practical-info/wie-viele-tage-madagaskar/", "How many days do you need for Madagascar?") + '.</p>'
+            '<h2 class="reisen-h2">Plan your two weeks</h2>'
+            '<p class="intro-blog">Tell us when you would like to travel and what matters to you. We will suggest a route that fits your two weeks.</p>'
+            + ANFRAGE_KNOPF_EN),
+        md_intro="For a first trip to Madagascar we recommend at least two weeks. Here are our tours of 13 to 15 days:",
+    ),
+    dict(
+        sprache="en", pfad="/en/tours/madagascar-tour-and-beach/", partner=BADEN,
+        titel="Madagascar tour and beach: routes with time by the sea | Lemurenland",
+        beschr="Combine a tour and the beach: routes through Madagascar with days by the sea in Ifaty, Anakao, Nosy Be, "
+               "Sainte-Marie or on the Emerald Sea. With a private driver, tailored to you.",
+        h1="Madagascar tour with beach days", kurzname="Madagascar tour and beach",
+        listenname="Madagascar tours with beach days",
+        intro="After rainforest, lemurs and long days on the road, a few days by the sea do you good. These tours combine both: "
+              "you see the interior and spend time on a beach, sometimes along the way, usually at the end. "
+              "We adapt every route, including with more beach days.",
+        h2_karten="Tours with a beach",
+        auswahl=lambda slug, tage: slug in STRAENDE,
+        spalte=STRAENDE_EN,
+        abschnitte=lambda: (
+            '<h2 class="reisen-h2">Which beach for which route?</h2>'
+            '<p class="intro-blog"><b>In the south-west</b> are Ifaty and Anakao. At Ifaty a coral reef shelters a shallow lagoon, '
+            'good for snorkelling and for families. Anakao can only be reached by boat from Toliara, with the small island of Nosy Ve offshore. '
+            'The routes along the RN7 lead here.</p>'
+            '<p class="intro-blog"><b>In the north</b> the sea around Nosy Be is calm and warm. Off Diego-Suarez lie the turquoise bays '
+            'of the Emerald Sea and the calm beach of Ramena.</p>'
+            '<p class="intro-blog"><b>In the east</b> a reef protects much of Sainte-Marie, with calm lagoons behind it. '
+            'Humpback whales pass by from June to September.</p>'
+            '<h2 class="reisen-h2">Good to know</h2>'
+            '<p class="intro-blog">On the east coast the open sea is dangerous in many places, so swim only in sheltered lagoons. '
+            'The water is warmest from December to April, but that is the rainy and cyclone season. In October most coasts are at '
+            '25 to 26 degrees, with dry weather. More in our guide '
+            + _a("/en/practical-info/baden-straende-madagaskar/", "Swimming and beaches in Madagascar") + ' and under '
+            + _a("/en/ways-to-travel/strand/", "Beaches and islands") + '. All routes are in the '
+            + _a("/en/tours/", "overview of our tours") + '.</p>'
+            '<h2 class="reisen-h2">Plan your trip with a beach</h2>'
+            '<p class="intro-blog">Tell us whether you would rather snorkel, see whales or simply lie in the water, and how many days by the sea '
+            'you would like. We will suggest the right route.</p>' + ANFRAGE_KNOPF_EN),
+        md_intro="Tours with days by the sea in Ifaty, Anakao, Nosy Be, Sainte-Marie or on the Emerald Sea:",
+    ),
+    dict(
+        sprache="en", pfad="/en/tours/madagascar-tour-10-days/", partner=ZEHN,
+        titel="Madagascar tour in 10 days: routes of 9 to 12 days | Lemurenland",
+        beschr="Madagascar in ten days: tours of 9 to 12 days through the north, east, west or south. "
+               "One region in depth, with a private driver and tailored to you.",
+        h1="Madagascar tour in 10 days", kurzname="Madagascar tour in 10 days",
+        listenname="Madagascar tours of 9 to 12 days",
+        intro="With ten to twelve days you see one region properly instead of rushing round the whole island. "
+              "Here are our tours of 9 to 12 days: the north with the Tsingy and Nosy Be, the east with rainforest and Sainte-Marie, "
+              "the west with baobabs and Tsingy, or the south along the RN7 to the sea. We adapt each route to your time.",
+        h2_karten="Our tours for ten days",
+        auswahl=lambda slug, tage: 9 <= tage <= 12,
+        spalte=None,
+        abschnitte=lambda: (
+            '<h2 class="reisen-h2">More time?</h2>'
+            '<p class="intro-blog">With two weeks you can combine two landscapes: the routes are under '
+            + _a("/en/tours/madagascar-tour-14-days/", "Madagascar tour in 14 days") + '. If you would like a few days by the sea at the end, see '
+            + _a("/en/tours/madagascar-tour-and-beach/", "Madagascar tour and beach") + '. The whole island in three weeks is the '
+            + _a("/en/tours/grosse-rundreise/", "grand Madagascar tour") + '. All routes are in the '
+            + _a("/en/tours/", "overview of our tours") + '.</p>'
+            '<h2 class="reisen-h2">Plan your ten days</h2>'
+            '<p class="intro-blog">Tell us when you would like to travel and which region appeals to you. We will suggest a route that fits '
+            'your days without sitting in the car every day.</p>' + ANFRAGE_KNOPF_EN),
+        md_intro="With ten to twelve days you see one region properly. Here are our tours of 9 to 12 days:",
+    ),
 ]
 
 
+SPRACHE = {
+    "de": dict(basis="/reisen/", tage=r"(\d+) Tage", kopf="/reisen/", zeit=("Beste Reisezeit",), vergleich="Die Routen im Vergleich",
+               start="Start", reisen="Reisen", alle="Alle Reisen", anfrage="Reise anfragen", anfrage_url="/angebot-anfragen/",
+               strand="Strand", quelle="Quelle"),
+    "en": dict(basis="/en/tours/", tage=r"(\d+) days?", kopf="/en/tours/", zeit=("Best time to travel", "Best time"),
+               vergleich="The routes compared", start="Home", reisen="Tours", alle="All tours", anfrage="Send an enquiry",
+               anfrage_url="/en/enquiry/", strand="Beach", quelle="Source"),
+}
+
+
+def _slug(href):
+    return href.rstrip("/").rsplit("/", 1)[-1]
+
+
 def _sammelseite(out, cfg):
-    basis = out / "reisen" / "index.html"
+    sp = cfg.get("sprache", "de")
+    L = SPRACHE[sp]
+    basis = out / L["basis"].strip("/") / "index.html"
     if not basis.exists():
         return
     s = basis.read_text(encoding="utf-8")
@@ -627,40 +733,47 @@ def _sammelseite(out, cfg):
     if a < 0 or b < 0:
         return
     karten = []
-    for m in re.finditer(r'<a href="(/reisen/[a-z0-9-]+/)">(.*?)</a>', s[a:b], re.S):
-        meta = re.search(r'<span class="meta">(\d+) Tage', m.group(2))
-        if meta and cfg["auswahl"](m.group(1), int(meta.group(1))) and m.group(1) not in [k[0] for k in karten]:
+    for m in re.finditer(r'<a href="(' + re.escape(L["basis"]) + r'[a-z0-9-]+/)">(.*?)</a>', s[a:b], re.S):
+        meta = re.search(r'<span class="meta">' + L["tage"], m.group(2))
+        if meta and cfg["auswahl"](_slug(m.group(1)), int(meta.group(1))) and m.group(1) not in [k[0] for k in karten]:
             karten.append((m.group(1), int(meta.group(1)), m.group(0)))
     if len(karten) < 3:
         return
     karten.sort(key=lambda k: k[1])
-    kk = list(TABELLE_TEXT["/reisen/"]["kopf"])
+    kk = list(TABELLE_TEXT[L["kopf"]]["kopf"])
     if cfg["spalte"]:
-        kk[2] = cfg["spalte"][0]
+        kk[2] = L["strand"]
     zeilen = []
     for href, tage, karte in karten:
         meta = re.search(r'<span class="meta">([^<]*)</span><strong>([^<]*)</strong>', karte)
         dauer, _, region = meta.group(1).partition(" · ")
-        dritte = cfg["spalte"][1].get(href, region) if cfg["spalte"] else region
+        dritte = cfg["spalte"].get(_slug(href), region) if cfg["spalte"] else region
         seite = out / href.strip("/") / "index.html"
         fakten = dict(re.findall(r"<span[^>]*>([^<]{2,30})</span><b>([^<]*)</b>", seite.read_text(encoding="utf-8"))) if seite.exists() else {}
+        zeit = next((fakten[k] for k in L["zeit"] if k in fakten), "")
         zeilen.append(f'<tr><td><a href="{href}">{meta.group(2)}</a></td><td data-l="{kk[1]}">{dauer}</td>'
-                      f'<td data-l="{kk[2]}">{dritte}</td><td data-l="{kk[3]}">{fakten.get("Beste Reisezeit", "")}</td></tr>')
+                      f'<td data-l="{kk[2]}">{dritte}</td><td data-l="{kk[3]}">{zeit}</td></tr>')
     stil = s[a:b]
     stil = stil[stil.find("<style>"):stil.find("</style>") + 8] if "<style>" in stil else ""
     inhalt = (
         '<main class="w">' + stil + TABELLE_CSS + f'<h1>{cfg["h1"]}</h1><p class="intro-blog">{cfg["intro"]}</p>'
         f'<h2 class="reisen-h2">{cfg["h2_karten"]}</h2><div class="reisen-raster">' + "".join(k[2] for k in karten) + '</div>'
-        '<h2 class="reisen-h2" id="vergleich">Die Routen im Vergleich</h2>'
+        f'<h2 class="reisen-h2" id="vergleich">{L["vergleich"]}</h2>'
         f'<div class="rt-wrap"><table class="rt"><thead><tr><th scope="col">{kk[0]}</th><th scope="col">{kk[1]}</th>'
         f'<th scope="col">{kk[2]}</th><th scope="col">{kk[3]}</th></tr></thead><tbody>' + "".join(zeilen) + '</tbody></table></div>'
         + cfg["abschnitte"]() + '</main>')
     url = DOMAIN + cfg["pfad"]
+    de_pfad = cfg["pfad"] if sp == "de" else cfg.get("partner")
+    en_pfad = cfg["pfad"] if sp == "en" else cfg.get("partner")
     kopf = s[:a]
     kopf = re.sub(r'<script type="application/ld\+json">.*?</script>', "", kopf, flags=re.S)
     kopf = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", kopf)
     kopf = re.sub(r'<link rel="alternate" type="text/markdown"[^>]*>', "", kopf)
     kopf = re.sub(r'<link rel="preload" as="image"[^>]*>', "", kopf)
+    if de_pfad and en_pfad:
+        alt = (f'<link rel="alternate" hreflang="de" href="{DOMAIN}{de_pfad}"><link rel="alternate" hreflang="en" href="{DOMAIN}{en_pfad}">'
+               f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{de_pfad}">')
+        kopf = kopf.replace("</head>", alt + "</head>", 1)
     kopf = re.sub(r"<title>.*?</title>", "<title>" + cfg["titel"] + "</title>", kopf, flags=re.S)
     kopf = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, kopf)
     kopf = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, kopf)
@@ -670,9 +783,12 @@ def _sammelseite(out, cfg):
     bild = re.search(r'<img[^>]+src="(/bilder-web/[^"]+?)-640x880\.webp"', karten[0][2])
     if bild and (out / (bild.group(1).strip("/") + "-1800.webp")).exists():
         kopf = re.sub(r'((?:og|twitter):image" content=")[^"]*', lambda m: m.group(1) + DOMAIN + bild.group(1) + "-1800.webp", kopf)
-    kopf = kopf.replace('href="/reisen/" hreflang="de"', f'href="{cfg["pfad"]}" hreflang="de"')
-    pfad = [{"@type": "ListItem", "position": 1, "name": "Start", "item": DOMAIN + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Reisen", "item": DOMAIN + "/reisen/"},
+    if de_pfad:
+        kopf = kopf.replace('href="/reisen/" hreflang="de"', f'href="{de_pfad}" hreflang="de"')
+    if en_pfad:
+        kopf = kopf.replace('href="/en/tours/" hreflang="en"', f'href="{en_pfad}" hreflang="en"')
+    pfad = [{"@type": "ListItem", "position": 1, "name": L["start"], "item": DOMAIN + ("/" if sp == "de" else "/en/")},
+            {"@type": "ListItem", "position": 2, "name": L["reisen"], "item": DOMAIN + L["basis"]},
             {"@type": "ListItem", "position": 3, "name": cfg["kurzname"], "item": url}]
     liste = {"@context": "https://schema.org", "@type": "ItemList", "name": cfg["listenname"], "numberOfItems": len(karten),
              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": DOMAIN + k[0]} for i, k in enumerate(karten)]}
@@ -683,12 +799,12 @@ def _sammelseite(out, cfg):
     ziel = out / cfg["pfad"].strip("/") / "index.html"
     ziel.parent.mkdir(parents=True, exist_ok=True)
     ziel.write_text(kopf + inhalt + rest, encoding="utf-8")
-    md = ["# " + cfg["h1"], "", "> " + cfg["beschr"], "", "Quelle: " + url, "", cfg["md_intro"], ""]
+    md = ["# " + cfg["h1"], "", "> " + cfg["beschr"], "", L["quelle"] + ": " + url, "", cfg["md_intro"], ""]
     for href, tage, karte in karten:
         m = re.search(r'<span class="meta">([^<]*)</span><strong>([^<]*)</strong><span class="kurz">([^<]*)', karte)
-        extra = f" Strand: {cfg['spalte'][1][href]}." if cfg["spalte"] and href in cfg["spalte"][1] else ""
-        md.append(f"- [{m.group(2)}]({DOMAIN}{href}): {m.group(1).replace(' · ', ', ')}. {m.group(3)}{extra}")
-    md += ["", "Alle Reisen: " + DOMAIN + "/reisen/", "Reise anfragen: " + DOMAIN + "/angebot-anfragen/", ""]
+        extra = f" {L['strand']}: {cfg['spalte'][_slug(href)]}." if cfg["spalte"] and _slug(href) in cfg["spalte"] else ""
+        md.append(f"- [{m.group(2)}]({DOMAIN}{href}): {m.group(1).replace(' · ', ', ')}. {m.group(3) if m else ''}{extra}")
+    md += ["", L["alle"] + ": " + DOMAIN + L["basis"], L["anfrage"] + ": " + DOMAIN + L["anfrage_url"], ""]
     (ziel.parent / "index.md").write_text("\n".join(md), encoding="utf-8")
 
 
@@ -800,6 +916,23 @@ def _suchtitel(datei, rel):
         datei.write_text(n, encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Keine Quellenlisten (Vorgabe der Website)
+
+def _ohne_quellen(datei, rel):
+    if not (rel.startswith("/praktische-infos/") or rel.startswith("/en/practical-info/")):
+        return
+    s = datei.read_text(encoding="utf-8")
+    n = re.sub(r'<section class="rg-quellen">.*?</section>', "", s, flags=re.S)
+    if n != s:
+        datei.write_text(n, encoding="utf-8")
+    md = datei.parent / "index.md"
+    if md.exists():
+        t = md.read_text(encoding="utf-8")
+        t2 = re.sub(r"\n## (?:Quellen|Sources)\n.*?(?=\n## |\Z)", "\n", t, flags=re.S)
+        if t2 != t:
+            md.write_text(t2, encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Hauptteil
 
 def anwenden(out):
@@ -826,6 +959,7 @@ def anwenden(out):
         _dauer_einfuegen(datei, rel)
         _interne_links(datei, rel)
         _suchtitel(datei, rel)
+        _ohne_quellen(datei, rel)
         if walbild:
             _walkreis(datei)
         s = datei.read_text(encoding="utf-8")
@@ -881,6 +1015,18 @@ def anwenden(out):
             if t2 != t:
                 md.write_text(t2, encoding="utf-8")
 
+    basis_en = out / "en" / "tours" / "index.html"
+    if basis_en.exists():
+        t = basis_en.read_text(encoding="utf-8")
+        n = t
+        if "madagascar-tour-10-days" not in n:
+            n = n.replace("North Madagascar</a>.</p></div>", "North Madagascar</a>. "
+                          + _a("/en/tours/madagascar-tour-10-days/", "All tours for ten days") + "</p></div>", 1)
+        if "madagascar-tour-14-days" not in n:
+            n = n.replace("East and South Madagascar</a>.</p></div>", "East and South Madagascar</a>. "
+                          + _a("/en/tours/madagascar-tour-14-days/", "All tours for two weeks") + "</p></div>", 1)
+        if n != t:
+            basis_en.write_text(n, encoding="utf-8")
     basis = out / "reisen" / "index.html"
     if basis.exists():
         t = basis.read_text(encoding="utf-8")
